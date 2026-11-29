@@ -17,17 +17,37 @@ from parse_rs import parse_race
 from parse_sb import parse_sb
 import tiger_engine as E
 
-MEETINGS = [  # id, R&S/Sportsbet slug, display name, going band, hours ahead of AEST, rail, direction
+ALL_MEETINGS = [  # id, R&S/Sportsbet slug, display name, going band (None = read from the live
+                  # Sportsbet header), tz = hours local time is AHEAD of AEST, rail, direction (R&S meeting page)
     dict(id='scst', slug='sunshine-coast', track='Sunshine Coast', band='Soft', tz=0,
          rail='+6m entire (pen 6.20)', direction='clockwise'),
     dict(id='bun', slug='bunbury', track='Bunbury', band='Good', tz=-2,
          rail='+6m, cutaway in straight', direction='anticlockwise'),
+    dict(id='war', slug='warrnambool', track='Warrnambool', band=None, tz=1,
+         rail='True entire circuit (pen 5.81)', direction='anticlockwise'),
+    dict(id='tra', slug='traralgon', track='Traralgon', band=None, tz=1,
+         rail='True entire circuit (pen 5.73)', direction='anticlockwise'),
+    dict(id='ncle', slug='newcastle', track='Newcastle', band=None, tz=1,
+         rail='+11m entire', direction='clockwise'),
 ]
+# ---- run selection (29 Nov: second batch added to the live card) ----
+#   python3 build_card.py                      -> Sunshine Coast + Bunbury (first card)
+#   python3 build_card.py war tra ncle --merge -> score only these, ADD them to the live
+#       data.json; meetings already shipped (and the COMBINED multi) are left exactly as shipped
+#       (no re-shipping picks once a card is out — 26 Nov lesson).
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+MERGE = '--merge' in sys.argv
+MEETINGS = [m for m in ALL_MEETINGS if m['id'] in ARGS] if ARGS else ALL_MEETINGS[:2]
+NOW = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=10)
 
 def money(x): return '$%.2f' % x
 def ampm(hhmm, tz):
     h, m = map(int, hhmm.split(':')); h = (h - tz) % 24
     return '%d:%02d%s' % ((h - 1) % 12 + 1, m, 'am' if h < 12 else 'pm')
+def band_of(going):
+    """'Soft 7' -> ('Soft', 7). Record band used for the GOING variable."""
+    w, n = going.split()
+    return ('Good' if w in ('Good', 'Firm') else w), int(n)
 
 # ---------------------------------------------------------------- score every race
 card = []
@@ -37,10 +57,19 @@ for M in MEETINGS:
         rn = f.split('_R')[1][:2]
         rs = parse_race(open(f).read(), open(f"raw/sm/{M['slug']}_R{rn}.txt").read())
         sb = parse_sb(open(f"raw/sbp/{M['slug']}_R{rn}.txt").read())
-        if sb['jumped']:
-            continue                                  # race already run — off the card
+        if M['band'] is None:
+            M['band'], M['rating'] = band_of(sb['going'])
+            M['going'] = sb['going']
+        hh, mm = map(int, rs['time_local'].split(':'))
+        start = NOW.replace(hour=(hh - M['tz']) % 24, minute=mm, second=0, microsecond=0)
+        if sb['jumped'] or start <= NOW + datetime.timedelta(minutes=2):
+            continue                                  # race run / about to jump — off the card
         hcp = any(k in sb.get('title', '') for k in ('Hcp', '(Bm', 'Bm', 'Benchmark', 'Rating'))
         rows = E.score_race(rs, sb, M['band'], M['track'], hcp)
+        live = [n for n, v in sb['runners'].items() if not v['scr'] and not v['em'] and 'win' in v]
+        if len(rows) < len(live):   # completeness gate: a runner with no form page is never filled with a default
+            print('DROPPED %s R%s: form for %d of %d live runners (R&S page incomplete)' % (M['id'], rn, len(rows), len(live)))
+            continue
         races.append(dict(no=int(rn), rs=rs, sb=sb, rows=rows, hcp=hcp))
     card.append(dict(M=M, races=races))
 
@@ -80,6 +109,15 @@ for m in card:
             ', '.join('%s %.1f/10' % (NICE[k], v) for k, v in strong), form_line(top),
             (' Model/market edge %.2f, so it carries the 🧠 EDGE tag.' % top['edge']) if edge else '',
             money(top['sr']['win']), pulled)
+        # 🌧️ WET EDGE shadow (15 Oct rule): official Soft 7+ only, unstaked. Model's highest-prob
+        # runner priced $6–$21, model rank top 3, prob floor Soft 7 12% / Heavy 8 10% / Heavy 9-10 8%.
+        if M.get('rating', 0) >= 7:
+            floor = 0.12 if M['rating'] == 7 else 0.10 if M['rating'] == 8 else 0.08
+            ranked = sorted(R['rows'], key=lambda x: -x['p'])
+            we = [x for x in ranked[:3] if 6 <= x['sr']['win'] <= 21 and x['p'] >= floor]
+            why += (' 🌧️ Wet Edge shadow (no stake): %d. %s %s (model %d%%).' % (we[0]['no'], we[0]['name'], money(we[0]['sr']['win']), round(we[0]['p'] * 100))) \
+                   if we else ' 🌧️ Wet Edge shadow: no qualifier.'
+            R['wet_edge'] = we[0] if we else None
         sig = E.old_signals(top, BAND)
         # GEM: own points, never the TOP
         cands = []
@@ -112,9 +150,11 @@ for m in card:
                            'pace': 'on' if (top['aes_rank'] or 9) <= max(1, nrun // 3) else ('back' if (top['aes_rank'] or 0) > nrun - nrun // 3 else 'mid'),
                            'fc': len(sig), 'flags': [], 'value': edge, 'stake': edge, 'why': why, 'gem': gem})
         tops.append((top['blend'], R['no'], top))
-        summary.append('%s R%d %s %s%s · GEM %s %s (%d/12) · pulled %s' % (
+        we = R.get('wet_edge')
+        summary.append('%s R%d %s %s%s · GEM %s %s (%d/12)%s · pulled %s' % (
             M['id'].upper(), R['no'], races_json[-1]['horse'], money(top['sr']['win']), '🧠' if edge else '',
-            gem['horse'] if gem else '-', gem['price'] if gem else '', gem['fc'] if gem else 0, pulled))
+            gem['horse'] if gem else '-', gem['price'] if gem else '', gem['fc'] if gem else 0,
+            (' · 🌧️ %d. %s %s' % (we['no'], we['name'], money(we['sr']['win']))) if we else '', pulled))
     tops.sort(key=lambda t: -t[0])
     legs = sorted(tops[:3], key=lambda t: t[1])
     odds = math.prod(t[2]['sr']['win'] for t in legs)
@@ -124,7 +164,10 @@ for m in card:
     summary.append('%s MULTI %s = %s' % (M['id'].upper(), ' × '.join('R%d %s %s' % (l['no'], l['horse'], l['price']) for l in multi['legs']), multi['odds']))
     pulled_any = m['races'][0]['sb'].get('pulled', '?') if m['races'] else '?'
     cond = {'scst': 'Soft 6 (Sportsbet live race-day rating %s; R&S and the RQ page still showed the Fri 27/11 Good 4)' % pulled_any,
-            'bun': 'Good 4 (Sportsbet live %s and R&S agree; WA rating final 8am WST)' % pulled_any}[M['id']]
+            'bun': 'Good 4 (Sportsbet live %s and R&S agree; WA rating final 8am WST)' % pulled_any}.get(M['id']) or \
+           ('%s (Sportsbet live race-day rating %s%s)' % (M['going'], pulled_any, '; wet band, Wet Edge shadow on' if M.get('rating', 0) >= 7 else ''))
+    if M['band'] == 'Good':
+        assert 'soft' not in cond.lower() and 'heavy' not in cond.lower()   # app.js wet() keys off these words
     out_meetings.append({'id': M['id'], 'track': M['track'], 'condition': cond, 'rail': M['rail'],
                          'direction': M['direction'], 'sigMax': 5, 'races': races_json, 'multi': multi})
 
@@ -133,7 +176,7 @@ comb = {'legs': comb_legs, 'odds': money(math.prod(t[2]['sr']['win'] for _, t in
 summary.append('COMBINED ' + ' × '.join('%s R%d %s %s' % (l['track'], l['no'], l['horse'], l['price']) for l in comb_legs) + ' = ' + comb['odds'])
 
 old = json.load(open('/home/claude/duff/data.json'))
-now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=10)
+now = NOW
 data = {'meta': {'engine': 'TIGER v14 locked (country) + GEM rev 26 Nov + MULTI',
                  'generated': now.strftime('%Y-%m-%d %H:%M AEST'),
                  'label': 'Sun 29 Nov 2026 — Sunshine Coast, Bunbury',
@@ -143,6 +186,16 @@ data = {'meta': {'engine': 'TIGER v14 locked (country) + GEM rev 26 Nov + MULTI'
                             'Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.') % K},
         'racing': {'meetings': out_meetings, 'combined': comb},
         'nrl': old.get('nrl', {'games': [], 'multis': []})}
+if MERGE:
+    # keep every shipped meeting + the shipped COMBINED multi exactly as they are; add the new meetings
+    new_ids = {m['id'] for m in out_meetings}
+    kept = [m for m in old['racing']['meetings'] if m['id'] not in new_ids]
+    data['racing'] = {'meetings': kept + out_meetings, 'combined': old['racing'].get('combined')}
+    data['meta']['label'] = old['meta']['label'] + ', ' + ', '.join(m['track'] for m in out_meetings)
+    data['meta']['sample'] = old['meta']['sample'] + (' Added %s (%s): K %.2f on these meetings only; COMBINED multi left as shipped. '
+        'Soft 7+ meetings carry a 🌧️ Wet Edge shadow (no stake) in the TOP why.') % (
+        ', '.join(m['track'] for m in out_meetings), now.strftime('%H:%M AEST'), K)
+    summary[-1] = 'NEW-MEETINGS COMBINED (not on the app, shipped COMBINED kept): ' + summary[-1][len('COMBINED '):]
 import os; os.makedirs('out', exist_ok=True)
 json.dump(data, open('out/data.json', 'w'), ensure_ascii=False, indent=1)
 open('out/card.txt', 'w').write('\n'.join(summary) + '\nK=%.3f\n' % K)
