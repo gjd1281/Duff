@@ -30,7 +30,7 @@ for f in files:
         continue
     for r in d.get('results', []):
         u, fc = r['url'], (r.get('full_content') or '')
-        m = re.search(r'australia/([a-z\-]+)/2026-11-29/R(\d+)/(enhanced-form|speedmap)', u)
+        m = re.search(r'australia/([a-z\-]+)/\d{4}-\d\d-\d\d/R(\d+)/(enhanced-form|speedmap)', u)
         if m:
             k = 'ef' if m.group(3) == 'enhanced-form' else 'sm'
             fn = f'raw/{k}/{m.group(1)}_R{int(m.group(2)):02d}.txt'

@@ -24,6 +24,22 @@ W = {'COMBO': .20, 'FORM': .13, 'CLASS': .07, 'BARRIER': .06, 'WEIGHT': .06, 'GO
      'PRIZE': .02, 'MARKET': .02}
 OUT = ['SPEED .10 (no source)', 'GEAR .05 (not scored)']
 
+# ---------------------------------------------------------------- weights (locked v14 METRO)
+# 2 Dec 2026: the metro set used on the 28 Nov Saturday card (memory tiger-v18-log:
+# "Locked v14 METRO weights (COMBO .15 jockey strike, FORM .15, SECTIONALS .08)") was never
+# saved as code — added here unchanged so metro meetings stop being scored on country weights.
+# Same .85 total as the country set. Metro COMBO scores the JOCKEY'S OWN strike rate with no
+# pairing bonus (playbook: at NSW/VIC/SA metro the jockey's rate matters, not the pairing).
+W_METRO = dict(W, COMBO=.15, FORM=.15, SECTIONALS=.08)
+
+def s_combo_metro(rr):
+    """Metro COMBO 1-10: jockey's last-350-ride win %, same anchors as the country pairing scale."""
+    j = rr.get('j350', {'w': 0, 'n': 0})
+    if j.get('n', 0) < 20:
+        return 4.0                                   # too few rides to judge — below average, not a default 5
+    w = j['w']
+    return 10.0 if w >= 25 else 9.0 if w >= 20 else 8.0 if w >= 15 else 7.0 if w >= 10 else 6.0 if w >= 5 else 3.0
+
 def clip(x, lo=1.0, hi=10.0):
     return max(lo, min(hi, x))
 
@@ -120,8 +136,9 @@ def bad_luck(run):
     return any(k in s for k in BAD_LUCK)
 
 # ---------------------------------------------------------------- one race
-def score_race(rs, sb, going_band, track_name, handicap):
-    """rs = parse_race() output, sb = parse_sb() output. Returns runner rows (no probabilities yet)."""
+def score_race(rs, sb, going_band, track_name, handicap, metro=False):
+    """rs = parse_race() output, sb = parse_sb() output. Returns runner rows (no probabilities yet).
+    metro=True -> locked v14 metro weights + jockey-only COMBO (2 Dec 2026)."""
     dist = rs.get('dist') or sb.get('dist')
     live = [n for n, v in sb['runners'].items() if not v['scr'] and not v['em'] and 'win' in v]
     n = len(live)
@@ -155,7 +172,7 @@ def score_race(rs, sb, going_band, track_name, handicap):
             st = [r['settle'] / r['field'] for r in runs[:3] if r.get('settle') and r.get('field')]
             p_sc = clip(9 - 6 * (sum(st) / len(st))) if st else 5.0
         v = {
-            'COMBO': s_combo({**rr, 'tab': no}, stables.get(sr['trainer'])),
+            'COMBO': s_combo_metro(rr) if metro else s_combo({**rr, 'tab': no}, stables.get(sr['trainer'])),
             'FORM': s_form(sr['figs'] if sr['figs'] not in ('', '-') else rr['figs']),
             'CLASS': s_class(runs, rs.get('prize')),
             'BARRIER': s_barrier(sr['barrier'], max(n, sr['barrier']), dist),
@@ -169,7 +186,7 @@ def score_race(rs, sb, going_band, track_name, handicap):
             'PRIZE': pm_rank[no][1] if no in pm_rank else 5.0,
             'MARKET': clip(1 + 9 * opens[no] / mo),
         }
-        wts = dict(W); wts['WEIGHT'] = w_weight
+        wts = dict(W_METRO if metro else W); wts['WEIGHT'] = w_weight
         S = sum(wts[k] * v[k] for k in v) / sum(wts.values())
         rows.append({'no': no, 'name': sr['name'], 'S': S, 'v': v, 'sr': sr, 'rr': rr, 'stage': stage,
                      'aes_rank': pace.get(no, (None,))[0], 'afs_rank': fin.get(no, (None,))[0], 'n': n})

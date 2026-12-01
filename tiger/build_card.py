@@ -17,32 +17,37 @@ from parse_rs import parse_race
 from parse_sb import parse_sb
 import tiger_engine as E
 
-ALL_MEETINGS = [  # id, R&S/Sportsbet slug, display name, going band (None = read from the live
-                  # Sportsbet header), tz = hours local time is AHEAD of AEST, rail, direction (R&S meeting page)
-    dict(id='scst', slug='sunshine-coast', track='Sunshine Coast', band='Soft', tz=0,
-         rail='+6m entire (pen 6.20)', direction='clockwise'),
-    dict(id='bun', slug='bunbury', track='Bunbury', band='Good', tz=-2,
-         rail='+6m, cutaway in straight', direction='anticlockwise'),
-    dict(id='war', slug='warrnambool', track='Warrnambool', band=None, tz=1,
-         rail='True entire circuit (pen 5.81)', direction='anticlockwise'),
-    dict(id='tra', slug='traralgon', track='Traralgon', band=None, tz=1,
-         rail='True entire circuit (pen 5.73)', direction='anticlockwise'),
-    dict(id='ncle', slug='newcastle', track='Newcastle', band=None, tz=1,
-         rail='+11m entire', direction='clockwise'),
+ALL_MEETINGS = [  # id, R&S slug, Sportsbet slug (sb), display name, going band (None = read from the live
+                  # Sportsbet header), tz = hours local time is AHEAD of AEST (halves allowed: SA = 0.5),
+                  # metro = locked v14 metro weights + jockey-only COMBO, rail, direction
+    # ---- Wed 2 Dec 2026 (Gavin's screenshot: Sandown, Warwick Farm, Balaklava, Belmont, Ipswich) ----
+    dict(id='san', slug='sandown-lakeside', sb='sandown', track='Sandown Lakeside', band=None, tz=1, metro=True,
+         rail='Out 3m entire circuit (R&S meeting page)', direction='anticlockwise'),
+    dict(id='wfm', slug='warwick-farm', sb='warwick-farm', track='Warwick Farm', band=None, tz=1, metro=True,
+         rail='+5m 1000m-WP, +3m remainder (pen 4.99, R&S meeting page)', direction='clockwise'),
+    dict(id='bal', slug='balaklava', sb='balaklava', track='Balaklava', band=None, tz=0.5, metro=False,
+         rail='+3m 950m-450m, true remainder (R&S meeting page)', direction='anticlockwise'),
+    dict(id='bel', slug='belmont-park', sb='belmont', track='Belmont', band=None, tz=-2, metro=True,
+         rail='+4m entire (R&S meeting page)', direction='anticlockwise'),
+    dict(id='ips', slug='ipswich', sb='ipswich', track='Ipswich', band=None, tz=0, metro=False,
+         rail='not fetched (R&S meeting page timed out)', direction='anticlockwise'),
 ]
-# ---- run selection (29 Nov: second batch added to the live card) ----
-#   python3 build_card.py                      -> Sunshine Coast + Bunbury (first card)
-#   python3 build_card.py war tra ncle --merge -> score only these, ADD them to the live
-#       data.json; meetings already shipped (and the COMBINED multi) are left exactly as shipped
+# ---- run selection ----
+#   python3 build_card.py                      -> every meeting above
+#   python3 build_card.py bel ips              -> only these meetings
+#   python3 build_card.py bel --merge          -> score only these, ADD them to the live data.json;
+#       meetings already shipped (and the COMBINED multi) are left exactly as shipped
 #       (no re-shipping picks once a card is out — 26 Nov lesson).
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 MERGE = '--merge' in sys.argv
-MEETINGS = [m for m in ALL_MEETINGS if m['id'] in ARGS] if ARGS else ALL_MEETINGS[:2]
+MEETINGS = [m for m in ALL_MEETINGS if m['id'] in ARGS] if ARGS else ALL_MEETINGS
 NOW = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=10)
 
 def money(x): return '$%.2f' % x
 def ampm(hhmm, tz):
-    h, m = map(int, hhmm.split(':')); h = (h - tz) % 24
+    """Local race time -> AEST clock text. Works in minutes so half-hour zones (SA) are right."""
+    h, m = map(int, hhmm.split(':')); t = (h * 60 + m - int(round(tz * 60))) % 1440
+    h, m = divmod(t, 60)
     return '%d:%02d%s' % ((h - 1) % 12 + 1, m, 'am' if h < 12 else 'pm')
 def band_of(going):
     """'Soft 7' -> ('Soft', 7). Record band used for the GOING variable."""
@@ -56,16 +61,17 @@ for M in MEETINGS:
     for f in sorted(glob.glob(f"raw/ef/{M['slug']}_R*.txt")):
         rn = f.split('_R')[1][:2]
         rs = parse_race(open(f).read(), open(f"raw/sm/{M['slug']}_R{rn}.txt").read())
-        sb = parse_sb(open(f"raw/sbp/{M['slug']}_R{rn}.txt").read())
+        sb = parse_sb(open(f"raw/sbp/{M.get('sb', M['slug'])}_R{rn}.txt").read())
         if M['band'] is None:
             M['band'], M['rating'] = band_of(sb['going'])
             M['going'] = sb['going']
         hh, mm = map(int, rs['time_local'].split(':'))
-        start = NOW.replace(hour=(hh - M['tz']) % 24, minute=mm, second=0, microsecond=0)
+        mins = (hh * 60 + mm - int(round(M['tz'] * 60))) % 1440       # local -> AEST, half hours allowed
+        start = NOW.replace(hour=mins // 60, minute=mins % 60, second=0, microsecond=0)
         if sb['jumped'] or start <= NOW + datetime.timedelta(minutes=2):
             continue                                  # race run / about to jump — off the card
         hcp = any(k in sb.get('title', '') for k in ('Hcp', '(Bm', 'Bm', 'Benchmark', 'Rating'))
-        rows = E.score_race(rs, sb, M['band'], M['track'], hcp)
+        rows = E.score_race(rs, sb, M['band'], M['track'], hcp, metro=M.get('metro', False))
         live = [n for n, v in sb['runners'].items() if not v['scr'] and not v['em'] and 'win' in v]
         if len(rows) < len(live):   # completeness gate: a runner with no form page is never filled with a default
             print('DROPPED %s R%s: form for %d of %d live runners (R&S page incomplete)' % (M['id'], rn, len(rows), len(live)))
@@ -163,9 +169,7 @@ for m in card:
     combined_pool.append((M['track'], tops[0]))
     summary.append('%s MULTI %s = %s' % (M['id'].upper(), ' × '.join('R%d %s %s' % (l['no'], l['horse'], l['price']) for l in multi['legs']), multi['odds']))
     pulled_any = m['races'][0]['sb'].get('pulled', '?') if m['races'] else '?'
-    cond = {'scst': 'Soft 6 (Sportsbet live race-day rating %s; R&S and the RQ page still showed the Fri 27/11 Good 4)' % pulled_any,
-            'bun': 'Good 4 (Sportsbet live %s and R&S agree; WA rating final 8am WST)' % pulled_any}.get(M['id']) or \
-           ('%s (Sportsbet live race-day rating %s%s)' % (M['going'], pulled_any, '; wet band, Wet Edge shadow on' if M.get('rating', 0) >= 7 else ''))
+    cond = '%s (Sportsbet live race-day rating %s%s)' % (M['going'], pulled_any, '; wet band, Wet Edge shadow on' if M.get('rating', 0) >= 7 else '')
     if M['band'] == 'Good':
         assert 'soft' not in cond.lower() and 'heavy' not in cond.lower()   # app.js wet() keys off these words
     out_meetings.append({'id': M['id'], 'track': M['track'], 'condition': cond, 'rail': M['rail'],
@@ -177,13 +181,15 @@ summary.append('COMBINED ' + ' × '.join('%s R%d %s %s' % (l['track'], l['no'], 
 
 old = json.load(open('/home/claude/duff/data.json'))
 now = NOW
-data = {'meta': {'engine': 'TIGER v14 locked (country) + GEM rev 26 Nov + MULTI',
+data = {'meta': {'engine': 'TIGER v14 locked (metro set at metro tracks, country set elsewhere) + GEM rev 26 Nov + MULTI',
                  'generated': now.strftime('%Y-%m-%d %H:%M AEST'),
-                 'label': 'Sun 29 Nov 2026 — Sunshine Coast, Bunbury',
+                 'label': NOW.strftime('%a %-d %b %Y') + ' — ' + ', '.join(m['M']['track'] for m in card),
                  'sample': ('gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. '
-                            'Going: Sportsbet live race-day rating (RA scratchings page not published; RQ page stale from Fri). '
-                            'Weights = locked v14 country set (COMBO .20, FORM .13, SECTIONALS .05); K set so top-rated averages 30%% (K %.2f). '
-                            'Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.') % K},
+                            'Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). '
+                            'Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at %s; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at %s. K set so top-rated averages 30%% (K %.2f). '
+                            'Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.') % (
+                            ', '.join(m['M']['track'] for m in card if m['M'].get('metro')) or 'none',
+                            ', '.join(m['M']['track'] for m in card if not m['M'].get('metro')) or 'none', K)},
         'racing': {'meetings': out_meetings, 'combined': comb},
         'nrl': old.get('nrl', {'games': [], 'multis': []})}
 if MERGE:
