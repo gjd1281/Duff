@@ -5,7 +5,7 @@
   "label": "Wed 2 Dec 2026 — Sandown Lakeside, Warwick Farm, Balaklava, Belmont, Ipswich · NEW APP VERSION: no Home tab at the top? Close the app fully (swipe it away) and open it again.",
   "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at Sandown Lakeside, Warwick Farm, Belmont; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Balaklava, Ipswich. K set so top-rated averages 30% (K 1.50). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.",
   "map_pulled": "2026-12-02 14:42 AEST (R&S speed map)",
-  "res_at": "16:33 AEST"
+  "res_at": "17:21 AEST"
  },
  "racing": {
   "meetings": [
@@ -348,7 +348,7 @@
       ],
       "ff": "624x23",
       "out": {
-       "st": "Interim",
+       "st": "Final",
        "t": "4:25pm",
        "pl": [
         [
@@ -409,7 +409,8 @@
         9.5,
         "14:26"
        ],
-       "ff": "2x3771"
+       "ff": "2x3771",
+       "res": "L"
       },
       "map": [[3,"Saveadateforme",15.8,17.4],[8,"Dundonald",15.8,17.5],[10,"Sarapo",15.8,17.3],[14,"Fiery Deal",15.7,17.0],[15,"Vizie",15.6,17.1],[1,"Cable Dancer",15.3,17.3],[7,"Almago",15.2,17.2],[5,"Pure Grunt",15.0,16.9],[12,"Gymkhana",14.9,16.3],[11,"She's Got The Cash",14.7,17.2],[17,"Hard To Go Wrong",14.5,17.0,"em"],[16,"Epeiric",14.0,17.0],[2,"Just Berrilliant",null,null],[4,"The Flying Popov",null,null],[9,"Millsy's Award",null,null]],
       "jk": "Blake Shinn",
@@ -419,7 +420,42 @@
        3.2,
        "14:26"
       ],
-      "ff": "1246x7"
+      "ff": "1246x7",
+      "out": {
+       "st": "Final",
+       "t": "5:00pm",
+       "pl": [
+        [
+         1,
+         10,
+         "Sarapo",
+         8.0,
+         2.15
+        ],
+        [
+         2,
+         7,
+         "Almago",
+         null,
+         1.5
+        ],
+        [
+         3,
+         9,
+         "Millsy's Award",
+         null,
+         8.25
+        ],
+        [
+         4,
+         17,
+         "Hard To Go Wrong",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 7,
@@ -985,7 +1021,8 @@
         4.2,
         "14:27"
        ],
-       "ff": "3x129x"
+       "ff": "3x129x",
+       "res": "L"
       },
       "map": [[3,"Seeiaye",17.2,18.0],[6,"Brightburn",17.0,18.1],[4,"Zoufame",16.8,18.2],[2,"Aleppo Pine",16.2,18.2],[9,"Panchenko",16.1,17.4],[5,"Internal Affairs",16.0,18.0],[10,"Wootton Way",16.0,17.0],[8,"Making News",null,null]],
       "jk": "James Mc Donald",
@@ -995,7 +1032,42 @@
        2.3,
        "14:27"
       ],
-      "ff": "211x2"
+      "ff": "211x2",
+      "out": {
+       "st": "Final",
+       "t": "4:50pm",
+       "pl": [
+        [
+         1,
+         3,
+         "Seeiaye",
+         10.0,
+         2.05
+        ],
+        [
+         2,
+         2,
+         "Aleppo Pine",
+         null,
+         4.6
+        ],
+        [
+         3,
+         6,
+         "Brightburn",
+         null,
+         1.12
+        ],
+        [
+         4,
+         10,
+         "Wootton Way",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      }
     ],
     "multi": {
@@ -1345,7 +1417,8 @@
         6.5,
         "14:27"
        ],
-       "ff": "2200x3"
+       "ff": "2200x3",
+       "res": "L"
       },
       "map": [[1,"Volkano",17.1,17.6],[3,"Cuban Waters",16.9,17.7],[8,"Liselle's Luck",16.8,16.4],[4,"Prancethrulife",16.2,17.9],[7,"Truly Elsa",16.2,17.9],[12,"Scandalist",15.9,16.2],[5,"Flyin' For Us",15.5,16.9],[11,"Hampton Belle",15.5,16.5],[6,"Stoops",15.0,16.0],[2,"Duo Perna",null,null],[9,"Unpraised",null,null],[10,"Lichester",null,null]],
       "jk": "Caitlyn Munro (a2)",
@@ -1355,7 +1428,42 @@
        3.5,
        "14:27"
       ],
-      "ff": "230x72"
+      "ff": "230x72",
+      "out": {
+       "st": "Final",
+       "t": "4:40pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Volkano",
+         2.8,
+         1.3
+        ],
+        [
+         2,
+         4,
+         "Prancethrulife",
+         null,
+         1.4
+        ],
+        [
+         3,
+         12,
+         "Scandalist",
+         null,
+         3.6
+        ],
+        [
+         4,
+         6,
+         "Stoops",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 6,
@@ -1381,7 +1489,8 @@
         12.0,
         "14:27"
        ],
-       "ff": "826120"
+       "ff": "826120",
+       "res": "L"
       },
       "map": [[5,"Limbering",16.9,16.9],[3,"Blakmax",16.7,17.8],[1,"Sir Castleton",16.6,17.3],[4,"I'm Kenny",16.2,17.2],[10,"Willaston",16.2,17.3],[9,"She Sparkles",16.1,16.4],[2,"The Mansman",16.0,17.6],[6,"Sassy Sophie",15.8,17.1],[7,"Enlist",15.8,18.1],[11,"Lake Agawam",15.4,17.5],[12,"Roll Start",14.9,16.9],[8,"Fantastic Host",14.7,16.6]],
       "jk": "Jason Holder",
@@ -1391,7 +1500,42 @@
        2.9,
        "14:27"
       ],
-      "ff": "104x22"
+      "ff": "104x22",
+      "out": {
+       "st": "Interim",
+       "t": "5:15pm",
+       "pl": [
+        [
+         1,
+         10,
+         "Willaston",
+         31.0,
+         5.5
+        ],
+        [
+         2,
+         5,
+         "Limbering",
+         null,
+         3.0
+        ],
+        [
+         3,
+         3,
+         "Blakmax",
+         null,
+         4.0
+        ],
+        [
+         4,
+         1,
+         "Sir Castleton",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 7,
@@ -1572,7 +1716,7 @@
       ],
       "ff": "29x303",
       "out": {
-       "st": "Interim",
+       "st": "Final",
        "t": "4:09pm",
        "pl": [
         [
@@ -1631,7 +1775,8 @@
         6.0,
         "14:27"
        ],
-       "ff": "605392"
+       "ff": "605392",
+       "res": "L"
       },
       "map": [[1,"Properata",16.8,17.5],[8,"London's Rascal",16.7,17.6],[9,"Magic Money",16.6,17.5],[5,"Kat Five",16.4,17.2],[11,"Ellovaman",16.2,17.3],[12,"Xelcimus",16.1,17.6],[3,"Joyoh",16.0,17.5],[7,"Backchatting",16.0,17.5],[6,"Sayersitisn'tso",15.9,17.2],[4,"Manhattan Rhythm",15.8,17.3],[10,"Sandy Cheeks",15.8,16.6],[2,"Hanselle",15.3,16.7]],
       "jk": "Holly Nottle (a1.5)",
@@ -1641,7 +1786,42 @@
        2.6,
        "14:27"
       ],
-      "ff": "132432"
+      "ff": "132432",
+      "out": {
+       "st": "Final",
+       "t": "4:44pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Properata",
+         2.0,
+         1.2
+        ],
+        [
+         2,
+         5,
+         "Kat Five",
+         null,
+         2.5
+        ],
+        [
+         3,
+         11,
+         "Ellovaman",
+         null,
+         5.5
+        ],
+        [
+         4,
+         4,
+         "Manhattan Rhythm",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 4,
@@ -2178,7 +2358,8 @@
         3.8,
         "14:27"
        ],
-       "ff": "223x41"
+       "ff": "223x41",
+       "res": "L"
       },
       "map": [[7,"Rewrite",16.7,17.4],[5,"Saint Aldwyn",16.6,17.9],[3,"Influential",16.4,17.9],[4,"Liberty Steps",16.4,17.8],[10,"Ariat",16.4,17.8],[8,"Breakout",16.3,17.4],[9,"Vin Santo",16.2,17.2],[2,"Stranglehold",15.9,17.0],[6,"No Fooling",15.8,17.7]],
       "jk": "Martin Harley",
@@ -2188,7 +2369,42 @@
        2.45,
        "14:27"
       ],
-      "ff": "051x11"
+      "ff": "051x11",
+      "out": {
+       "st": "Final",
+       "t": "4:33pm",
+       "pl": [
+        [
+         1,
+         4,
+         "Liberty Steps",
+         61.0,
+         8.0
+        ],
+        [
+         2,
+         6,
+         "No Fooling",
+         null,
+         1.5
+        ],
+        [
+         3,
+         8,
+         "Breakout",
+         null,
+         1.18
+        ],
+        [
+         4,
+         7,
+         "Rewrite",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 6,
@@ -2216,7 +2432,8 @@
         10.0,
         "14:27"
        ],
-       "ff": "5114x1"
+       "ff": "5114x1",
+       "res": "L"
       },
       "map": [[10,"Canadian Fling",16.9,17.2],[1,"Swing State",16.4,16.9],[11,"Cryption's Desire",16.3,17.1],[5,"Ninjitzou",16.2,16.8],[13,"I'm Nelson",16.0,18.0],[2,"He'sgotthesay",15.8,17.2],[3,"And I Am",15.8,17.8],[4,"Luconi",15.8,17.5],[6,"Coccinella",15.8,17.3],[12,"Techna",15.7,17.2],[7,"Wedding Vow",15.6,17.6],[14,"Snugg",15.3,16.9],[8,"Wittelsbach",14.8,16.9]],
       "jk": "Emily Pozman (a2)",
@@ -2226,7 +2443,42 @@
        4.0,
        "14:27"
       ],
-      "ff": "10x413"
+      "ff": "10x413",
+      "out": {
+       "st": "Interim",
+       "t": "5:05pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Swing State",
+         9.5,
+         2.9
+        ],
+        [
+         2,
+         11,
+         "Cryption's Desire",
+         null,
+         2.4
+        ],
+        [
+         3,
+         2,
+         "He'Sgotthesay",
+         null,
+         2.0
+        ],
+        [
+         4,
+         7,
+         "Wedding Vow",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 7,
