@@ -87,9 +87,11 @@ return'<div style="margin-top:10px;padding:9px 11px;border-top:1px dashed rgba(2
 +'<div class="res" data-id="'+id+'" data-price="'+E(g.price)+'" style="margin-top:6px"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button>'+'<input class="stk" inputmode="decimal" placeholder="$" data-id="'+id+'" value="'+(S[id]||'')+'" style="width:58px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--chalk);font:600 13px ui-monospace,monospace;padding:6px 8px">'+'</div></div>'}
 /* ---- MULTI CARD ----
    One block at the foot of a meeting: its 3-leg multi, then the day's combined multi. */
-function multicard(title,mu,showTrack){if(!mu||!mu.legs||!mu.legs.length)return"";
+/* mid = key for this phone's own stake on the multi ("<meeting id>" or "combined"), saved by home.js as "dwM" */
+function multicard(title,mu,showTrack,mid){if(!mu||!mu.legs||!mu.legs.length)return"";var ms=window.myStake?myStake(mid):"";
 return'<article class="card"><div class="meet">'+E(title)+(mu.odds?' \u00b7 \u2248 '+E(mu.odds):'')+'</div>'
-+mu.legs.map(function(l){return'<div class="sub" style="margin-top:4px"><span class="tag">'+(showTrack&&l.track?E(l.track)+' ':'')+'R'+E(l.no)+'</span> '+E(l.horse)+' <span class="pr">'+E(l.price)+'</span></div>'}).join("")+'</article>'}
++mu.legs.map(function(l){return'<div class="sub" style="margin-top:4px"><span class="tag">'+(showTrack&&l.track?E(l.track)+' ':'')+'R'+E(l.no)+'</span> '+E(l.horse)+' <span class="pr">'+E(l.price)+'</span></div>'}).join("")
++(mid?'<div class="sub" style="margin-top:8px"><span class="tag">I\u2019m on it \u2014 stake</span><input class="mstk" inputmode="decimal" placeholder="$" data-mid="'+mid+'" value="'+(ms||'')+'" style="width:64px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--chalk);font:600 13px ui-monospace,monospace;padding:6px 8px"><span class="tag">only on this phone</span></div>':'')+'</article>'}
 function racing(){var b=$("#rb");
 /* SHORT (2 Dec): every TOP at $2.20 or shorter, all meetings, in jump order — the only band that has made money (30 of 48 to 29 Nov) */
 if(vw=="short"){var sh=[];D.racing.meetings.forEach(function(m){(m.races||[]).forEach(function(r){if(!r.alt&&num(r.price)>0&&num(r.price)<=2.2)sh.push({r:r,m:m})})});
@@ -98,7 +100,7 @@ if(vw=="rough"){var out="",any=0;D.racing.meetings.forEach(function(m){(m.races|
 b.innerHTML=any?out:'<p style="color:#6E9C8C">No runners at $12 or longer across today\u2019s meetings.</p>';strike();return}
 var m=D.racing.meetings[mi];if(!m){b.innerHTML='<p style="color:#6E9C8C">No meeting data.</p>';return}
 b.innerHTML=(m.races||[]).filter(function(r){return !r.alt}).map(function(r){return slat(r,m,0)}).join("")
-+multicard(m.track+" \uD83D\uDCB0 MULTI",m.multi,0)+multicard("\uD83D\uDCB0 COMBINED MULTI",D.racing.combined,1);strike()}
++multicard(m.track+" \uD83D\uDCB0 MULTI",m.multi,0,m.id)+multicard("\uD83D\uDCB0 COMBINED MULTI",D.racing.combined,1,"combined");strike()}
 function nrl(){var n=D.nrl||{},g=(n.games||[]).slice().sort(function(a,b){return b.gd-a.gd}),t3={};g.slice(0,3).forEach(function(x){t3[x.home+x.away]=1});
 $("#nb").innerHTML='<div class="sec" style="margin-top:2px">'+E(n.engine||"GD ALGO V1")+" \u00b7 "+E(n.round||"")+'</div>'+(g.map(function(x){var tp=t3[x.home+x.away],ph=x.pick==x.home;
 return'<article class="card'+(tp?" win":"")+'"><div class="row" style="grid-template-columns:1fr auto"><div><div class="hn">'+(ph?'<span style="color:#FFB43D">'+E(x.home)+'</span>':E(x.home))+" v "+(!ph?'<span style="color:#FFB43D">'+E(x.away)+'</span>':E(x.away))+'</div><div class="sub"><span class="tag">'+E(x.line)+" "+E(x.odds)+'</span><span class="tag">TRY '+E(x.tryScorer)+'</span>'+(tp?'<span class="meet">TOP 3</span>':"")+'</div></div><div class="gd"><b>'+x.gd.toFixed(2)+'</b></div></div></article>'}).join("")||'<p style="color:#6E9C8C">No games in data.json</p>')

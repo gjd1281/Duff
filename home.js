@@ -6,7 +6,8 @@
                          with a live countdown (red under 10 min), the TOP and
                          GEM with live price and FIRMED/DRIFTED move, and a
                          "multi" tag when the race is a leg of one of your bets
-     3. My multis      — racing.mybets from data.json: legs ✅ / ❌ / ⏳,
+     3. My multis      — the card multis THIS phone has a stake on ("dwM",
+                         set in the multi card's "I'm on it" box): legs ✅ / ❌ / ⏳,
                          next leg time, stake → return
      4. Today          — TOP wins, GEM places, staked v back and profit
    It also:
@@ -53,20 +54,34 @@ function autofill(){var n=0;function put(id,v){if(v&&(!R[id]||A[id])&&R[id]!=v){
 // your own W/P/L tap takes the race off the settle list (runs alongside app.js's tap handler)
 document.addEventListener("click",function(e){var b=e.target.closest(".res button");if(!b)return;var id=b.parentNode.dataset.id;if(A[id]){delete A[id];svA()}});
 
-/* ---------- money: singles from the stake boxes, multis from racing.mybets ---------- */
+/* ---------- my multis: private to each phone ----------
+   dwM = {"<card day>|<meeting id or combined>": stake}. Keyed by card day so yesterday's
+   stake never sits on today's multi. Bets are NOT in data.json — everyone sees only their own. */
+var M={};try{M=JSON.parse(localStorage.getItem("dwM")||"{}")}catch(e){M={}}
+function day(){return String(D.meta.generated||"").slice(0,10)}
+window.myStake=function(mid){return M[day()+"|"+mid]||""};
+function mine(){var out=[];
+  (D.racing.meetings||[]).forEach(function(m){var mu=m.multi,s=M[day()+"|"+m.id];if(mu&&mu.legs&&s)out.push({name:m.track+" multi",stake:s,odds:num(mu.odds),legs:mu.legs.map(function(l){return{track:m.track,no:l.no}})})});
+  var c=D.racing.combined,cs=M[day()+"|combined"];if(c&&c.legs&&cs)out.push({name:"Combined multi",stake:cs,odds:num(c.odds),legs:c.legs.map(function(l){return{track:l.track,no:l.no}})});
+  return out}
+document.addEventListener("input",function(e){var i=e.target;if(!i.classList||!i.classList.contains("mstk"))return;
+  var v=parseFloat(i.value),k=day()+"|"+i.dataset.mid;if(v>0)M[k]=v;else delete M[k];
+  try{localStorage.setItem("dwM",JSON.stringify(M))}catch(x){}});
+
+/* ---------- money: singles from the stake boxes, multis from this phone's dwM ---------- */
 function money(){var st=0,back=0,open=0,k,ix={};
   (D.racing.meetings||[]).forEach(function(m){(m.races||[]).forEach(function(r){ix[m.id+"-"+r.no]={p:num(r.price),g:0};if(r.gem)ix[m.id+"-"+r.no+"-g"]={p:plc(r.gem.price),g:1}})});
   for(k in S){var s=+S[k]||0,x=ix[k];if(!s||!x)continue;st+=s;var v=R[k];
     if(!v)open+=s;
     else if(x.g){if(v=="W"||v=="P")back+=s*x.p}        // GEM is a PLACE bet
     else if(v=="W")back+=s*x.p}                         // TOP is a WIN bet
-  (D.racing.mybets||[]).forEach(function(b){var s=+b.stake||0;st+=s;var ls=b.legs.map(function(l){return legState(find(l.track,l.no))});
+  mine().forEach(function(b){var s=+b.stake||0;st+=s;var ls=b.legs.map(function(l){return legState(find(l.track,l.no))});
     if(ls.indexOf("L")>-1)return;if(ls.indexOf("?")>-1){open+=s;return}back+=s*(+b.odds||0)});
   return{st:st,back:back,open:open}}
 
 /* ---------- HOME render ---------- */
 function home(){var h=$("#hb");if(!h)return;var now=Date.now(),L=all(),legs={};
-  (D.racing.mybets||[]).forEach(function(b){b.legs.forEach(function(l){legs[l.track+"|"+l.no]=1})});
+  mine().forEach(function(b){b.legs.forEach(function(l){legs[l.track+"|"+l.no]=1})});
   // 1. alerts
   var al=(D.racing.meetings||[]).filter(function(m){return m.alert}).map(function(m){return'<div class="bn" style="margin-bottom:8px">⚠️ '+E(m.track)+': '+E(m.alert)+'</div>'}).join("");
   // 2. next to jump (anything jumped in the last 2 min still shows as "jumping")
@@ -81,14 +96,14 @@ function home(){var h=$("#hb");if(!h)return;var now=Date.now(),L=all(),legs={};
     +(legs[x.m.track+"|"+r.no]?'<div class="sub"><span class="tag" style="color:var(--bulb)">💰 in your multi</span></div>':'')
     +'</article>'}).join("")||'<p style="color:var(--dim);font-size:13px">No more races on this card today.</p>';
   // 3. my multis
-  var mb=(D.racing.mybets||[]).map(function(b){var hs=b.legs.map(function(l){return find(l.track,l.no)}),ls=hs.map(legState),
+  var mb=mine().map(function(b){var hs=b.legs.map(function(l){return find(l.track,l.no)}),ls=hs.map(legState),
     won=ls.filter(function(s){return s=="W"}).length,dead=ls.indexOf("L")>-1,done=!dead&&ls.indexOf("?")<0,
     nxt=hs.filter(function(h,j){return ls[j]=="?"&&h&&when(h.r.time)}).sort(function(a,b){return when(a.r.time)-when(b.r.time)})[0];  // earliest unsettled leg by jump time, not list order
     var state=dead?'<span style="color:var(--red)">LOST</span>':done?'<span style="color:var(--neon)">WON</span>':(nxt?'next '+E(nxt.r.time):'live');
     return'<article class="card" style="padding:10px 13px"><div style="display:flex;justify-content:space-between"><span class="meet">'+E(b.name)+' · $'+(+b.odds).toFixed(2)+'</span><span class="pr">'+state+'</span></div>'
     +hs.map(function(h,j){return'<div class="sub" style="margin-top:3px"><span>'+ICON[ls[j]]+'</span><span class="tag">'+(h?E(h.m.track)+' R'+h.r.no:'?')+'</span><span style="font-size:13px">'+(h?E(h.r.horse):'not on card')+'</span></div>'}).join("")
     +'<div class="sub" style="margin-top:5px"><span class="pr">$'+(+b.stake).toFixed(2)+' → $'+(b.stake*b.odds).toFixed(2)+'</span><span class="tag">'+won+' of '+hs.length+' legs won</span></div></article>'}).join("")
-    ||'<p style="color:var(--dim);font-size:13px">No multis logged for today.</p>';
+    ||'<p style="color:var(--dim);font-size:13px">No multis yet. On the Racing tab, put your stake in the \u201cI\u2019m on it\u201d box under a meeting\u2019s multi (or the combined) and it shows here. Only you see it.</p>';
   // 4. today's tally (from your taps / settle results)
   var tw=0,tn=0,gp=0,gn=0;L.forEach(function(x){var a=R[x.m.id+"-"+x.r.no],b=R[x.m.id+"-"+x.r.no+"-g"];if(a){tn++;if(a=="W")tw++}if(b){gn++;if(b!="L")gp++}});
   var $m=money(),pl=$m.back-($m.st-$m.open);
