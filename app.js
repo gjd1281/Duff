@@ -10,8 +10,10 @@
      - BACKWARD COMPATIBLE: an old-format data.json (separate "<id>-gem",
        "<id>-multi", "all-multi" blocks and alt VALUE lines) is folded into
        the new layout on load, so nothing breaks before the new data.json ships.
+   2 Dec 2026: 🏆 WON badge on a TOP or GEM marked W; GEM BET switch; 🗺 speed map per race.
    NEW data.json KEYS (all optional):
      race.gem  = {horse, price, why, fc}      GEM pick for that race
+     race.map  = [[no,"Name",AES,AFS(,"em")]] speed map, fastest away first
      race.stake = true                        TOP also cleared the edge test
      meeting.multi = {legs:[{no,horse,price}], odds}
      racing.combined = {legs:[{track,no,horse,price}], odds}
@@ -66,7 +68,7 @@ else{$("#pV").textContent="PACE LOCKED \u2014 DRY";$("#pD").textContent="Raw eng
 function slat(r,m,lbl){var a=adj(r,m),v=rate(a.g,rough(r)?"ROUGHIE":r.bet,r),c=v.c,id=m.id+"-"+r.no+(r.alt?"-a":""),cu=R[id]||"",fl=fsort(r.flags),hf=(r.why||fl.length>=2)?1:0,tp=fl.slice(0,3),sx=m.sigMax||15;
 return'<article class="card '+c+'"><div class="row"><div class="no" style="color:#0A0F08;background:#F5FF00;text-shadow:none;font-weight:800;box-shadow:0 0 10px rgba(245,255,0,.55);border-color:transparent">R'+r.no+'</div><div>'
 +(lbl?'<div class="meet">'+E(m.track)+'</div>':'')
-+'<div class="hn">'+E(r.horse)+'</div><div class="sub"><span class="pr">'+E(r.price)+'</span>'+(r.time?'<span class="tag">'+E(r.time)+'</span>':'')+'<span class="tag">TAB</span>'+((r.stake||r.value)?'<span class="tag" data-emo style="color:#FFB43D;border-color:rgba(255,180,61,.5)">\uD83E\uDDE0 EDGE</span>':'')+'<span class="tag">'+E((r.pace||"mid").toUpperCase())+'-PACE</span></div>'
++'<div class="hn">'+E(r.horse)+'<span class="gwon" data-gid="'+id+'"'+(cu=="W"?'':' hidden')+' style="margin-left:6px;vertical-align:middle;white-space:nowrap;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;color:#0A0F08;background:var(--neon);border-radius:20px;padding:3px 7px">\uD83C\uDFC6 WON</span></div><div class="sub"><span class="pr">'+E(r.price)+'</span>'+(r.time?'<span class="tag">'+E(r.time)+'</span>':'')+'<span class="tag">TAB</span>'+((r.stake||r.value)?'<span class="tag" data-emo style="color:#FFB43D;border-color:rgba(255,180,61,.5)">\uD83E\uDDE0 EDGE</span>':'')+'<span class="tag">'+E((r.pace||"mid").toUpperCase())+'-PACE</span></div>'
 +'<div class="sig"><span class="em">'+tier(r.fc)+fire(r.price)+'</span><span class="ct">SIG '+(r.fc||0)+'/'+sx+'</span></div>'
 +(hf?'<div class="ftop" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">'+tp.map(function(f){return'<span data-emo style="font:600 10px/1.4 ui-monospace,monospace;color:#00E5FF;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.3);border-radius:20px;padding:2px 8px">'+E(f)+'</span>'}).join("")+'</div>':'')
 +(hf?'<div class="flagpanel" id="fp-'+id+'" hidden style="margin-top:8px;padding:9px 11px;font-size:12px;color:#CFE8DE;background:rgba(0,0,0,.25);border-top:1px dashed rgba(0,229,255,.25)">'+(r.why?'<div style="font:400 12.5px/1.65 -apple-system,sans-serif;color:#CFE8DE">'+E(r.why)+'</div>':fl.map(function(f){return'<div style="margin:0 0 8px"><b style="color:#00E5FF;font:700 11px/1.5 ui-monospace,monospace">'+E(f)+'</b><br><span style="font:400 11.5px/1.55 -apple-system,sans-serif;color:#9FC4B6">'+E(fx(f,r))+'</span></div>'}).join(""))+'<div style="margin-top:2px;padding-top:6px;border-top:1px solid rgba(255,255,255,.07);font:500 9.5px/1.45 ui-monospace,monospace;color:#6E9C8C">Why this one, in our words \u2014 not a promise it wins.</div></div>':'')
@@ -75,7 +77,7 @@ return'<article class="card '+c+'"><div class="row"><div class="no" style="color
 +(hf?'<div class="rundown" style="margin-top:5px;font:500 9.5px/1.3 ui-monospace,monospace;color:#6E9C8C;text-align:right;max-width:112px">Straight from the numbers, no hype.</div>':'')
 +'</div></div>'
 +'<div class="res" data-id="'+id+'" data-price="'+E(r.price)+'"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button>'+'<input class="stk" inputmode="decimal" placeholder="$" data-id="'+id+'" value="'+(S[id]||'')+'" style="width:58px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--chalk);font:600 13px ui-monospace,monospace;padding:6px 8px">'+'</div>'
-+gemrow(r,m)+'</article>'}
++gemrow(r,m)+mapbox(r,m)+'</article>'}
 /* ---- GEM ROW ----
    The race's GEM pick, shown inside the same card as the TOP pick.
    Own W/P/L id (<meeting>-<race>-g) so GEM results are tracked separately.
@@ -94,6 +96,30 @@ return'<div style="margin-top:10px;padding:9px 11px;border-top:1px dashed rgba(2
 +'<div class="res" data-id="'+id+'" data-price="'+E(g.price)+'" style="margin-top:6px"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button>'+'<input class="stk" inputmode="decimal" placeholder="$" data-id="'+id+'" value="'+(S[id]||'')+'" style="width:58px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--chalk);font:600 13px ui-monospace,monospace;padding:6px 8px">'+'</div>'
 +(function(){var t=G[id]||"P";return'<div class="gbt" data-id="'+id+'"><span>BET</span>'+[["P","Place"],["E","E-W"],["W","Win"]].map(function(o){return'<button data-t="'+o[0]+'" aria-pressed="'+(t==o[0])+'">'+o[1]+'</button>'}).join("")+(t=="E"?'<span class="gnote">stake each way</span>':'')+'</div>'})()
 +'</div>'}
+/* ---- SPEED MAP (2 Dec 14:21, Gavin: "apply speed map to app") ----
+   race.map = [[saddlecloth,"Name",AES,AFS(,"em")],...] from tiger/add_speedmap.py:
+   R&S speed map, fastest early speed first, scratched runners removed (Sportsbet).
+   AES = average early speed m/s (how fast it begins), AFS = average finishing speed.
+   Bands use the ENGINE'S OWN rule (build_card.py race.pace) so the map agrees with the
+   TOP's ON/MID/BACK tag: rank 1 = LEAD; rank <= max(1, n/3) = ON PACE; rank > n - n/3 =
+   BACK; the rest MIDFIELD (n = field size, emergencies not counted). No-figure runners (first
+   starters etc.) are listed last. TOP shown yellow 🎯, GEM purple 💎, emergencies "EM".
+   Hidden behind a 🗺 MAP button so the card stays short; display only, no score change. */
+function mapbox(r,m){var mp=r.map;if(!mp||!mp.length)return"";var id="mp-"+m.id+"-"+r.no;
+var top=parseInt(r.horse,10),gem=r.gem?parseInt(r.gem.horse,10):-1;
+var rk=mp.filter(function(x){return x[2]!=null}),n=mp.filter(function(x){return x[4]!="em"}).length,on=Math.max(1,Math.floor(n/3)),bk=n-Math.floor(n/3);  /* n = field size, as the engine counts it */
+var B=[["LEAD",[]],["ON PACE",[]],["MIDFIELD",[]],["BACK",[]],["NO FIGURES",[]]];
+rk.forEach(function(x,i){var k=i+1;B[k==1?0:k<=on?1:k>bk?3:2][1].push(x)});
+mp.filter(function(x){return x[2]==null}).forEach(function(x){B[4][1].push(x)});
+function chip(x){var t=x[0]==top,g=x[0]==gem;
+  return'<span style="display:inline-block;margin:0 4px 4px 0;padding:3px 7px;border-radius:12px;font:600 11px/1.3 ui-monospace,monospace;'
+  +(t?'background:#F5FF00;color:#0A0F08':g?'background:#C9A2FF;color:#0A0F08':'background:rgba(0,229,255,.07);color:#CFE8DE;border:1px solid rgba(0,229,255,.25)')+'">'
+  +(t?'\uD83C\uDFAF ':g?'\uD83D\uDC8E ':'')+x[0]+' '+E(x[1])+(x[2]!=null?' <b>'+x[2].toFixed(1)+'</b>':'')+(x[4]=="em"?' EM':'')+'</span>'}
+return'<div style="padding:0 13px 10px"><button class="mapbtn" data-t="'+id+'" style="background:transparent;border:1px solid rgba(0,229,255,.45);color:#00E5FF;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;border-radius:20px;padding:6px 10px;cursor:pointer">\uD83D\uDDFA MAP \u25BE</button>'
++'<div id="'+id+'" hidden style="margin-top:8px;padding:9px 11px;background:rgba(0,0,0,.25);border-top:1px dashed rgba(0,229,255,.25)">'
++'<div style="font:500 10px/1.4 ui-monospace,monospace;color:#6E9C8C;margin-bottom:6px">R&amp;S speed map \u00b7 number = early speed m/s (higher = quicker away) \u00b7 '+n+' runners</div>'
++B.filter(function(b){return b[1].length}).map(function(b){return'<div style="margin-bottom:4px"><div style="font:800 9.5px/1 ui-monospace,monospace;letter-spacing:.1em;color:#00E5FF;margin:4px 0">'+b[0]+'</div>'+b[1].map(chip).join("")+'</div>'}).join("")
++'</div></div>'}
 /* ---- MULTI CARD ----
    One block at the foot of a meeting: its 3-leg multi, then the day's combined multi. */
 /* mid = key for this phone's own stake on the multi ("<meeting id>" or "combined"), saved by home.js as "dwM" */
@@ -123,6 +149,8 @@ $("#chips").onclick=function(e){var b=e.target.closest(".chip");if(b){mi=+b.data
 document.querySelector(".tabs").onclick=function(e){var b=e.target.closest("button");if(b){vw=b.dataset.v;document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",x==b)});racing()}};
 $("#rb").onclick=function(e){
 var fb=e.target.closest(".flagbtn");
+var mpb=e.target.closest(".mapbtn");   /* 🗺 MAP open / close */
+if(mpb){var mpp=document.getElementById(mpb.getAttribute("data-t"));if(mpp){var mpo=mpp.hidden;mpp.hidden=!mpo;mpb.innerHTML=mpo?"\uD83D\uDDFA MAP \u25B4":"\uD83D\uDDFA MAP \u25BE"}return}
 if(fb){var pnl=document.getElementById("fp-"+fb.getAttribute("data-t"));if(pnl){var was=pnl.hidden;pnl.hidden=!was;fb.innerHTML=was?"\uD83D\uDEA9 FLAGS \u25B4":"\uD83D\uDEA9 FLAGS \u25BE"}return}
 var b=e.target.closest(".res button");if(!b)return;var wrap=b.parentNode,id=wrap.dataset.id,v=b.dataset.v;
 if(R[id]==v){delete R[id];b.classList.remove("on")}else{R[id]=v;wrap.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");

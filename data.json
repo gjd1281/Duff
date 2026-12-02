@@ -3,7 +3,8 @@
   "engine": "TIGER v14",
   "generated": "2026-12-02 07:37 AEST · Belmont patch 10:17 AEST · prices 12:30 AEST",
   "label": "Wed 2 Dec 2026 — Sandown Lakeside, Warwick Farm, Balaklava, Belmont, Ipswich · NEW APP VERSION: no Home tab at the top? Close the app fully (swipe it away) and open it again.",
-  "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at Sandown Lakeside, Warwick Farm, Belmont; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Balaklava, Ipswich. K set so top-rated averages 30% (K 1.50). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet."
+  "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at Sandown Lakeside, Warwick Farm, Belmont; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Balaklava, Ipswich. K set so top-rated averages 30% (K 1.50). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.",
+  "map_pulled": "2026-12-02 14:29 AEST (R&S speed map)"
  },
  "racing": {
   "meetings": [
@@ -32,7 +33,8 @@
        "price": "$5.00 / pl $1.50",
        "why": "GEM (PLACE) 📍 7/12 points: placed top 3 in 4 of last 5 (+2); finishing speed AFS rank 1 (+2); early speed rank 2 — settles top 4 on the map (+1); fit: 3U (+1); bad luck last start (\"Began awkwardly, shifted out and brushed Savanina\") (+1). 3 places paid. Place $1.40 fixed (Sportsbet 7:30 AEST). Old-rule shadow: no runner with 2+ signals. Price update 12:30 AEST: win $4.80 → $5.00 (steady).",
        "fc": 7
-      }
+      },
+      "map": [[11,"Roll With It",16.2,17.0],[5,"Royal Maximus",15.9,17.5],[12,"Spin Class",15.6,16.7],[2,"Brighthill",15.3,17.1],[3,"Deal Done Fast",15.3,16.7],[4,"Exceed And Believe",15.0,16.0],[9,"Royal Canvas",15.0,17.0],[1,"Abydos",14.9,17.3],[10,"Savfield",14.0,17.0]]
      },
      {
       "no": 2,
@@ -53,7 +55,8 @@
        "price": "$10.00 / pl $2.63",
        "why": "GEM (PLACE) 📍 7/12 points: placed top 3 in 2 of last 5 (+1); placed 1/2 at this distance (+1); finishing speed AFS rank 2 (+2); early speed rank 4 — settles top 4 on the map (+1); fit: last run 15d ago (+1); bad luck last start (\"Began only fairly, bumped by Shalwedash and subsequently eas\") (+1). 3 places paid. Place $2.70 fixed (Sportsbet 7:31 AEST). Old-rule shadow: no runner with 2+ signals. Price update 12:30 AEST: win $10.00 → $10.00 (steady).",
        "fc": 7
-      }
+      },
+      "map": [[2,"Silver Lightning",16.2,17.1],[10,"Contarini",16.2,16.5],[3,"Blue And Gold",15.9,17.7],[8,"Charlotte's Web",15.6,17.7],[6,"Smart Step",15.4,17.5],[12,"Sondera",15.3,17.2],[4,"Doolin",15.0,17.0],[7,"Begonia",15.0,18.0],[5,"Pinasette",null,null],[9,"Ottolenghi",null,null]]
      },
      {
       "no": 3,
@@ -74,7 +77,8 @@
        "price": "$11.00 / pl $2.88",
        "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 2 of last 5 (+1); placed 6/10 at this distance (+1); finishing speed AFS rank 5 (+1); 2.0kg weight drop since last start (+1); fit: last run 20d ago (+1); bad luck last start (\"Began awkwardly and lost ground. Held up for clear running f\") (+1); trainer-jockey strike 22% (36 rides) (+1); won one of its last 3 starts (+2). 3 places paid. Place $2.88 fixed (Sportsbet 7:30 AEST). Old-rule shadow (no stake): 7. Holding Captive $6.50 (Soft/Heavy winner, beaten <=2L last start, won in last 3, distance winner). Price update 12:30 AEST: win $11.00 → $11.00 (steady).",
        "fc": 9
-      }
+      },
+      "map": [[6,"General Blu",16.9,18.0],[5,"Art's Alive",16.7,17.6],[7,"Holding Captive",16.7,17.5],[4,"Redders",16.6,18.2],[2,"Ten Warriors",16.3,17.9],[8,"Oceanella",16.3,17.6],[1,"Charming Nic",16.2,17.4],[3,"Deliberate Ploy",16.2,17.8]]
      },
      {
       "no": 4,
@@ -93,7 +97,8 @@
        "price": "$3.20 / pl $1.62",
        "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 2 of last 3 (+1); placed 1/2 at this distance (+1); finishing speed AFS rank 3 (+2); early speed rank 4 — settles top 4 on the map (+1); fit: 2U (+1); trainer-jockey strike 25% (126 rides) (+1); won one of its last 3 starts (+2). 2 places paid (5-runner field). Place $1.50 fixed (Sportsbet 7:30 AEST). Old-rule shadow (no stake): 2. Profumo $2.80 (Soft/Heavy winner, won in last 3, distance winner). Price update 12:30 AEST: win $2.80 → $3.20 (drifted).",
        "fc": 9
-      }
+      },
+      "map": [[7,"Relinquishing",16.5,17.9],[4,"Luna Vega",16.4,17.4],[5,"Angelic Rise",16.4,17.8],[2,"Profumo",16.1,17.5],[1,"Give It A Year",15.0,17.0]]
      },
      {
       "no": 5,
@@ -114,7 +119,8 @@
        "price": "$18.00 / pl $6.25",
        "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 5 of last 5 (+2); finishing speed AFS rank 2 (+2); 2.5kg weight drop since last start (+1); fit: last run 16d ago (+1); bad luck last start (\"Held up for clear running from the 500m until near the 300m\") (+1); won one of its last 3 starts (+2). 2 places paid (7-runner field). Place $6.25 fixed (Sportsbet 7:30 AEST). Old-rule shadow (no stake): 5. M'Lady Rose $3.70 (Soft/Heavy winner, beaten <=2L last start). Price update 12:30 AEST: win $17.00 → $18.00 (drifted).",
        "fc": 9
-      }
+      },
+      "map": [[3,"The Mean Fiddler",15.9,17.1],[2,"Gazerati",15.8,17.5],[7,"Farakta",15.5,17.6],[4,"Mister Martini",15.4,17.9],[8,"Dela Bella",15.1,17.7],[5,"M'lady Rose",15.0,17.6],[11,"Enigmatise",null,null]]
      },
      {
       "no": 6,
@@ -135,7 +141,8 @@
        "price": "$9.50 / pl $2.75",
        "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 3 of last 5 (+2); placed 2/3 at this track (+1); finishing speed AFS rank 3 (+2); class drop (last start $80k race) (+1); fit: last run 24d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $2.63 fixed (Sportsbet 7:30 AEST). Old-rule shadow (no stake): 7. Almago $5.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3). Price update 12:30 AEST: win $8.50 → $9.50 (drifted).",
        "fc": 9
-      }
+      },
+      "map": [[3,"Saveadateforme",15.8,17.4],[8,"Dundonald",15.8,17.5],[10,"Sarapo",15.8,17.3],[14,"Fiery Deal",15.7,17.0],[15,"Vizie",15.6,17.1],[1,"Cable Dancer",15.3,17.3],[7,"Almago",15.2,17.2],[5,"Pure Grunt",15.0,16.9],[12,"Gymkhana",14.9,16.3],[11,"She's Got The Cash",14.7,17.2],[17,"Hard To Go Wrong",14.5,17.0,"em"],[16,"Epeiric",14.0,17.0],[2,"Just Berrilliant",null,null],[4,"The Flying Popov",null,null],[9,"Millsy's Award",null,null]]
      },
      {
       "no": 7,
@@ -154,7 +161,8 @@
        "price": "$3.70 / pl $1.95",
        "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 3 of last 5 (+2); finishing speed AFS rank 3 (+2); early speed rank 3 — settles top 4 on the map (+1); fit: last run 19d ago (+1); trainer-jockey strike 20% (951 rides) (+1); won one of its last 3 starts (+2). 2 places paid (7-runner field). Place $2.10 fixed (Sportsbet 7:30 AEST). Old-rule shadow (no stake): 4. Carriedo $4.00 (won in last 3, course winner, distance winner). Price update 12:30 AEST: win $4.00 → $3.70 (firmed).",
        "fc": 9
-      }
+      },
+      "map": [[2,"Befuddle",17.1,17.5],[5,"Escarpa",16.8,17.6],[4,"Carriedo",16.6,17.9],[9,"Brass In Pocket",16.6,18.1],[3,"Lady Sadler",16.3,17.3],[7,"Legacy Bay",16.0,18.1],[1,"Parvenu",15.6,17.5]]
      },
      {
       "no": 8,
@@ -173,7 +181,8 @@
        "price": "$7.00 / pl $1.91",
        "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 4 of last 5 (+2); finishing speed AFS rank 4 (+1); early speed rank 3 — settles top 4 on the map (+1); fit: 3U (+1); bad luck last start (\"Slow to begin. Held up from the 500m until the 250m\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.75 fixed (Sportsbet 7:31 AEST). Old-rule shadow (no stake): 8. Efferato $6.00 (beaten <=2L last start, won in last 3, distance winner). Price update 12:30 AEST: win $6.00 → $7.00 (drifted).",
        "fc": 8
-      }
+      },
+      "map": [[7,"White Hot Mama",16.4,17.3],[11,"Centenary Florin",16.4,17.1],[4,"Vivacissimo",16.3,17.7],[9,"Discover Lupino",16.3,17.4],[8,"Efferato",16.2,17.4],[2,"Vail Mountain",15.8,16.1],[5,"Ole Royale",15.5,18.0],[3,"Master Copy",14.9,17.7]]
      }
     ],
     "multi": {
@@ -222,7 +231,8 @@
        "price": "$5.00 / pl $2.30",
        "why": "GEM (PLACE) 📍 7/12 points: placed top 3 in 2 of last 4 (+1); placed 2/4 at this distance (+1); finishing speed AFS rank 2 (+2); early speed rank 2 — settles top 4 on the map (+1); fit: 2U (+1); bad luck last start (\"Raced wide without cover throughout\") (+1). 2 places paid (7-runner field). Place $3.10 fixed (Sportsbet 7:30 AEST). Old-rule shadow: no runner with 2+ signals. Price update 12:30 AEST: win $7.50 → $5.00 (firmed).",
        "fc": 7
-      }
+      },
+      "map": [[1,"Lions Eyes",16.9,18.3],[4,"Radicals",16.6,17.8],[8,"Andarna",16.4,17.7],[7,"Appin Opal",16.2,17.8],[2,"Turtle Rising",null,null],[5,"Broadway Affairs",null,null],[6,"Perfect Perfect",null,null]]
      },
      {
       "no": 2,
@@ -243,7 +253,8 @@
        "price": "$4.20 / pl $1.95",
        "why": "GEM (PLACE) 📍 6/12 points: placed 1/2 at this track (+1); finishing speed AFS rank 3 (+2); early speed rank 3 — settles top 4 on the map (+1); class drop (last start $100k race) (+1); fit: 3U (+1). 2 places paid (7-runner field). Place $1.80 fixed (Sportsbet 7:31 AEST). Old-rule shadow: no runner with 2+ signals. Price update 12:30 AEST: win $3.70 → $4.20 (drifted).",
        "fc": 6
-      }
+      },
+      "map": [[1,"Don't Doubt Darcy",17.0,18.0],[6,"Three Prophets",17.0,17.0],[3,"Gerroa",16.0,17.0],[4,"Snitzel A'la Rouge",16.0,17.7],[7,"Athenara",15.6,17.9],[2,"Aureo",14.0,17.0],[8,"Bronze Cavalla",null,null]]
      },
      {
       "no": 3,
@@ -264,7 +275,8 @@
        "price": "$9.50 / pl $3.60",
        "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 4 of last 5 (+2); early speed rank 2 — settles top 4 on the map (+1); 4.5kg weight drop since last start (+1); fit: last run 12d ago (+1); trainer-jockey strike 50% (10 rides) (+1); won one of its last 3 starts (+2). 2 places paid (7-runner field). Place $3.30 fixed (Sportsbet 7:31 AEST). Old-rule shadow (no stake): 3. Zweigelt $8.00 (Soft/Heavy winner, won in last 3, distance winner). Price update 12:30 AEST: win $8.00 → $9.50 (drifted).",
        "fc": 8
-      }
+      },
+      "map": [[4,"Lugarno",15.7,17.4],[3,"Zweigelt",15.6,15.7],[2,"Can't Recall One",15.5,17.5],[7,"Don's Party",15.5,16.2],[1,"Saint Emilion",15.4,17.8],[5,"Sonic Bender",15.0,17.4],[6,"Philipsburg",14.0,18.0]]
      },
      {
       "no": 4,
@@ -283,7 +295,8 @@
        "price": "$6.50 / pl $2.50",
        "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 2 of last 5 (+1); placed 5/8 at this track (+1); finishing speed AFS rank 2 (+2); early speed rank 3 — settles top 4 on the map (+1); fit: last run 14d ago (+1); bad luck last start (\"Shifted in on jumping and contacted Sociable. Hampered passi\") (+1); won one of its last 3 starts (+2). 2 places paid (6-runner field). Place $2.80 fixed (Sportsbet 7:31 AEST). Old-rule shadow (no stake): 3. Manukau $7.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3, course winner). Price update 12:30 AEST: win $7.00 → $6.50 (firmed).",
        "fc": 9
-      }
+      },
+      "map": [[7,"Shady Road",17.0,18.6],[4,"Regimental Colours",16.8,17.8],[3,"Manukau",16.7,18.1],[1,"Sanctified",16.5,17.9],[2,"Good Hotspur",16.2,17.3],[8,"War King",null,null]]
      },
      {
       "no": 5,
@@ -302,7 +315,8 @@
        "price": "$12.00 / pl $4.20",
        "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 3 of last 5 (+2); finishing speed AFS rank 2 (+2); early speed rank 4 — settles top 4 on the map (+1); 4.0kg weight drop since last start (+1); fit: last run 18d ago (+1); won one of its last 3 starts (+2). 2 places paid (6-runner field). Place $3.40 fixed (Sportsbet 7:31 AEST). Old-rule shadow (no stake): 3. Leica Storm $6.00 (Soft/Heavy winner, beaten <=2L last start, course winner, distance winner). Price update 12:30 AEST: win $8.50 → $12.00 (drifted).",
        "fc": 9
-      }
+      },
+      "map": [[3,"Leica Storm",16.4,17.4],[7,"Viva Mauricio",16.4,17.7],[6,"Clancy",16.2,17.5],[5,"Chappy",16.0,17.7],[1,"Centenario",15.9,17.8],[4,"Unavoidable",15.0,17.0]]
      },
      {
       "no": 6,
@@ -323,7 +337,8 @@
        "price": "$5.00 / pl $1.75",
        "why": "GEM (PLACE) 📍 6/12 points: placed top 3 in 2 of last 5 (+1); placed 3/6 at this distance (+1); finishing speed AFS rank 2 (+2); early speed rank 3 — settles top 4 on the map (+1); fit: last run 21d ago (+1). 3 places paid. Place $1.75 fixed (Sportsbet 7:31 AEST). Old-rule shadow (no stake): 2. Miss Hades $6.50 (Soft/Heavy winner, beaten <=2L last start, course winner, distance winner). Price update 12:30 AEST: win $5.00 → $5.00 (steady).",
        "fc": 6
-      }
+      },
+      "map": [[2,"Miss Hades",16.7,17.5],[5,"Sneaky Choice",16.0,17.7],[3,"Naina",15.8,17.9],[9,"It's A Wonder",15.8,17.6],[10,"Me Me",15.7,17.9],[6,"Upwardly Mobile",15.6,17.6],[7,"Djapana",15.6,18.0],[1,"Placid Pearl",14.9,17.8]]
      },
      {
       "no": 7,
@@ -342,7 +357,8 @@
        "price": "$4.20 / pl $1.50",
        "why": "GEM (PLACE) 📍 6/12 points: placed top 3 in 3 of last 4 (+2); early speed rank 3 — settles top 4 on the map (+1); class drop (last start $160k race) (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.57 fixed (Sportsbet 7:31 AEST). Old-rule shadow (no stake): 4. Zoufame $5.00 (Soft/Heavy winner, won in last 3, course winner). Price update 12:30 AEST: win $5.00 → $4.20 (firmed).",
        "fc": 6
-      }
+      },
+      "map": [[3,"Seeiaye",17.2,18.0],[6,"Brightburn",17.0,18.1],[4,"Zoufame",16.8,18.2],[2,"Aleppo Pine",16.2,18.2],[9,"Panchenko",16.1,17.4],[5,"Internal Affairs",16.0,18.0],[10,"Wootton Way",16.0,17.0],[8,"Making News",null,null]]
      }
     ],
     "multi": {
@@ -393,7 +409,8 @@
        "price": "$3.60 / pl $1.30",
        "why": "GEM (PLACE) 📍 6/12 points: placed top 3 in 2 of last 4 (+1); placed 1/2 at this track (+1); finishing speed AFS rank 3 (+2); early speed rank 3 — settles top 4 on the map (+1); fit: 2U (+1). 3 places paid. Place $1.57 fixed (Sportsbet 7:31 AEST). Old-rule shadow: no runner with 2+ signals. Price update 12:30 AEST: win $4.60 → $3.60 (firmed).",
        "fc": 6
-      }
+      },
+      "map": [[2,"Mr Kimble",16.4,16.8],[5,"Victorium",16.3,17.2],[6,"Aliandra",16.2,17.3],[7,"Minya Murra",16.2,17.8],[8,"Prancing Lily",16.0,17.0],[9,"Princess Of Smiles",16.0,17.6],[1,"Elrond",15.0,16.8],[4,"Ambuick",null,null]]
      },
      {
       "no": 2,
@@ -412,7 +429,8 @@
        "price": "$6.00 / pl $1.70",
        "why": "GEM (PLACE) 📍 5/12 points: placed top 3 in 2 of last 5 (+1); placed 2/4 at this distance (+1); early speed rank 1 — settles top 4 on the map (+1); class drop (last start $50k race) (+1); fit: last run 18d ago (+1). 2 places paid (7-runner field). Place $1.73 fixed (Sportsbet 7:31 AEST). Old-rule shadow: no runner with 2+ signals. Price update 12:30 AEST: win $6.00 → $6.00 (steady).",
        "fc": 5
-      }
+      },
+      "map": [[7,"Champagne Ladies",16.9,17.1],[1,"Candy In Miami",16.6,17.3],[4,"Testa Dura",16.0,16.0],[11,"Secret Alliance",15.8,16.6],[14,"No Bail",15.2,16.6,"em"],[6,"Solar Flare",null,null],[8,"Front Bar Filly",null,null],[10,"Playback Time",null,null]]
      },
      {
       "no": 3,
@@ -431,7 +449,8 @@
        "price": "$5.50 / pl $1.75",
        "why": "GEM (PLACE) 📍 5/12 points: placed top 3 in 2 of last 5 (+1); placed 1/2 at this track (+1); early speed rank 2 — settles top 4 on the map (+1); fit: last run 7d ago (+1); bad luck last start (\"Steadied near the 300m when tightened between The Ice Cutter\") (+1). 3 places paid. Place $1.62 fixed (Sportsbet 7:32 AEST). Old-rule shadow (no stake): 1. Empirestateofmind $4.80 (Soft/Heavy winner, course winner, distance winner). Price update 12:30 AEST: win $4.80 → $5.50 (drifted).",
        "fc": 5
-      }
+      },
+      "map": [[2,"Flying Brant",15.6,16.8],[1,"Empirestateofmind",15.5,16.4],[6,"Rockin' Dee Fox",15.1,16.4],[8,"Fiery Moon",15.0,16.5],[9,"In Private",15.0,17.0],[3,"Tan Tat Gold",14.8,16.8],[10,"Lady Deeds",14.7,16.4],[4,"Enuff Rein",null,null],[5,"Majestic Moshe",null,null],[7,"Think Lu Bella",null,null]]
      },
      {
       "no": 4,
@@ -452,7 +471,8 @@
        "price": "$3.90 / pl $1.50",
        "why": "GEM (PLACE) 📍 7/12 points: placed top 3 in 2 of last 5 (+1); placed 9/12 at this track (+1); finishing speed AFS rank 2 (+2); early speed rank 3 — settles top 4 on the map (+1); fit: last run 17d ago (+1); bad luck last start (\"Bumped by Smashing Action on jumping. Raced keenly in the mi\") (+1). 3 places paid. Place $1.50 fixed (Sportsbet 7:31 AEST). Old-rule shadow (no stake): 2. Manage The Cycle $6.00 (Soft/Heavy winner, course winner, distance winner). Price update 12:30 AEST: win $3.70 → $3.90 (drifted).",
        "fc": 7
-      }
+      },
+      "map": [[1,"Suits",17.8,17.7],[3,"The Magistrate",17.5,17.6],[7,"Rich Lady",16.7,17.7],[2,"Manage The Cycle",15.9,18.7],[11,"My Truth",15.6,16.5],[8,"Mon Ami",14.9,14.6],[4,"Conjoin",null,null],[5,"Tall Letter",null,null],[6,"Chilli Crab",null,null],[10,"Peerless Lad",null,null]]
      },
      {
       "no": 5,
@@ -473,7 +493,8 @@
        "price": "$7.00 / pl $2.30",
        "why": "GEM (PLACE) 📍 6/12 points: placed top 3 in 3 of last 5 (+2); placed 2/3 at this track (+1); early speed rank 3 — settles top 4 on the map (+1); 4.0kg weight drop since last start (+1); fit: 2U (+1). 3 places paid. Place $2.30 fixed (Sportsbet 7:31 AEST). Old-rule shadow (no stake): 12. Scandalist $16.00 (Soft/Heavy winner, course winner, distance winner). Price update 12:30 AEST: win $7.00 → $7.00 (steady).",
        "fc": 6
-      }
+      },
+      "map": [[1,"Volkano",17.1,17.6],[3,"Cuban Waters",16.9,17.7],[8,"Liselle's Luck",16.8,16.4],[4,"Prancethrulife",16.2,17.9],[7,"Truly Elsa",16.2,17.9],[12,"Scandalist",15.9,16.2],[5,"Flyin' For Us",15.5,16.9],[11,"Hampton Belle",15.5,16.5],[6,"Stoops",15.0,16.0],[2,"Duo Perna",null,null],[9,"Unpraised",null,null],[10,"Lichester",null,null]]
      },
      {
       "no": 6,
@@ -492,7 +513,8 @@
        "price": "$14.00 / pl $3.60",
        "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 3 of last 5 (+2); placed 3/5 at this track (+1); early speed rank 4 — settles top 4 on the map (+1); fit: last run 14d ago (+1); bad luck last start (\"Began awkwardly. Momentarily held up behind Ti Tree Royal ne\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $5.00 fixed (Sportsbet 7:32 AEST). Old-rule shadow (no stake): 7. Enlist $3.90 (Soft/Heavy winner, beaten <=2L last start, course winner, distance winner). Price update 12:30 AEST: win $23.00 → $14.00 (firmed).",
        "fc": 8
-      }
+      },
+      "map": [[5,"Limbering",16.9,16.9],[3,"Blakmax",16.7,17.8],[1,"Sir Castleton",16.6,17.3],[4,"I'm Kenny",16.2,17.2],[10,"Willaston",16.2,17.3],[9,"She Sparkles",16.1,16.4],[2,"The Mansman",16.0,17.6],[6,"Sassy Sophie",15.8,17.1],[7,"Enlist",15.8,18.1],[11,"Lake Agawam",15.4,17.5],[12,"Roll Start",14.9,16.9],[8,"Fantastic Host",14.7,16.6]]
      },
      {
       "no": 7,
@@ -513,7 +535,8 @@
        "price": "$7.00 / pl $2.20",
        "why": "GEM (PLACE) 📍 6/12 points: placed top 3 in 3 of last 5 (+2); placed 4/8 at this track (+1); early speed rank 4 — settles top 4 on the map (+1); class drop (last start $32k race) (+1); bad luck last start (\"Slow to begin\") (+1). 3 places paid. Place $1.95 fixed (Sportsbet 7:32 AEST). Old-rule shadow (no stake): 1. Stolen Kiss $7.00 (Soft/Heavy winner, course winner, distance winner). Price update 12:30 AEST: win $6.00 → $7.00 (drifted).",
        "fc": 6
-      }
+      },
+      "map": [[1,"Stolen Kiss",16.7,17.5],[8,"Let It Ride",16.5,16.6],[7,"Win To Retire",16.1,17.3],[3,"Thinkingnintynine",16.0,16.0],[4,"Royal Fox",16.0,17.5],[6,"Ludina",15.9,17.0],[14,"I Run On Air",15.8,16.6],[10,"Johnny The Jet",15.0,17.0],[13,"Bush Inference",14.9,16.7],[11,"Sahha Sweetie",null,null]]
      }
     ],
     "multi": {
@@ -562,7 +585,8 @@
        "price": "$2.30 / pl $1.17",
        "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 4 of last 5 (+2); placed 3/4 at this track (+1); finishing speed AFS rank 5 (+1); early speed rank 4 — settles top 4 on the map (+1); fit: last run 14d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.20 fixed (Sportsbet 7:32 AEST). Old-rule shadow (no stake): 5. Mystic Smile $2.40 (Soft/Heavy winner, beaten <=2L last start, won in last 3). Price update 12:30 AEST: win $2.40 → $2.30 (steady).",
        "fc": 8
-      }
+      },
+      "map": [[2,"Heza Hellraiser",16.1,17.4],[4,"Lotta Charm",16.0,17.0],[8,"Aspen Ready",16.0,17.0],[5,"Mystic Smile",15.8,17.3],[3,"Blue Sparx",15.7,17.4],[9,"Sunblood",15.7,17.1],[7,"God's Enchantment",15.6,17.5],[1,"She's A Splinter",15.5,17.7],[6,"Starr Maquina",null,null]]
      },
      {
       "no": 2,
@@ -583,7 +607,8 @@
        "price": "$16.00 / pl $3.75",
        "why": "GEM (PLACE) 📍 6/12 points: finishing speed AFS rank 1 (+2); early speed rank 4 — settles top 4 on the map (+1); class drop (last start $30k race) (+1); fit: last run 14d ago (+1); bad luck last start (\"Eased, shifted out and bumped near the 150m\") (+1). 3 places paid. Place $3.75 fixed (Sportsbet 7:32 AEST). Old-rule shadow: no runner with 2+ signals. Price update 12:30 AEST: win $17.00 → $16.00 (firmed).",
        "fc": 6
-      }
+      },
+      "map": [[6,"Morikawa",16.7,17.0],[11,"Greyt Ruby",16.3,17.3],[3,"Badger Bob",16.2,16.9],[1,"Watto's Warrior",16.0,17.7],[4,"Torque Of War",15.7,16.7],[15,"Shenton Road",15.3,17.6],[12,"My Breanna",15.1,17.2],[13,"Angel Of Dreams",15.1,16.8],[8,"Violet Victory",15.0,17.0],[14,"Jousting Sticks",15.0,17.0],[7,"Cryptomania",14.7,17.5],[2,"Rocking In Broome",14.5,16.9],[5,"Air Horse One",null,null],[9,"Like A Stone",null,null],[10,"Major Encounter",null,null],[16,"Autumn Sea",null,null]]
      },
      {
       "no": 3,
@@ -602,7 +627,8 @@
        "price": "$6.00 / pl $1.88",
        "why": "GEM (PLACE) 📍 6/12 points: placed top 3 in 2 of last 5 (+1); finishing speed AFS rank 1 (+2); early speed rank 2 — settles top 4 on the map (+1); 3.0kg weight drop since last start (+1); fit: last run 14d ago (+1). 3 places paid. Place $2.15 fixed (Sportsbet 7:32 AEST). Old-rule shadow (no stake): 2. Hanselle $35.00 (Soft/Heavy winner, won in last 3, course winner). Price update 12:30 AEST: win $7.50 → $6.00 (firmed).",
        "fc": 6
-      }
+      },
+      "map": [[1,"Properata",16.8,17.5],[8,"London's Rascal",16.7,17.6],[9,"Magic Money",16.6,17.5],[5,"Kat Five",16.4,17.2],[11,"Ellovaman",16.2,17.3],[12,"Xelcimus",16.1,17.6],[3,"Joyoh",16.0,17.5],[7,"Backchatting",16.0,17.5],[6,"Sayersitisn'tso",15.9,17.2],[4,"Manhattan Rhythm",15.8,17.3],[10,"Sandy Cheeks",15.8,16.6],[2,"Hanselle",15.3,16.7]]
      },
      {
       "no": 4,
@@ -623,7 +649,8 @@
        "price": "$7.00 / pl $1.70",
        "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 3 of last 5 (+2); placed 2/2 at this track (+1); finishing speed AFS rank 5 (+1); fit: last run 20d ago (+1); trainer-jockey strike 40% (5 rides) (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.80 fixed (Sportsbet 7:32 AEST). Old-rule shadow (no stake): 4. Beyond A Doubt $6.50 (won in last 3, distance winner). Price update 12:30 AEST: win $6.50 → $7.00 (drifted).",
        "fc": 8
-      }
+      },
+      "map": [[5,"Can't Catch Me",16.2,17.6],[3,"Media Mogul",16.1,17.4],[1,"Point Gibraltar",16.0,17.3],[2,"Kings Park",16.0,17.6],[4,"Beyond A Doubt",15.9,17.4],[8,"Merchant Trader",15.8,17.6],[6,"Ginger Machino",15.7,17.3],[11,"Setagaya",15.5,17.7],[7,"Final Flush",null,null],[9,"Tangle Foot",null,null]]
      },
      {
       "no": 5,
@@ -644,7 +671,8 @@
        "price": "$17.00 / pl $4.00",
        "why": "GEM (PLACE) 📍 6/12 points: placed top 3 in 2 of last 5 (+1); early speed rank 3 — settles top 4 on the map (+1); class drop (last start $80k race) (+1); fit: last run 11d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $4.00 fixed (Sportsbet 7:32 AEST). Old-rule shadow (no stake): 8. Snip Of Gossip $7.00 (Soft/Heavy winner, beaten <=2L last start, course winner). Price update 12:30 AEST: win $14.00 → $17.00 (drifted).",
        "fc": 6
-      }
+      },
+      "map": [[7,"Obscentino",15.9,17.4],[13,"Lordgivemestrength",15.7,16.8],[1,"Atlantis Beach",15.6,17.0],[5,"Redrye",15.4,16.9],[10,"Knockoneback",15.4,17.0],[3,"Truevinsky",15.3,17.2],[16,"Whispering Pharaoh",15.3,15.7],[11,"Sunday Mass",15.2,16.8],[4,"Maxwhooshtapin",15.1,17.2],[8,"Snip Of Gossip",15.1,16.8],[2,"Neap Tide",15.0,16.8],[9,"Bob The Baker",15.0,17.0],[14,"Power Missile",15.0,16.1],[12,"Idodomya",14.9,16.5],[6,"Stylax",14.7,16.7],[15,"Warralea Diamond",null,null]]
      },
      {
       "no": 6,
@@ -663,7 +691,8 @@
        "price": "$4.60 / pl $1.70",
        "why": "GEM (PLACE) 📍 7/12 points: placed top 3 in 2 of last 5 (+1); placed 3/5 at this distance (+1); finishing speed AFS rank 2 (+2); fit: last run 14d ago (+1); bad luck last start (\"Began awkwardly\") (+1); trainer-jockey strike 20% (20 rides) (+1). 3 places paid. Place $1.73 fixed (Sportsbet 7:32 AEST). Old-rule shadow (no stake): 12. Superb Vintage $5.00 (Soft/Heavy winner, beaten <=2L last start, distance winner). Price update 12:30 AEST: win $4.80 → $4.60 (steady).",
        "fc": 7
-      }
+      },
+      "map": [[7,"Caporetto",16.6,17.4],[12,"Superb Vintage",16.3,18.3],[5,"Ruler Rocket",16.2,17.3],[6,"Enticing",16.2,17.8],[1,"History Won't Care",15.9,17.9],[3,"Forgotten Son",15.8,18.1],[4,"Lano",15.8,16.8],[8,"Conchetta's Dream",15.8,17.5],[13,"Tallangatta",15.7,15.9],[11,"Secret Identity",15.6,17.4],[2,"Brave Venture",15.5,17.6],[10,"Rocket Juice",15.2,17.1],[9,"Optimal",15.0,17.0]]
      },
      {
       "no": 7,
@@ -682,7 +711,8 @@
        "price": "$4.00 / pl $1.50",
        "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 5 of last 5 (+2); placed 3/3 at this track (+1); finishing speed AFS rank 4 (+1); early speed rank 4 — settles top 4 on the map (+1); fit: last run 21d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.50 fixed (Sportsbet 7:32 AEST). Old-rule shadow (no stake): 1. Bannered $16.00 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 12:30 AEST: win $4.20 → $4.00 (firmed).",
        "fc": 8
-      }
+      },
+      "map": [[1,"Bannered",16.7,17.5],[8,"Little Silver",16.6,17.1],[5,"A Summer Fling",16.5,17.5],[3,"Unimando",16.3,17.8],[4,"Show The Way",16.1,17.9],[13,"Saxon Jewel",16.1,16.9],[6,"Don't Declare",16.0,17.0],[10,"Manhattan Strip",16.0,17.5],[14,"Sir Duskin",16.0,17.0],[12,"Katona",15.8,17.8],[11,"Cherokee Miss",15.4,17.4],[7,"Cavallo Red",15.2,17.9],[2,"Esta Mirando",14.9,18.3]]
      },
      {
       "no": 8,
@@ -703,7 +733,8 @@
        "price": "$4.00 / pl $1.75",
        "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 4 of last 5 (+2); placed 3/4 at this track (+1); finishing speed AFS rank 3 (+2); 2.0kg weight drop since last start (+1); fit: 3U (+1); bad luck last start (\"Bumped outwards near the 150m\") (+1). 3 places paid. Place $2.05 fixed (Sportsbet 7:32 AEST). Old-rule shadow (no stake): 1. Ocean Goddess $7.50 (Soft/Heavy winner, course winner, distance winner). Price update 12:30 AEST: win $4.80 → $4.00 (firmed).",
        "fc": 8
-      }
+      },
+      "map": [[16,"Sky River",16.7,17.5],[5,"Showlas",16.4,17.5],[6,"South Hoba",16.3,16.8],[7,"Super Sentai",16.0,16.7],[3,"Barron Bill",15.9,16.8],[9,"Jackpot Bingo",15.9,17.7],[11,"Gilded Reign",15.9,17.2],[4,"Superfluous",15.8,17.9],[14,"Slick",15.8,17.3],[13,"Shaula",15.7,17.3],[8,"Eternal Romance",15.6,16.8],[10,"Leetron",15.6,17.3],[12,"The Nun",15.6,17.4],[1,"Ocean Goddess",15.5,17.6],[2,"Arizona Sky",15.1,17.6],[15,"Opal Tango",15.1,16.8]]
      }
     ],
     "multi": {
@@ -755,7 +786,8 @@
        "price": "$9.50 / pl $3.10",
        "why": "GEM (PLACE) 📍 7/12 points: placed top 3 in 2 of last 5 (+1); placed 2/4 at this distance (+1); finishing speed AFS rank 2 (+2); early speed rank 1 — settles top 4 on the map (+1); 4.0kg weight drop since last start (+1); fit: last run 19d ago (+1). 2 places paid (7-runner field). Place $3.10 fixed (Sportsbet 7:31 AEST). Old-rule shadow (no stake): 3. Blacksmith $8.50 (Soft/Heavy winner, won in last 3, distance winner). Price update 12:30 AEST: win $9.00 → $9.50 (drifted).",
        "fc": 7
-      }
+      },
+      "map": [[4,"Buckeye",16.7,18.0],[2,"Hit The Switch",16.3,17.6],[3,"Blacksmith",16.0,17.0],[1,"He's Tru Blue",15.9,18.1],[7,"Quit 'n' Tap",15.8,16.7],[5,"Playman",15.7,16.8],[6,"Problematical",null,null]]
      },
      {
       "no": 2,
@@ -774,7 +806,8 @@
        "price": "$7.50 / pl $2.00",
        "why": "GEM (PLACE) 📍 10/12 points: placed top 3 in 3 of last 5 (+2); placed 2/4 at this distance (+1); finishing speed AFS rank 1 (+2); early speed rank 4 — settles top 4 on the map (+1); fit: last run 12d ago (+1); bad luck last start (\"Lost its off-fore plate during the race\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $2.00 fixed (Sportsbet 7:31 AEST). Old-rule shadow (no stake): 8. It'Sall About Mary $7.50 (Soft/Heavy winner, won in last 3, distance winner). Price update 12:30 AEST: win $7.50 → $7.50 (steady).",
        "fc": 10
-      }
+      },
+      "map": [[5,"Aristocratic Girl",17.3,17.8],[4,"Boomshanka",17.1,16.7],[10,"Miss Rapide",17.0,16.0],[1,"Eco Force",16.8,17.7],[6,"Jada Rose",16.8,16.7],[8,"It'sall About Mary",16.8,18.0],[2,"Reconciliate",16.7,17.8],[3,"Trevatt Court",16.6,17.1],[7,"Dreams Don't Die",16.1,16.6],[9,"Subsiding",15.9,17.5]]
      },
      {
       "no": 3,
@@ -793,7 +826,8 @@
        "price": "$20.00 / pl $2.50",
        "why": "GEM (PLACE) 📍 5/12 points: finishing speed AFS rank 2 (+2); early speed rank 1 — settles top 4 on the map (+1); fit: 3U (+1); bad luck last start (\"Slow into stride. Raced greenly when placed under pressure i\") (+1). 3 places paid. Place $2.10 fixed (Sportsbet 7:31 AEST). Old-rule shadow: no runner with 2+ signals. Price update 12:30 AEST: win $13.00 → $20.00 (drifted).",
        "fc": 5
-      }
+      },
+      "map": [[6,"Vela Fortune",16.0,17.0],[8,"Paula",15.5,16.9],[7,"My House",15.4,16.4],[9,"Flashy",15.0,17.0],[10,"Bellissimo",15.0,16.0],[3,"Miss Black Betty",14.9,17.7],[1,"Motivating",null,null],[4,"Yastunnah",null,null],[5,"Baltusrol",null,null]]
      },
      {
       "no": 4,
@@ -814,7 +848,8 @@
        "price": "$61.00 / pl $11.50",
        "why": "GEM (PLACE) 📍 5/12 points: placed top 3 in 2 of last 5 (+1); finishing speed AFS rank 3 (+2); early speed rank 3 — settles top 4 on the map (+1); trainer-jockey strike 33% (6 rides) (+1). 3 places paid. Place $7.00 fixed (Sportsbet 7:31 AEST). Old-rule shadow: no runner with 2+ signals. Price update 12:30 AEST: win $31.00 → $61.00 (drifted).",
        "fc": 5
-      }
+      },
+      "map": [[9,"Little Miss Classy",16.0,17.6],[2,"Kawerau",15.9,17.0],[7,"Elemiss",15.8,16.0],[12,"Shark Park",15.8,17.0],[1,"I Am Louie",15.7,17.0],[3,"Prince Phoenix",15.7,16.3],[6,"Almaaz",15.6,17.7],[4,"Pungwe River",15.4,16.9],[11,"Rainey",15.0,17.0],[14,"Symbolise",15.0,17.0],[5,"Whiskey And Wine",null,null],[8,"Flying Poppi",null,null],[10,"Mystic Meadow",null,null],[13,"Sun In June",null,null]]
      },
      {
       "no": 5,
@@ -835,7 +870,8 @@
        "price": "$3.90 / pl $1.40",
        "why": "GEM (PLACE) 📍 7/12 points: placed top 3 in 4 of last 5 (+2); placed 3/3 at this distance (+1); early speed rank 1 — settles top 4 on the map (+1); fit: 3U (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.50 fixed (Sportsbet 7:31 AEST). Old-rule shadow (no stake): 2. Stranglehold $16.00 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 12:30 AEST: win $4.00 → $3.90 (steady).",
        "fc": 7
-      }
+      },
+      "map": [[7,"Rewrite",16.7,17.4],[5,"Saint Aldwyn",16.6,17.9],[3,"Influential",16.4,17.9],[4,"Liberty Steps",16.4,17.8],[10,"Ariat",16.4,17.8],[8,"Breakout",16.3,17.4],[9,"Vin Santo",16.2,17.2],[2,"Stranglehold",15.9,17.0],[6,"No Fooling",15.8,17.7]]
      },
      {
       "no": 6,
@@ -856,7 +892,8 @@
        "price": "$10.00 / pl $3.10",
        "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 3 of last 5 (+2); finishing speed AFS rank 2 (+2); fit: 2U (+1); trainer-jockey strike 30% (10 rides) (+1); won one of its last 3 starts (+2). 3 places paid. Place $3.10 fixed (Sportsbet 7:31 AEST). Old-rule shadow (no stake): 1. Swing State $8.50 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 12:30 AEST: win $10.00 → $10.00 (steady).",
        "fc": 8
-      }
+      },
+      "map": [[10,"Canadian Fling",16.9,17.2],[1,"Swing State",16.4,16.9],[11,"Cryption's Desire",16.3,17.1],[5,"Ninjitzou",16.2,16.8],[13,"I'm Nelson",16.0,18.0],[2,"He'sgotthesay",15.8,17.2],[3,"And I Am",15.8,17.8],[4,"Luconi",15.8,17.5],[6,"Coccinella",15.8,17.3],[12,"Techna",15.7,17.2],[7,"Wedding Vow",15.6,17.6],[14,"Snugg",15.3,16.9],[8,"Wittelsbach",14.8,16.9]]
      },
      {
       "no": 7,
@@ -875,7 +912,8 @@
        "price": "$6.50 / pl $2.15",
        "why": "GEM (PLACE) 📍 4/12 points: placed top 3 in 2 of last 5 (+1); placed 1/2 at this track (+1); early speed rank 1 — settles top 4 on the map (+1); fit: 3U (+1). 3 places paid. Place $2.05 fixed (Sportsbet 7:31 AEST). Old-rule shadow (no stake): 12. Mercatello $14.00 (Soft/Heavy winner, course winner, distance winner). Price update 12:30 AEST: win $6.00 → $6.50 (drifted).",
        "fc": 4
-      }
+      },
+      "map": [[11,"Hellarious",17.3,17.2],[1,"Imperial Force",17.2,17.9],[6,"Telling",17.0,17.0],[8,"Quein Step",16.9,18.4],[12,"Mercatello",16.9,17.8],[15,"Venom Rush",16.7,18.0,"em"],[3,"Sydney Bowler",16.1,17.9],[4,"Conflict",16.1,18.1],[5,"Cryptolini",16.0,16.0],[10,"Ave Cantare",15.9,18.1]]
      }
     ],
     "multi": {
