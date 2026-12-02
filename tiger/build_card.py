@@ -20,17 +20,20 @@ import tiger_engine as E
 ALL_MEETINGS = [  # id, R&S slug, Sportsbet slug (sb), display name, going band (None = read from the live
                   # Sportsbet header), tz = hours local time is AHEAD of AEST (halves allowed: SA = 0.5),
                   # metro = locked v14 metro weights + jockey-only COMBO, rail, direction
-    # ---- Wed 2 Dec 2026 (Gavin's screenshot: Sandown, Warwick Farm, Balaklava, Belmont, Ipswich) ----
-    dict(id='san', slug='sandown-lakeside', sb='sandown', track='Sandown Lakeside', band=None, tz=1, metro=True,
-         rail='Out 3m entire circuit (R&S meeting page)', direction='anticlockwise'),
-    dict(id='wfm', slug='warwick-farm', sb='warwick-farm', track='Warwick Farm', band=None, tz=1, metro=True,
-         rail='+5m 1000m-WP, +3m remainder (pen 4.99, R&S meeting page)', direction='clockwise'),
-    dict(id='bal', slug='balaklava', sb='balaklava', track='Balaklava', band=None, tz=0.5, metro=False,
-         rail='+3m 950m-450m, true remainder (R&S meeting page)', direction='anticlockwise'),
-    dict(id='bel', slug='belmont-park', sb='belmont', track='Belmont', band=None, tz=-2, metro=True,
-         rail='+4m entire (R&S meeting page)', direction='anticlockwise'),
-    dict(id='ips', slug='ipswich', sb='ipswich', track='Ipswich', band=None, tz=0, metro=False,
-         rail='not fetched (R&S meeting page timed out)', direction='anticlockwise'),
+    # ---- Thu 3 Dec 2026 (Gavin "Run Tiger" + Sportsbet Today screenshot; every Aus thoroughbred meeting on the
+    #      Sportsbet racing-schedule at 08:03 AEST). No metro meeting today -> country weights everywhere.
+    #      Direction = R&S past-run lines at that track (Albany 135 anti, Coffs 51 clockwise, Geelong 13 anti,
+    #      Gosford 7 clockwise, Townsville 101 clockwise). Rails: R&S meeting pages not fetched this run.
+    dict(id='gee', slug='geelong', sb='geelong', track='Geelong', band=None, tz=1, metro=False,
+         rail='not fetched', direction='anticlockwise'),
+    dict(id='gos', slug='gosford', sb='gosford', track='Gosford', band=None, tz=1, metro=False,
+         rail='not fetched', direction='clockwise'),
+    dict(id='cof', slug='coffs-harbour', sb='coffs-harbour', track='Coffs Harbour', band=None, tz=1, metro=False,
+         rail='not fetched', direction='clockwise'),
+    dict(id='tvl', slug='townsville', sb='townsville', track='Townsville', band=None, tz=0, metro=False,
+         rail='not fetched', direction='clockwise'),
+    dict(id='alb', slug='albany', sb='albany', track='Albany', band=None, tz=-2, metro=False,
+         rail='not fetched', direction='anticlockwise'),
 ]
 # ---- run selection ----
 #   python3 build_card.py                      -> every meeting above
