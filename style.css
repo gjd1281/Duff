@@ -1,6 +1,6 @@
 :root{--void:#04120E;--deep:#071B16;--panel:#0C241D;--line:rgba(61,245,192,.16);--neon:#3DF5C0;--bulb:#FFB43D;--chalk:#E8F1EC;--dim:#6E9C8C;--red:#FF5C4D;--p:14px;--r:12px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;color:var(--chalk);font:15px/1.5 Inter,-apple-system,system-ui,sans-serif;overflow-x:hidden;background:var(--void);background-image:linear-gradient(rgba(61,245,192,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(61,245,192,.035) 1px,transparent 1px);background-size:34px 34px;background-attachment:fixed}
+body{margin:0;color:var(--chalk);font:15px/1.5 Inter,-apple-system,system-ui,sans-serif;overflow-x:hidden;background:var(--void);background-image:linear-gradient(rgba(var(--neonr),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--neonr),.035) 1px,transparent 1px);background-size:34px 34px;background-attachment:fixed}
 h1{margin:0;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase}
 .w{max-width:760px;margin:0 auto;padding:0 var(--p)}
 header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,var(--void) 84%,transparent);padding-top:calc(env(safe-area-inset-top) + 12px)}
@@ -9,12 +9,12 @@ header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,var(--v
 .mark::before{content:"\1F405";position:absolute;left:-14px;top:50%;transform:translateY(-50%);font-size:62px;opacity:.13;filter:grayscale(1) brightness(1.7);pointer-events:none;z-index:0}
 .mark h1,.mark em{position:relative;z-index:1}
 .mark h1{font-size:30px;font-weight:800;line-height:1;letter-spacing:.01em}
-.mark h1 span{color:var(--bulb);text-shadow:0 0 20px rgba(255,180,61,.5)}
-.mark em{font:800 15px "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.2em;color:var(--neon);border:1px solid var(--line);border-radius:5px;padding:2px 7px;text-shadow:0 0 14px rgba(61,245,192,.5)}
+.mark h1 span{color:var(--bulb);text-shadow:0 0 20px rgba(var(--bulbr),.5)}
+.mark em{font:800 15px "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.2em;color:var(--neon);border:1px solid var(--line);border-radius:5px;padding:2px 7px;text-shadow:0 0 14px rgba(var(--neonr),.5)}
 #stamp{margin-left:auto;text-align:right;font:500 9.5px "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--dim);line-height:1.5}
 .seg{display:flex;gap:2px;background:var(--deep);border:1px solid var(--line);border-radius:99px;padding:3px;margin-bottom:12px}
 .seg button{flex:1;border:0;background:none;color:var(--dim);font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.2em;padding:9px 0;border-radius:99px;transition:.2s}
-.seg button[aria-selected=true]{background:linear-gradient(135deg,var(--neon),#26C79B);color:var(--void);box-shadow:0 0 22px rgba(61,245,192,.3)}
+.seg button[aria-selected=true]{background:linear-gradient(135deg,var(--neon),var(--neon2));color:var(--void);box-shadow:0 0 22px rgba(var(--neonr),.3)}
 .chips{display:flex;gap:7px;overflow-x:auto;padding:0 0 12px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--deep);color:var(--dim);border-radius:var(--r);padding:8px 14px;font:700 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.14em;transition:.2s}
@@ -31,7 +31,7 @@ header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,var(--v
 .pace .d{margin-left:auto;text-align:right;font-size:11px;color:var(--dim);max-width:58%;line-height:1.4}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tabs button{flex:1;border:1px solid var(--line);background:var(--deep);color:var(--dim);border-radius:var(--r);padding:10px 4px;font:700 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.18em;transition:.2s}
-.tabs button[aria-selected=true]{border-color:var(--neon);color:var(--neon);background:linear-gradient(180deg,rgba(61,245,192,.1),transparent);box-shadow:0 0 18px rgba(61,245,192,.14)}
+.tabs button[aria-selected=true]{border-color:var(--neon);color:var(--neon);background:linear-gradient(180deg,rgba(var(--neonr),.1),transparent);box-shadow:0 0 18px rgba(var(--neonr),.14)}
 .card{position:relative;background:linear-gradient(135deg,var(--panel),var(--deep));border:1px solid var(--line);border-radius:var(--r);margin-bottom:9px;overflow:hidden}
 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--dim)}
 .card.win::before{background:var(--neon);box-shadow:0 0 12px var(--neon)}
@@ -47,19 +47,19 @@ header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,var(--v
 .sig .em{font-size:14px;letter-spacing:1px}
 .sig .ct{font:600 11px "IBM Plex Mono",monospace;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
 .gd{text-align:right;min-width:104px}
-.gd b{display:block;font:600 24px/1 "IBM Plex Mono",monospace;color:var(--bulb);text-shadow:0 0 16px rgba(255,180,61,.3)}
-.gd b.up{color:var(--neon);text-shadow:0 0 16px rgba(61,245,192,.35)}
+.gd b{display:block;font:600 24px/1 "IBM Plex Mono",monospace;color:var(--bulb);text-shadow:0 0 16px rgba(var(--bulbr),.3)}
+.gd b.up{color:var(--neon);text-shadow:0 0 16px rgba(var(--neonr),.35)}
 .gd b.dn{color:var(--red);text-shadow:none}
 .gd i{display:block;font:800 17px "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.09em;margin-top:6px;white-space:nowrap}
-.gd i.win{color:var(--neon);text-shadow:0 0 14px rgba(61,245,192,.4)}
-.gd i.place{color:var(--bulb);text-shadow:0 0 14px rgba(255,180,61,.35)}
+.gd i.win{color:var(--neon);text-shadow:0 0 14px rgba(var(--neonr),.4)}
+.gd i.place{color:var(--bulb);text-shadow:0 0 14px rgba(var(--bulbr),.35)}
 .gd i.roughie{color:var(--red)}
 .res{display:flex;gap:7px;padding:0 13px 12px 64px}
 .res button{background:var(--void);border:1px solid var(--line);border-radius:7px;padding:5px 15px;color:var(--dim);font:700 12px "Barlow Condensed",sans-serif;letter-spacing:.18em;transition:.15s}
-.res button.on[data-v=W]{background:var(--neon);color:var(--void);border-color:var(--neon);box-shadow:0 0 16px rgba(61,245,192,.4)}
-.res button.on[data-v=P]{background:var(--bulb);color:var(--void);border-color:var(--bulb);box-shadow:0 0 16px rgba(255,180,61,.35)}
+.res button.on[data-v=W]{background:var(--neon);color:var(--void);border-color:var(--neon);box-shadow:0 0 16px rgba(var(--neonr),.4)}
+.res button.on[data-v=P]{background:var(--bulb);color:var(--void);border-color:var(--bulb);box-shadow:0 0 16px rgba(var(--bulbr),.35)}
 .res button.on[data-v=L]{background:var(--red);color:#fff;border-color:var(--red)}
-.strike{position:sticky;bottom:0;background:rgba(4,18,14,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:11px var(--p) calc(11px + env(safe-area-inset-bottom));margin:16px calc(var(--p)*-1) 0;display:flex;align-items:center;gap:13px}
+.strike{position:sticky;bottom:0;background:rgba(var(--voidr),.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:11px var(--p) calc(11px + env(safe-area-inset-bottom));margin:16px calc(var(--p)*-1) 0;display:flex;align-items:center;gap:13px}
 .strike b{font:600 23px "IBM Plex Mono",monospace;color:var(--neon)}
 .strike small{font-size:10px;color:var(--dim);line-height:1.45}
 .strike button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--dim);border-radius:7px;padding:6px 12px;font:700 10px "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase}
@@ -76,15 +76,48 @@ header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,var(--v
 .bk{display:flex;gap:8px;margin:16px 0 28px}
 .bk a{flex:1;text-align:center;text-decoration:none;border:1px solid var(--line);background:var(--deep);color:var(--chalk);border-radius:var(--r);padding:12px 4px;font:700 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.16em}
 .ft{font-size:10.5px;color:var(--dim);text-align:center;padding-bottom:22px;line-height:1.7;letter-spacing:.04em}
-.bn{border:1px solid rgba(255,180,61,.4);background:rgba(255,180,61,.08);color:var(--bulb);border-radius:var(--r);padding:10px 13px;font-size:12px;margin-bottom:12px}
+.bn{border:1px solid rgba(var(--bulbr),.4);background:rgba(var(--bulbr),.08);color:var(--bulb);border-radius:var(--r);padding:10px 13px;font-size:12px;margin-bottom:12px}
 .meet{font:700 10px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:var(--neon);text-transform:uppercase}
 #toast{position:fixed;left:0;right:0;top:38%;z-index:99;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .3s}
 #toast.show{opacity:1}
-#toast span{background:rgba(4,18,14,.93);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--neon);border-radius:16px;padding:20px 30px;font:800 30px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--neon);text-align:center;box-shadow:0 0 50px rgba(61,245,192,.45);max-width:88vw}
-#toast.bad span{border-color:var(--red);color:var(--red);box-shadow:0 0 50px rgba(255,92,77,.45)}
+#toast span{background:rgba(var(--voidr),.93);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--neon);border-radius:16px;padding:20px 30px;font:800 30px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--neon);text-align:center;box-shadow:0 0 50px rgba(var(--neonr),.45);max-width:88vw}
+#toast.bad span{border-color:var(--red);color:var(--red);box-shadow:0 0 50px rgba(var(--redr),.45)}
 [hidden]{display:none!important}
 /* GEM BET switch (2 Dec 14:15): Place / E-W / Win under the GEM stake box */
 .gbt{display:flex;align-items:center;gap:5px;margin-top:6px;font:700 9.5px/1 ui-monospace,monospace;letter-spacing:.08em;color:var(--dim)}
 .gbt button{background:var(--void);border:1px solid var(--line);border-radius:7px;padding:4px 9px;color:var(--dim);font:700 11px "Barlow Condensed",sans-serif;letter-spacing:.12em}
-.gbt button[aria-pressed=true]{background:#C9A2FF;color:var(--void);border-color:#C9A2FF}
+.gbt button[aria-pressed=true]{background:var(--gem);color:var(--void);border-color:var(--gem)}
 .gbt .gnote{font-weight:500;letter-spacing:0}
+/* =====================================================================
+   THEMES (2 Dec 14:51, Gavin: "options like sun and moon but add more eg fluro")
+   Every colour in style.css and app.js now comes from these variables, so a theme
+   is just a set of values. html[data-theme=…] is set by the theme picker (app.js
+   THEME PICKER, remembered on the phone as "dwTheme").
+   Colour MEANING is kept in every theme: --neon = WIN / good (W button, backed,
+   profit), --red = LOSS / drifted, --bulb = highlight, --top = the TOP pick chip,
+   --gem = the GEM, --cy = accent (flags, map). *-r variables are the same colours
+   as "r,g,b" for see-through tints: rgba(var(--cyr),.25).
+   Day ☀️ is the Night palette flipped by the old invert filter (html.day), as before.
+   ===================================================================== */
+:root{--neon2:#26C79B;--ink:#0A0F08;--cy:#00E5FF;--soft:#9FC4B6;--txt2:#CFE8DE;--top:#F5FF00;--gem:#C9A2FF;
+  --cyr:0,229,255;--neonr:61,245,192;--bulbr:255,180,61;--redr:255,92,77;--voidr:4,18,14;--gemr:201,162,255;--topr:245,255,0}
+/* ⚡ FLURO — black-light neon: lime wins, hot-pink accents, highlighter yellow */
+html[data-theme=fluro]{--neon2:#2BD10F;--void:#000000;--deep:#07000C;--panel:#10001C;--line:rgba(255,43,214,.22);--neon:#39FF14;--bulb:#FFE600;
+  --chalk:#FFFFFF;--dim:#B07CE0;--red:#FF3B3B;--ink:#000000;--cy:#FF2BD6;--soft:#E7B8FF;--txt2:#F6E8FF;--top:#FFE600;--gem:#00F0FF;
+  --cyr:255,43,214;--neonr:57,255,20;--bulbr:255,230,0;--redr:255,59,59;--voidr:0,0,0;--gemr:0,240,255;--topr:255,230,0}
+/* 🏇 TURF — racecourse green, gold, white-rail */
+html[data-theme=turf]{--neon2:#5BD64C;--void:#05180B;--deep:#082211;--panel:#0D2F18;--line:rgba(232,197,71,.2);--neon:#7CFF6B;--bulb:#E8C547;
+  --chalk:#F4F1E6;--dim:#8DAA8A;--red:#FF6A55;--ink:#0B1A0E;--cy:#E8C547;--soft:#C3D8BC;--txt2:#E6EFE0;--top:#F4F1E6;--gem:#D9A6FF;
+  --cyr:232,197,71;--neonr:124,255,107;--bulbr:232,197,71;--redr:255,106,85;--voidr:5,24,11;--gemr:217,166,255;--topr:244,241,230}
+/* 🏉 MAROON — Origin night: maroon and gold */
+html[data-theme=maroon]{--neon2:#D9A63A;--void:#170409;--deep:#22060D;--panel:#310A14;--line:rgba(242,193,78,.22);--neon:#F2C14E;--bulb:#FFD98A;
+  --chalk:#FFF6F0;--dim:#B98A93;--red:#FF6B6B;--ink:#1A0508;--cy:#F2C14E;--soft:#E6C5CB;--txt2:#F7E7EA;--top:#F2C14E;--gem:#E9A8FF;
+  --cyr:242,193,78;--neonr:242,193,78;--bulbr:255,217,138;--redr:255,107,107;--voidr:23,4,9;--gemr:233,168,255;--topr:242,193,78}
+/* theme picker (app.js) */
+#thPick{position:fixed;top:56px;right:10px;z-index:9998;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;
+  background:rgba(var(--voidr),.96);border:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#thPick[hidden]{display:none}
+#thPick button{display:flex;align-items:center;gap:8px;min-width:118px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);
+  background:transparent;color:var(--chalk);font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+#thPick button[aria-pressed=true]{border-color:var(--neon);box-shadow:0 0 12px rgba(var(--neonr),.35)}
+#thPick button span{font-size:16px;letter-spacing:0}
