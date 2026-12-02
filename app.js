@@ -376,7 +376,7 @@ if(vw=="top5"){top5()}else{racing()}};
    but almost see through background".
    - A second section in the theme menu (🏆 CHAMPION SILKS). It sits ON TOP of whichever
      theme is picked (Night/Day/Fluro/Turf/Maroon all stay); "No silk" turns it off.
-   - The wallpaper is one fixed layer (#silkBg) behind everything at SILK_OP strength
+   - The wallpaper is one fixed layer (#silkBg) behind everything at SILK_OP strength (.30 since 09:19)
      (almost see-through). Cards, prices and the TOP/GEM/win/loss colours are untouched.
    - Remembered on this phone as "dwSilk". In Day mode the layer is flipped back
      (see html.day #silkBg in the theme picker) so the real colours show.
@@ -389,7 +389,7 @@ if(vw=="top5"){top5()}else{racing()}};
      Makybe Diva   royal blue, white Southern Cross, red-and-white checks (2026 Melbourne Cup Carnival mag; VRC)
    Each tile: [key, name, tile width, tile height, SVG body]. */
 (function(){
-  var SILK_OP=.13;   /* wallpaper strength: .13 = almost see-through; raise for bolder */
+  var SILK_OP=.3;    /* wallpaper strength (3 Dec 09:19 Gavin: "more visible" -> .30, was .13); higher = bolder */
   var C=[
    ["caviar","Black Caviar",44,44,'<rect width="44" height="44" fill="#F4A08A"/><circle cx="11" cy="11" r="6" fill="#111"/><circle cx="33" cy="33" r="6" fill="#111"/>'],
    ["winx","Winx",64,56,'<rect width="64" height="56" fill="#1A2A5E"/><path d="M14 42V16l10 14 10-14v26" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M42 6h18l-9 9z" fill="#fff"/>'],
