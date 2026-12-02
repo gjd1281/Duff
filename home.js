@@ -9,11 +9,13 @@
      3. My multis      — the card multis THIS phone has a stake on ("dwM",
                          set in the multi card's "I'm on it" box): legs ✅ / ❌ / ⏳,
                          next leg time, stake → return
-     4. Today          — TOP wins, GEM places, staked v back and profit
+     4. Today          — TOP wins, GEM places (+ 🏆 GEMs that won), staked v back and profit
    It also:
      - fills W/P/L from race.res / race.gem.res in data.json (written at settle)
        when you haven't tapped one yourself — your own tap always wins
      - saves the $ stake boxes on each pick (localStorage "dwS")
+     - saves how each GEM was backed — Place / E-W / Win switch (localStorage "dwG",
+       2 Dec 14:15) — so a GEM winner pays the win price when it was backed to win
    WHY: the card is one meeting at a time; on a five-meeting day the next race
         is usually at a different track. This puts "what's next and how am I
         going" on the first screen without changing the Racing tab.
@@ -32,6 +34,8 @@ function when(t){var m=/^(\d{1,2}):(\d{2})\s*([ap]m)$/i.exec(String(t||"").trim(
 function left(ms){var m=Math.round(ms/60000);if(m<=0)return"jumping";return m<60?m+" min":Math.floor(m/60)+"h "+(m%60)+"m"}
 // place price out of "$5.00 / pl $2.30"
 function plc(p){var m=/pl \$([\d.]+)/.exec(String(p||""));return m?+m[1]:0}
+// win price = the first $ figure ("$5.00 / pl $2.30" -> 5, "$7" win-only GEM -> 7)
+function wpr(p){var m=/\$([\d.]+)/.exec(String(p||""));return m?+m[1]:0}
 // first price-move flag on a TOP (🟢 FIRMED / 🔴 DRIFTED)
 function mv(r){var f=(r.flags||[]).filter(function(x){return /FIRMED|DRIFTED/.test(x)})[0];
   return f?(/FIRMED/.test(f)?'<span style="color:var(--neon)">firmed</span>':'<span style="color:var(--red)">drifted</span>'):""}
@@ -70,11 +74,16 @@ document.addEventListener("input",function(e){var i=e.target;if(!i.classList||!i
 
 /* ---------- money: singles from the stake boxes, multis from this phone's dwM ---------- */
 function money(){var st=0,back=0,open=0,k,ix={};
-  (D.racing.meetings||[]).forEach(function(m){(m.races||[]).forEach(function(r){ix[m.id+"-"+r.no]={p:num(r.price),g:0};if(r.gem)ix[m.id+"-"+r.no+"-g"]={p:plc(r.gem.price),g:1}})});
-  for(k in S){var s=+S[k]||0,x=ix[k];if(!s||!x)continue;st+=s;var v=R[k];
-    if(!v)open+=s;
-    else if(x.g){if(v=="W"||v=="P")back+=s*x.p}        // GEM is a PLACE bet
-    else if(v=="W")back+=s*x.p}                         // TOP is a WIN bet
+  (D.racing.meetings||[]).forEach(function(m){(m.races||[]).forEach(function(r){ix[m.id+"-"+r.no]={p:num(r.price),g:0};if(r.gem)ix[m.id+"-"+r.no+"-g"]={p:plc(r.gem.price),w:wpr(r.gem.price),g:1}})});
+  for(k in S){var s=+S[k]||0,x=ix[k];if(!s||!x)continue;var v=R[k];
+    if(!x.g){st+=s;if(!v)open+=s;else if(v=="W")back+=s*x.p;continue}   // TOP is a WIN bet
+    // GEM: backed the way its BET switch says (G, from app.js). Default Place.
+    //   P place  — W or P pays the place price
+    //   W win    — only W pays, at the win price
+    //   E e-w    — stake on win + same stake on place (outlay is double the box)
+    var t=G[k]||"P",out=t=="E"?2*s:s;st+=out;if(!v){open+=out;continue}
+    if(t!="P"&&v=="W")back+=s*x.w;
+    if(t!="W"&&(v=="W"||v=="P"))back+=s*x.p}
   mine().forEach(function(b){var s=+b.stake||0;st+=s;var ls=b.legs.map(function(l){return legState(find(l.track,l.no))});
     if(ls.indexOf("L")>-1)return;if(ls.indexOf("?")>-1){open+=s;return}back+=s*(+b.odds||0)});
   return{st:st,back:back,open:open}}
@@ -105,14 +114,14 @@ function home(){var h=$("#hb");if(!h)return;var now=Date.now(),L=all(),legs={};
     +'<div class="sub" style="margin-top:5px"><span class="pr">$'+(+b.stake).toFixed(2)+' → $'+(b.stake*b.odds).toFixed(2)+'</span><span class="tag">'+won+' of '+hs.length+' legs won</span></div></article>'}).join("")
     ||'<p style="color:var(--dim);font-size:13px">No multis yet. On the Racing tab, put your stake in the \u201cI\u2019m on it\u201d box under a meeting\u2019s multi (or the combined) and it shows here. Only you see it.</p>';
   // 4. today's tally (from your taps / settle results)
-  var tw=0,tn=0,gp=0,gn=0;L.forEach(function(x){var a=R[x.m.id+"-"+x.r.no],b=R[x.m.id+"-"+x.r.no+"-g"];if(a){tn++;if(a=="W")tw++}if(b){gn++;if(b!="L")gp++}});
+  var tw=0,tn=0,gp=0,gn=0,gw=0;L.forEach(function(x){var a=R[x.m.id+"-"+x.r.no],b=R[x.m.id+"-"+x.r.no+"-g"];if(a){tn++;if(a=="W")tw++}if(b){gn++;if(b!="L")gp++;if(b=="W")gw++}});
   var $m=money(),pl=$m.back-($m.st-$m.open);
   var tile=function(l,v){return'<div class="lg" style="padding:10px 12px"><div class="tag">'+l+'</div><div class="hn" style="font-size:20px;margin-top:3px">'+v+'</div></div>'};
   h.innerHTML=al
     +'<div class="sec" style="margin-top:4px">Next to jump</div>'+nj
     +'<div class="sec">My multis</div>'+mb
     +'<div class="sec">Today</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">'
-    +tile("TOPs won",tw+" / "+tn)+tile("GEMs placed",gp+" / "+gn)
+    +tile("TOPs won",tw+" / "+tn)+tile("GEMs placed",gp+" / "+gn+(gw?'<span style="display:block;font-size:12px;color:var(--neon);margin-top:2px">\uD83C\uDFC6 '+gw+' won</span>':''))
     +tile("Staked · back","$"+$m.st.toFixed(0)+" · $"+$m.back.toFixed(2))
     +tile("Profit (settled)",'<span style="color:'+(pl>=0?'var(--neon)':'var(--red)')+'">'+(pl>=0?"+":"−")+"$"+Math.abs(pl).toFixed(2)+'</span>')+'</div>'
     +'<p style="color:var(--dim);font-size:11px;margin-top:8px">Bets still running: $'+$m.open.toFixed(2)+'. Stakes and taps are saved on this phone only.</p>'}
@@ -136,6 +145,13 @@ document.addEventListener("input",function(e){var i=e.target;if(!i.classList||!i
   var v=parseFloat(i.value);if(v>0)S[i.dataset.id]=v;else delete S[i.dataset.id];
   try{localStorage.setItem("dwS",JSON.stringify(S))}catch(x){}});
 
+// GEM BET switch (Place / E-W / Win) on the Racing tab: save on this phone, redraw the switch
+document.addEventListener("click",function(e){var b=e.target.closest(".gbt button");if(!b)return;
+  var w=b.parentNode,id=w.dataset.id,t=b.dataset.t;if(t=="P")delete G[id];else G[id]=t;
+  try{localStorage.setItem("dwG",JSON.stringify(G))}catch(x){}
+  w.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x==b)});
+  var n=w.querySelector(".gnote");if(t=="E"&&!n){n=document.createElement("span");n.className="gnote";n.textContent="stake each way";w.appendChild(n)}else if(t!="E"&&n)n.remove()});
+
 /* ---------- start-up (called by app.js after data.json loads) ---------- */
 /* ---------- new card day: archive yesterday's taps ----------
    W/P/L ids are "<meeting>-<race>" (e.g. san-3), so a tap from an earlier Sandown card
@@ -145,8 +161,8 @@ document.addEventListener("input",function(e){var i=e.target;if(!i.classList||!i
 function newDay(){var day=String(D.meta.generated||"").slice(0,10),was="";try{was=localStorage.getItem("dwDay")||""}catch(e){}
   if(!day||was==day)return 0;var n=0,tag=(was||"before")+"|";
   (D.racing.meetings||[]).forEach(function(m){(m.races||[]).forEach(function(r){[m.id+"-"+r.no,m.id+"-"+r.no+"-g"].forEach(function(id){
-    if(R[id]){R[tag+id]=R[id];delete R[id];n++}if(S[id])delete S[id];if(A[id])delete A[id]})})});
-  try{localStorage.setItem("dwDay",day);localStorage.setItem("dwS",JSON.stringify(S))}catch(e){}sv();svA();return n}
+    if(R[id]){R[tag+id]=R[id];delete R[id];n++}if(S[id])delete S[id];if(G[id])delete G[id];if(A[id])delete A[id]})})});
+  try{localStorage.setItem("dwDay",day);localStorage.setItem("dwS",JSON.stringify(S));localStorage.setItem("dwG",JSON.stringify(G))}catch(e){}sv();svA();return n}
 window.homeInit=function(){var moved=newDay();if(autofill()||moved){racing();strike()}mode("H");
   setInterval(function(){if(!$("#pH").hidden)home()},30000)};   // countdowns tick every 30 s
 window.homeRender=home;
@@ -158,7 +174,7 @@ window.homeRender=home;
    card (meta.generated) has changed, it reloads itself at a NEW address (?v=…), which forces
    iOS to fetch fresh files. It won't reload while you're typing a stake.
    RULE: bump APP_V here, "v" in version.json and the ?v= tags in index.html together. */
-var APP_V="20261202d";
+var APP_V="20261202e";
 function check(){if(document.hidden)return;var a=document.activeElement;if(a&&a.tagName=="INPUT")return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
     if(!v)return;var gen=D.meta&&D.meta.generated||"";

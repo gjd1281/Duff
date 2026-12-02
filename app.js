@@ -16,10 +16,10 @@
      meeting.multi = {legs:[{no,horse,price}], odds}
      racing.combined = {legs:[{track,no,horse,price}], odds}
    ===================================================================== */
-var D={meta:{engine:"TIGER v12",generated:"",label:"data.json not loaded",sample:true},racing:{meetings:[]},nrl:{games:[],multis:[]}},mi=0,vw="card",R={},S={};  /* S = $ stakes per pick id (2 Dec), saved as "dwS" */
+var D={meta:{engine:"TIGER v12",generated:"",label:"data.json not loaded",sample:true},racing:{meetings:[]},nrl:{games:[],multis:[]}},mi=0,vw="card",R={},S={},G={};  /* S = $ stakes per pick id (2 Dec), saved as "dwS"; G = how each GEM was backed, "P" place (default) / "E" each-way / "W" win, saved as "dwG" (2 Dec 14:15) */
 var $=function(s){return document.querySelector(s)};
 var E=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-function ld(){try{R=JSON.parse(localStorage.getItem("dw")||"{}")}catch(e){R={}}try{S=JSON.parse(localStorage.getItem("dwS")||"{}")}catch(e){S={}}}
+function ld(){try{R=JSON.parse(localStorage.getItem("dw")||"{}")}catch(e){R={}}try{S=JSON.parse(localStorage.getItem("dwS")||"{}")}catch(e){S={}}try{G=JSON.parse(localStorage.getItem("dwG")||"{}")}catch(e){G={}}}
 function sv(){try{localStorage.setItem("dw",JSON.stringify(R))}catch(e){}}
 function wet(m){var c=(m.condition||"").toLowerCase();return c.indexOf("soft")>-1||c.indexOf("heavy")>-1}
 function adj(r,m){if(!wet(m))return{g:r.gd,d:0};var d=r.pace=="on"?.3:r.pace=="back"?-.3:0;return{g:Math.round((r.gd+d)*100)/100,d:d}}
@@ -78,13 +78,22 @@ return'<article class="card '+c+'"><div class="row"><div class="no" style="color
 +gemrow(r,m)+'</article>'}
 /* ---- GEM ROW ----
    The race's GEM pick, shown inside the same card as the TOP pick.
-   Own W/P/L id (<meeting>-<race>-g) so GEM results are tracked separately. */
+   Own W/P/L id (<meeting>-<race>-g) so GEM results are tracked separately.
+   2 Dec 14:15 (Gavin: "a gem has won but it only says place"):
+     - 🏆 WON badge beside the GEM name when its result is W (tap or settle)
+     - BET switch Place / E-W / Win under the stake box, so the Home tally pays
+       a winner the way it was actually backed. Place is the default (the engine's
+       GEM is a place bet); E-W = the stake box amount on win AND on place. */
 function gemrow(r,m){var g=r.gem;if(!g)return"";var id=m.id+"-"+r.no+"-g",cu=R[id]||"";
 return'<div style="margin-top:10px;padding:9px 11px;border-top:1px dashed rgba(201,162,255,.35);background:rgba(201,162,255,.06)">'
 +'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div><span data-emo style="font:800 10px/1 ui-monospace,monospace;letter-spacing:.08em;color:#C9A2FF">\uD83D\uDC8E GEM</span> '
-+'<b style="font-size:15px">'+E(g.horse)+'</b></div><span class="pr">'+E(g.price)+'</span></div>'
++'<b style="font-size:15px">'+E(g.horse)+'</b>'
++'<span class="gwon" data-gid="'+id+'"'+(cu=="W"?'':' hidden')+' style="margin-left:6px;white-space:nowrap;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;color:#0A0F08;background:var(--neon);border-radius:20px;padding:3px 7px">\uD83C\uDFC6 WON</span>'
++'</div><span class="pr">'+E(g.price)+'</span></div>'
 +(g.why?'<div style="margin-top:4px;font:400 11.5px/1.5 -apple-system,sans-serif;color:#9FC4B6">'+E(g.why)+'</div>':'')
-+'<div class="res" data-id="'+id+'" data-price="'+E(g.price)+'" style="margin-top:6px"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button>'+'<input class="stk" inputmode="decimal" placeholder="$" data-id="'+id+'" value="'+(S[id]||'')+'" style="width:58px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--chalk);font:600 13px ui-monospace,monospace;padding:6px 8px">'+'</div></div>'}
++'<div class="res" data-id="'+id+'" data-price="'+E(g.price)+'" style="margin-top:6px"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button>'+'<input class="stk" inputmode="decimal" placeholder="$" data-id="'+id+'" value="'+(S[id]||'')+'" style="width:58px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--chalk);font:600 13px ui-monospace,monospace;padding:6px 8px">'+'</div>'
++(function(){var t=G[id]||"P";return'<div class="gbt" data-id="'+id+'"><span>BET</span>'+[["P","Place"],["E","E-W"],["W","Win"]].map(function(o){return'<button data-t="'+o[0]+'" aria-pressed="'+(t==o[0])+'">'+o[1]+'</button>'}).join("")+(t=="E"?'<span class="gnote">stake each way</span>':'')+'</div>'})()
++'</div>'}
 /* ---- MULTI CARD ----
    One block at the foot of a meeting: its 3-leg multi, then the day's combined multi. */
 /* mid = key for this phone's own stake on the multi ("<meeting id>" or "combined"), saved by home.js as "dwM" */
@@ -120,6 +129,7 @@ if(R[id]==v){delete R[id];b.classList.remove("on")}else{R[id]=v;wrap.querySelect
 var pr=num(wrap.dataset.price);
 if(v=="W"&&pr>=12)toast("Your shout",0);
 else if(v=="L"&&pr>0&&pr<3)toast("Don\u2019t back against me",1)}
+var gw=document.querySelector('.gwon[data-gid="'+id+'"]');if(gw)gw.hidden=R[id]!="W";   /* GEM \uD83C\uDFC6 WON badge follows the tap (2 Dec) */
 sv();strike()};
 $("#rst").onclick=function(){R={};sv();racing();strike()};
 [["#mR",1],["#mN",0]].forEach(function(p){$(p[0]).onclick=function(){$("#mR").setAttribute("aria-selected",!!p[1]);$("#mN").setAttribute("aria-selected",!p[1]);$("#pR").hidden=!p[1];$("#pN").hidden=!!p[1];$("#sb").hidden=!p[1];scrollTo(0,0)}});
