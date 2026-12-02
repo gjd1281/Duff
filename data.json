@@ -5,7 +5,7 @@
   "label": "Wed 2 Dec 2026 — Sandown Lakeside, Warwick Farm, Balaklava, Belmont, Ipswich · NEW APP VERSION: no Home tab at the top? Close the app fully (swipe it away) and open it again.",
   "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at Sandown Lakeside, Warwick Farm, Belmont; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Balaklava, Ipswich. K set so top-rated averages 30% (K 1.50). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.",
   "map_pulled": "2026-12-02 14:42 AEST (R&S speed map)",
-  "res_at": "18:26 AEST"
+  "res_at": "20:07 AEST"
  },
  "racing": {
   "meetings": [
@@ -2103,7 +2103,8 @@
         4.2,
         "14:27"
        ],
-       "ff": "15x452"
+       "ff": "15x452",
+       "res": "L"
       },
       "map": [[7,"Caporetto",16.6,17.4],[12,"Superb Vintage",16.3,18.3],[5,"Ruler Rocket",16.2,17.3],[6,"Enticing",16.2,17.8],[1,"History Won't Care",15.9,17.9],[3,"Forgotten Son",15.8,18.1],[4,"Lano",15.8,16.8],[8,"Conchetta's Dream",15.8,17.5],[13,"Tallangatta",15.7,15.9],[11,"Secret Identity",15.6,17.4],[2,"Brave Venture",15.5,17.6],[10,"Rocket Juice",15.2,17.1],[9,"Optimal",15.0,17.0]],
       "jk": "Fred W Kersley",
@@ -2113,7 +2114,42 @@
        2.8,
        "14:27"
       ],
-      "ff": "33612x"
+      "ff": "33612x",
+      "out": {
+       "st": "Final",
+       "t": "6:20pm",
+       "pl": [
+        [
+         1,
+         8,
+         "Conchetta's Dream",
+         2.8,
+         1.35
+        ],
+        [
+         2,
+         12,
+         "Superb Vintage",
+         null,
+         1.6
+        ],
+        [
+         3,
+         6,
+         "Enticing",
+         null,
+         7.5
+        ],
+        [
+         4,
+         1,
+         "History Won't Care",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 7,
@@ -2139,7 +2175,8 @@
         4.2,
         "14:27"
        ],
-       "ff": "2x2111"
+       "ff": "2x2111",
+       "res": "P"
       },
       "map": [[1,"Bannered",16.7,17.5],[8,"Little Silver",16.6,17.1],[5,"A Summer Fling",16.5,17.5],[3,"Unimando",16.3,17.8],[4,"Show The Way",16.1,17.9],[13,"Saxon Jewel",16.1,16.9],[6,"Don't Declare",16.0,17.0],[10,"Manhattan Strip",16.0,17.5],[14,"Sir Duskin",16.0,17.0],[12,"Katona",15.8,17.8],[11,"Cherokee Miss",15.4,17.4],[7,"Cavallo Red",15.2,17.9],[2,"Esta Mirando",14.9,18.3]],
       "jk": "William Pike",
@@ -2149,7 +2186,42 @@
        2.6,
        "14:27"
       ],
-      "ff": "4x3x31"
+      "ff": "4x3x31",
+      "out": {
+       "st": "Final",
+       "t": "7:00pm",
+       "pl": [
+        [
+         1,
+         2,
+         "Esta Mirando",
+         12.0,
+         2.8
+        ],
+        [
+         2,
+         3,
+         "Unimando",
+         null,
+         1.5
+        ],
+        [
+         2,
+         6,
+         "Don't Declare",
+         null,
+         1.35
+        ],
+        [
+         4,
+         5,
+         "A Summer Fling",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 8,
@@ -2177,7 +2249,8 @@
         3.9,
         "14:26"
        ],
-       "ff": "135x23"
+       "ff": "135x23",
+       "res": "L"
       },
       "map": [[16,"Sky River",16.7,17.5],[5,"Showlas",16.4,17.5],[6,"South Hoba",16.3,16.8],[7,"Super Sentai",16.0,16.7],[3,"Barron Bill",15.9,16.8],[9,"Jackpot Bingo",15.9,17.7],[11,"Gilded Reign",15.9,17.2],[4,"Superfluous",15.8,17.9],[14,"Slick",15.8,17.3],[13,"Shaula",15.7,17.3],[8,"Eternal Romance",15.6,16.8],[10,"Leetron",15.6,17.3],[12,"The Nun",15.6,17.4],[1,"Ocean Goddess",15.5,17.6],[2,"Arizona Sky",15.1,17.6],[15,"Opal Tango",15.1,16.8]],
       "jk": "William Pike",
@@ -2187,7 +2260,42 @@
        4.8,
        "14:26"
       ],
-      "ff": "838x77"
+      "ff": "838x77",
+      "out": {
+       "st": "Final",
+       "t": "7:40pm",
+       "pl": [
+        [
+         1,
+         12,
+         "The Nun",
+         23.0,
+         5.5
+        ],
+        [
+         2,
+         7,
+         "Super Sentai",
+         null,
+         8.0
+        ],
+        [
+         3,
+         8,
+         "Eternal Romance",
+         null,
+         5.5
+        ],
+        [
+         4,
+         3,
+         "Barron Bill",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      }
     ],
     "multi": {
