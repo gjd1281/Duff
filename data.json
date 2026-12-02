@@ -41,7 +41,9 @@
         19.0,
         8.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODM1/flamingo-flyer_64x64.png",
+       "silkc": "NAVY BLUE, TURQUOISE EPAULETTES, WHITE SLEEVES AND CAP"
       },
       "jk": "Luke Currie",
       "bar": 9,
@@ -51,7 +53,9 @@
        3.6,
        "8:15"
       ],
-      "map": [[2,"Parak",16.6,17.9],[3,"Top Speed",16.4,16.9],[1,"Flamingo Flyer",16.0,18.5],[9,"Kirkstone",16.0,17.0],[7,"East Indies",15.1,17.6],[4,"Ballsintheair",15.0,17.0],[5,"Minello",null,null],[6,"Take Cover",null,null],[8,"Imamagnus",null,null]]
+      "map": [[2,"Parak",16.6,17.9],[3,"Top Speed",16.4,16.9],[1,"Flamingo Flyer",16.0,18.5],[9,"Kirkstone",16.0,17.0],[7,"East Indies",15.1,17.6],[4,"Ballsintheair",15.0,17.0],[5,"Minello",null,null],[6,"Take Cover",null,null],[8,"Imamagnus",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODM1/kirkstone_64x64.png",
+      "silkc": "WHITE, AQUA DIAMOND BAND AND AQUA EPAULETTES, AQUA AND YELLOW BANDS AND ARMBANDS, WHITE CAP"
      },
      {
       "no": 2,
@@ -77,7 +81,9 @@
         12.0,
         7.5,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODM2/cruise-on-bye_64x64.png",
+       "silkc": "ROYAL BLUE, RED DICE AND SEAMS"
       },
       "jk": "Billy Egan",
       "bar": 3,
@@ -87,7 +93,9 @@
        2.3,
        "8:15"
       ],
-      "map": [[3,"Run Run Win",16.2,17.2],[11,"Tiffany",16.2,17.3],[7,"Cruise On Bye",16.1,17.2],[5,"Verismo",16.0,17.3],[4,"Tandarra",15.8,17.1],[9,"Lilac Storm",15.0,16.0],[2,"Riveting",null,null],[6,"Are Forever",null,null],[8,"Hot Samba",null,null],[10,"Rwanda",null,null]]
+      "map": [[3,"Run Run Win",16.2,17.2],[11,"Tiffany",16.2,17.3],[7,"Cruise On Bye",16.1,17.2],[5,"Verismo",16.0,17.3],[4,"Tandarra",15.8,17.1],[9,"Lilac Storm",15.0,16.0],[2,"Riveting",null,null],[6,"Are Forever",null,null],[8,"Hot Samba",null,null],[10,"Rwanda",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODM2/verismo_64x64.png",
+      "silkc": "ROYAL BLUE"
      },
      {
       "no": 3,
@@ -113,7 +121,9 @@
         8.5,
         7.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODM3/unannounced_64x64.png",
+       "silkc": "WHITE, RED SASH, WHITE, RED AND BLACK HOOPED SLEEVES, WHITE, RED AND BLACK SPOTS CAP"
       },
       "jk": "Teodore Nugent",
       "bar": 9,
@@ -123,7 +133,9 @@
        2.4,
        "8:15"
       ],
-      "map": [[9,"Unannounced",16.5,16.5],[2,"Fram Strait",16.3,17.4],[5,"Pinamilloy",16.0,16.8],[13,"Storm Bella",16.0,17.0],[6,"Slugger",15.9,17.3],[1,"Fear The Impact",15.2,16.9],[8,"Transmitting",14.0,17.0],[11,"Huntrix",14.0,17.0],[3,"Unaipon",null,null],[4,"Artistic Power",null,null],[10,"Emerald Lady",null,null]]
+      "map": [[9,"Unannounced",16.5,16.5],[2,"Fram Strait",16.3,17.4],[5,"Pinamilloy",16.0,16.8],[13,"Storm Bella",16.0,17.0],[6,"Slugger",15.9,17.3],[1,"Fear The Impact",15.2,16.9],[8,"Transmitting",14.0,17.0],[11,"Huntrix",14.0,17.0],[3,"Unaipon",null,null],[4,"Artistic Power",null,null],[10,"Emerald Lady",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODM3/pinamilloy_64x64.png",
+      "silkc": "YELLOW AND NAVY BLUE STRIPES, STARS CAP"
      },
      {
       "no": 4,
@@ -149,7 +161,9 @@
         2.8,
         2.1,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODMw/the-pallet-man_64x64.png",
+       "silkc": "SKY BLUE AND PURPLE DIAMONDS"
       },
       "jk": "Craig Williams",
       "bar": 6,
@@ -159,7 +173,9 @@
        1.65,
        "8:15"
       ],
-      "map": [[3,"Chiquitipapa",16.0,16.0],[8,"Stoneflight",16.0,17.0],[9,"The Pallet Man",16.0,17.0],[11,"Rapid Fury",16.0,13.0],[4,"Montoya Mak",15.3,17.5],[6,"Turquoise Parrot",14.8,16.6],[5,"Rough Act",14.1,17.0],[7,"Gunnatippatinnie",null,null]]
+      "map": [[3,"Chiquitipapa",16.0,16.0],[8,"Stoneflight",16.0,17.0],[9,"The Pallet Man",16.0,17.0],[11,"Rapid Fury",16.0,13.0],[4,"Montoya Mak",15.3,17.5],[6,"Turquoise Parrot",14.8,16.6],[5,"Rough Act",14.1,17.0],[7,"Gunnatippatinnie",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODMw/stoneflight_64x64.png",
+      "silkc": "WHITE, RED HEXAGON, CURVED SHOULDERS, RED DOUBLE ARMBANDS, LOGO AND CAP"
      },
      {
       "no": 5,
@@ -185,7 +201,9 @@
         5.0,
         9.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODMx/ryanman_64x64.png",
+       "silkc": "WHITE, GOLD AND NAVY BLUE ANGLE HORSESHOE, NAVY BLUE SLEEVES AND CAP"
       },
       "jk": "Billy Egan",
       "bar": 3,
@@ -195,7 +213,9 @@
        2.9,
        "8:15"
       ],
-      "map": [[3,"Diamond War",16.8,17.4],[1,"Ryanman",16.5,16.8],[9,"Fashion Fighter",16.3,17.4],[5,"Strangethingdesire",16.1,17.3],[6,"Nothin' Wong Here",16.0,17.0],[10,"Sotomayor",16.0,17.3],[7,"Bertrand",15.6,16.7],[8,"Winning Toast",15.6,16.9],[4,"Gunado",15.5,17.3],[2,"Winston",15.0,17.0]]
+      "map": [[3,"Diamond War",16.8,17.4],[1,"Ryanman",16.5,16.8],[9,"Fashion Fighter",16.3,17.4],[5,"Strangethingdesire",16.1,17.3],[6,"Nothin' Wong Here",16.0,17.0],[10,"Sotomayor",16.0,17.3],[7,"Bertrand",15.6,16.7],[8,"Winning Toast",15.6,16.9],[4,"Gunado",15.5,17.3],[2,"Winston",15.0,17.0]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODMx/nothin-wong-here_64x64.png",
+      "silkc": "GREEN, PURPLE STAR ON CAP"
      },
      {
       "no": 6,
@@ -221,7 +241,9 @@
         8.5,
         9.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODMy/marco-polo_64x64.png",
+       "silkc": "ROYAL BLUE, WHITE STRIPES, ROYAL BLUE KANGAROO, SLEEVES AND CAP"
       },
       "jk": "Cian Macredmond",
       "bar": 4,
@@ -231,7 +253,9 @@
        2.7,
        "8:15"
       ],
-      "map": [[10,"Hurco",16.4,16.7],[1,"Couldthisbetheone",16.2,17.0],[11,"Monsun's Pride",16.2,16.5],[14,"Rippa Buddy",15.9,16.7],[12,"Open Fire",15.8,16.5],[2,"Patsy's Star",15.7,16.7],[5,"Lunar Force",15.7,17.4],[3,"Desert Anthem",15.6,17.5],[13,"Dirty Robber",15.6,17.6],[7,"Marco Polo",15.5,17.4],[9,"Which Floor",15.1,17.0],[6,"Al's Diemen",15.0,17.0],[4,"Warchime",14.0,17.0]]
+      "map": [[10,"Hurco",16.4,16.7],[1,"Couldthisbetheone",16.2,17.0],[11,"Monsun's Pride",16.2,16.5],[14,"Rippa Buddy",15.9,16.7],[12,"Open Fire",15.8,16.5],[2,"Patsy's Star",15.7,16.7],[5,"Lunar Force",15.7,17.4],[3,"Desert Anthem",15.6,17.5],[13,"Dirty Robber",15.6,17.6],[7,"Marco Polo",15.5,17.4],[9,"Which Floor",15.1,17.0],[6,"Al's Diemen",15.0,17.0],[4,"Warchime",14.0,17.0]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODMy/desert-anthem_64x64.png",
+      "silkc": "GREEN, WHITE DR MOTIF, BLACK DIAGONAL STRIPED SLEEVES, STRIPED CAP"
      },
      {
       "no": 7,
@@ -257,7 +281,9 @@
         12.0,
         10.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODMz/surprisatic_64x64.png",
+       "silkc": "NAVY BLUE, LIME GREEN DIAMOND, ARMBANDS AND CAP WITH NAVY BLUE DIAMOND"
       },
       "jk": "Jamie Mott",
       "bar": 8,
@@ -267,7 +293,9 @@
        2.4,
        "8:15"
       ],
-      "map": [[7,"Miss Toronado",17.1,17.7],[3,"Masked Marauder",16.9,17.7],[1,"Surprisatic",16.6,18.5],[10,"Mayfair Street",16.5,17.6],[5,"My Zephyr",16.4,18.5],[13,"Wild Roses Grow",16.3,17.9],[11,"Swoboda",16.2,18.0],[6,"Dynamite Dancer",16.1,17.6],[9,"Mr Natural",15.1,18.1]]
+      "map": [[7,"Miss Toronado",17.1,17.7],[3,"Masked Marauder",16.9,17.7],[1,"Surprisatic",16.6,18.5],[10,"Mayfair Street",16.5,17.6],[5,"My Zephyr",16.4,18.5],[13,"Wild Roses Grow",16.3,17.9],[11,"Swoboda",16.2,18.0],[6,"Dynamite Dancer",16.1,17.6],[9,"Mr Natural",15.1,18.1]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODMz/mr-natural_64x64.png",
+      "silkc": "YELLOW, ROYAL BLUE KNIGHT, ROYAL BLUE AND YELLOW STRIPE SLEEVES, YELLOW AND ROYAL BLUE STAR CAP"
      },
      {
       "no": 8,
@@ -293,7 +321,9 @@
         6.0,
         9.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODM0/oyster-lane_64x64.png",
+       "silkc": "WHITE, NAVY BLUE HORSEHEAD WITH STAR, NAVY BLUE SLEEVES AND CAP, WHITE TASSEL"
       },
       "jk": "Thomas Stockdale",
       "bar": 10,
@@ -303,7 +333,9 @@
        3.2,
        "8:15"
       ],
-      "map": [[3,"Les Braves",16.7,17.3],[6,"Coronation Turbo",16.6,16.8],[10,"Oyster Lane",16.5,17.9],[17,"Classy Sassy",16.4,16.9,"em"],[15,"Blondeau",16.3,18.4,"em"],[1,"Buzitup",16.1,18.1],[7,"Jamesjohno",16.1,17.3],[2,"Royal Infantry",16.0,18.0],[14,"Celtic Spy",16.0,18.0],[8,"Le Beau Gosse",15.8,17.4],[13,"Hey Jessie",15.6,17.7],[4,"Whiskey Joe",15.4,16.9],[9,"Osaka Castle",15.4,17.1],[18,"Keep Thinking",14.8,16.8,"em"]]
+      "map": [[3,"Les Braves",16.7,17.3],[6,"Coronation Turbo",16.6,16.8],[10,"Oyster Lane",16.5,17.9],[17,"Classy Sassy",16.4,16.9,"em"],[15,"Blondeau",16.3,18.4,"em"],[1,"Buzitup",16.1,18.1],[7,"Jamesjohno",16.1,17.3],[2,"Royal Infantry",16.0,18.0],[14,"Celtic Spy",16.0,18.0],[8,"Le Beau Gosse",15.8,17.4],[13,"Hey Jessie",15.6,17.7],[4,"Whiskey Joe",15.4,16.9],[9,"Osaka Castle",15.4,17.1],[18,"Keep Thinking",14.8,16.8,"em"]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODM0/whiskey-joe_64x64.png",
+      "silkc": "BLACK AND SILVER HALVES, RED BAND, BLACK SLEEVES, RED ARMBANDS AND CAP"
      }
     ],
     "multi": {
@@ -358,7 +390,9 @@
         3.1,
         2.25,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzk1/miss-malice_64x64.png",
+       "silkc": "BLACK, REDFOX RACING LOGO, RED ARMBANDS, QUARTERED CAP WITH LOGO"
       },
       "jk": "Jason Collett",
       "bar": 6,
@@ -368,7 +402,9 @@
        3.5,
        "8:15"
       ],
-      "map": [[3,"Proverb",16.0,16.9],[2,"Ken The Red",null,null],[4,"Refractive",null,null],[5,"Bonnie Rebel",null,null],[6,"Miss Malice",null,null],[7,"Requisite",null,null],[8,"Sweet Amber",null,null]]
+      "map": [[3,"Proverb",16.0,16.9],[2,"Ken The Red",null,null],[4,"Refractive",null,null],[5,"Bonnie Rebel",null,null],[6,"Miss Malice",null,null],[7,"Requisite",null,null],[8,"Sweet Amber",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzk1/proverb_64x64.png",
+      "silkc": "DARK GREEN, GOLD EPAULETTES"
      },
      {
       "no": 2,
@@ -394,7 +430,9 @@
         3.9,
         3.8,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzk2/navy-slippers_64x64.png",
+       "silkc": "RED, BLUEBLOOD LOGO, RED SLEEVES, RED CAP, WHITE STAR"
       },
       "jk": "Braith Nock",
       "bar": 6,
@@ -404,7 +442,9 @@
        2.9,
        "8:15"
       ],
-      "map": [[6,"Lindos",16.8,16.9],[5,"Highland Lad",16.7,16.9],[7,"Navy Slippers",16.2,17.0],[9,"Sheer Shame",16.1,16.8],[1,"Halekulani",16.0,16.0],[10,"Still Rising",15.8,16.9],[3,"Leica Fox",15.1,17.0],[8,"North Star Miss",14.9,17.3]]
+      "map": [[6,"Lindos",16.8,16.9],[5,"Highland Lad",16.7,16.9],[7,"Navy Slippers",16.2,17.0],[9,"Sheer Shame",16.1,16.8],[1,"Halekulani",16.0,16.0],[10,"Still Rising",15.8,16.9],[3,"Leica Fox",15.1,17.0],[8,"North Star Miss",14.9,17.3]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzk2/halekulani_64x64.png",
+      "silkc": "PURPLE, LIME GREEN SPOTS AND SLEEVES"
      },
      {
       "no": 3,
@@ -430,7 +470,9 @@
         7.5,
         6.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzk3/alnair_64x64.png",
+       "silkc": "ROYAL BLUE, WHITE HORSESHOE, BLACK AND WHITE CHECKED SLEEVES AND CAP"
       },
       "jk": "Zac Lloyd",
       "bar": 2,
@@ -440,7 +482,9 @@
        1.6,
        "8:15"
       ],
-      "map": [[9,"Wealthy Investor",16.5,16.9],[2,"Monkhana",16.1,17.5],[4,"Serpico",15.8,18.0],[1,"Alnair",15.6,17.6],[3,"Stellar Rhonda",15.6,17.7],[7,"Verry Stella",15.0,17.0]]
+      "map": [[9,"Wealthy Investor",16.5,16.9],[2,"Monkhana",16.1,17.5],[4,"Serpico",15.8,18.0],[1,"Alnair",15.6,17.6],[3,"Stellar Rhonda",15.6,17.7],[7,"Verry Stella",15.0,17.0]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzk3/stellar-rhonda_64x64.png",
+      "silkc": "WHITE, GREEN CHECKS, ROYAL BLUE SLEEVES AND CHECKED CAP"
      },
      {
       "no": 4,
@@ -466,7 +510,9 @@
         151.0,
         151.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzkx/power-hungry_64x64.png",
+       "silkc": "BLACK, WHITE HOOPED SLEEVES AND CAP"
       },
       "jk": "Zac Lloyd",
       "bar": 8,
@@ -476,7 +522,9 @@
        1.95,
        "8:15"
       ],
-      "map": [[3,"Power Hungry",17.3,17.1],[4,"Street Jewel",16.3,17.5],[2,"King For A Day",15.8,17.3],[1,"Gondorff",14.6,17.5],[6,"Years Gone By",null,null],[7,"Global Light",null,null],[8,"Jeroboam",null,null],[11,"Sioux",null,null]]
+      "map": [[3,"Power Hungry",17.3,17.1],[4,"Street Jewel",16.3,17.5],[2,"King For A Day",15.8,17.3],[1,"Gondorff",14.6,17.5],[6,"Years Gone By",null,null],[7,"Global Light",null,null],[8,"Jeroboam",null,null],[11,"Sioux",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzkx/street-jewel_64x64.png",
+      "silkc": "ORANGE, GREEN BAND AND ARMBANDS, QUARTERED CAP"
      },
      {
       "no": 5,
@@ -502,7 +550,9 @@
         5.0,
         2.9,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzky/marchon_64x64.png",
+       "silkc": "WHITE, FLOWER ON HORSE HEAD SYMBOL, NAVY SLEEVES, ORANGE STARS, NAVY CAP, ORANGE STAR"
       },
       "jk": "Andrew Adkins",
       "bar": 7,
@@ -512,7 +562,9 @@
        3.1,
        "8:15"
       ],
-      "map": [[10,"Very Sirius",16.8,17.1],[2,"Marchon",16.2,17.7],[3,"Short Sea",16.1,17.2],[9,"Take Flight",16.1,18.1],[4,"Latteragh",16.0,18.0],[11,"Paji Briway",15.9,17.5],[1,"Agraffe Rocket",15.2,17.8]]
+      "map": [[10,"Very Sirius",16.8,17.1],[2,"Marchon",16.2,17.7],[3,"Short Sea",16.1,17.2],[9,"Take Flight",16.1,18.1],[4,"Latteragh",16.0,18.0],[11,"Paji Briway",15.9,17.5],[1,"Agraffe Rocket",15.2,17.8]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzky/latteragh_64x64.png",
+      "silkc": "YELLOW, BLUE SPOTS"
      },
      {
       "no": 6,
@@ -538,7 +590,9 @@
         9.5,
         7.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzkz/vittozzi_64x64.png",
+       "silkc": "PALE BLUE, YELLOW CAP"
       },
       "jk": "Zac Lloyd",
       "bar": 4,
@@ -548,7 +602,9 @@
        2.5,
        "8:15"
       ],
-      "map": [[3,"Kiss Goodnight",17.8,17.7],[6,"Don't What Me",17.0,18.1],[10,"Vittozzi",16.9,18.0],[9,"Miss Farnan",16.8,17.6],[1,"Don't Doubt Merlin",16.6,17.9],[5,"Allapercanto",16.0,18.0],[8,"Nuns Chorus",15.6,18.2]]
+      "map": [[3,"Kiss Goodnight",17.8,17.7],[6,"Don't What Me",17.0,18.1],[10,"Vittozzi",16.9,18.0],[9,"Miss Farnan",16.8,17.6],[1,"Don't Doubt Merlin",16.6,17.9],[5,"Allapercanto",16.0,18.0],[8,"Nuns Chorus",15.6,18.2]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzkz/nuns-chorus_64x64.png",
+      "silkc": "PALE BLUE, RED DISC, BLACK AND WHITE STRIPED SLEEVES, RED CAP"
      }
     ],
     "multi": {
@@ -604,7 +660,9 @@
         4.4,
         2.8,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODAw/pomelo-chamomile_64x64.png",
+       "silkc": "RED, BURGUNDY HALF, PINK V’S, DARK GREEN SLEEVES, PINK AND GREEN CHEVRONS, QUARTERED CAP, GREEN PEAK"
       },
       "jk": "Andrew Mallyon",
       "bar": 6,
@@ -614,7 +672,9 @@
        2.8,
        "8:15"
       ],
-      "map": [[1,"Another Bling",17.2,16.2],[5,"Captain Blood",17.1,17.2],[6,"Kuldar",17.0,18.0],[9,"I'm Guessing",17.0,17.5],[11,"Pomelo Chamomile",16.6,17.9],[4,"Stainless Steel",16.0,18.0],[2,"Cassini",15.4,17.7],[3,"Macau Prince",15.0,16.0],[8,"Ember Strike",null,null],[10,"Midnight Sorty",null,null]]
+      "map": [[1,"Another Bling",17.2,16.2],[5,"Captain Blood",17.1,17.2],[6,"Kuldar",17.0,18.0],[9,"I'm Guessing",17.0,17.5],[11,"Pomelo Chamomile",16.6,17.9],[4,"Stainless Steel",16.0,18.0],[2,"Cassini",15.4,17.7],[3,"Macau Prince",15.0,16.0],[8,"Ember Strike",null,null],[10,"Midnight Sorty",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODAw/kuldar_64x64.png",
+      "silkc": "SILVER, BLACK DIAMONDS, YELLOW SLEEVES AND CAP"
      },
      {
       "no": 2,
@@ -640,7 +700,9 @@
         4.4,
         5.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODAx/dekka-s-latest_64x64.png",
+       "silkc": "PALE GREEN, BLACK ARMBANDS, QUARTERED CAP"
       },
       "jk": "Andrew Mallyon",
       "bar": 6,
@@ -650,7 +712,9 @@
        2.15,
        "8:15"
       ],
-      "map": [[5,"Redland Bay",16.5,17.3],[1,"Dekka's Latest",16.4,17.2],[9,"Time Has Come",16.2,16.7],[2,"Insain Chaos",16.1,17.4],[3,"Monsieur Wolf",16.0,17.0],[6,"Royston",15.4,17.3],[12,"Peroxide",15.1,17.3],[10,"Tomoyuki",15.0,18.0],[11,"Just A Sister",14.0,18.0]]
+      "map": [[5,"Redland Bay",16.5,17.3],[1,"Dekka's Latest",16.4,17.2],[9,"Time Has Come",16.2,16.7],[2,"Insain Chaos",16.1,17.4],[3,"Monsieur Wolf",16.0,17.0],[6,"Royston",15.4,17.3],[12,"Peroxide",15.1,17.3],[10,"Tomoyuki",15.0,18.0],[11,"Just A Sister",14.0,18.0]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODAx/tomoyuki_64x64.png",
+      "silkc": "CYAN AND WHITE DIAMONDS, NAVY AND WHITE DIAMONDS SLEEVES AND CAP"
      },
      {
       "no": 3,
@@ -676,7 +740,9 @@
         6.5,
         6.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODAy/bobbiwaa_64x64.png",
+       "silkc": "WHITE, TEAL STARS"
       },
       "jk": "William Galloway (a3)",
       "bar": 5,
@@ -686,7 +752,9 @@
        2.8,
        "8:15"
       ],
-      "map": [[1,"Zou Big Boy",17.0,17.4],[2,"Kid Billy",16.5,17.2],[4,"Bonfidelity",16.4,17.3],[10,"Flash Prince",16.4,17.1],[6,"Highland Hustle",16.2,16.8],[8,"Cosmic Coco",16.2,17.4],[5,"Bobbiwaa",16.0,17.2],[7,"Mammoth Mountain",16.0,16.3],[9,"Vieni Qua",15.6,16.8],[3,"Maurraqa",15.0,17.0]]
+      "map": [[1,"Zou Big Boy",17.0,17.4],[2,"Kid Billy",16.5,17.2],[4,"Bonfidelity",16.4,17.3],[10,"Flash Prince",16.4,17.1],[6,"Highland Hustle",16.2,16.8],[8,"Cosmic Coco",16.2,17.4],[5,"Bobbiwaa",16.0,17.2],[7,"Mammoth Mountain",16.0,16.3],[9,"Vieni Qua",15.6,16.8],[3,"Maurraqa",15.0,17.0]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODAy/maurraqa_64x64.png",
+      "silkc": "DARK GREEN, OLD GOLD HORSE SYMBOL, STRIPED SLEEVES AND CAP"
      },
      {
       "no": 4,
@@ -712,7 +780,9 @@
         27.0,
         51.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODAz/omaha-bart_64x64.png",
+       "silkc": "LIME GREEN, OWL OF WISDOM, WHITE POM POM"
       },
       "jk": "Ben Looker",
       "bar": 1,
@@ -722,7 +792,9 @@
        3.0,
        "8:15"
       ],
-      "map": [[4,"English Conqueror",17.3,16.8],[1,"Apache Prancer",17.0,17.0],[14,"Cook My Goose",17.0,16.0,"em"],[15,"Sea Turtle",16.1,17.4,"em"],[2,"Omaha Bart",16.0,17.0],[7,"Retriever",16.0,17.0],[8,"Shiny Diamond",16.0,17.0],[3,"Clandestine",null,null],[5,"Sailhant",null,null],[9,"Girton",null,null],[12,"Traveller",null,null]]
+      "map": [[4,"English Conqueror",17.3,16.8],[1,"Apache Prancer",17.0,17.0],[14,"Cook My Goose",17.0,16.0,"em"],[15,"Sea Turtle",16.1,17.4,"em"],[2,"Omaha Bart",16.0,17.0],[7,"Retriever",16.0,17.0],[8,"Shiny Diamond",16.0,17.0],[3,"Clandestine",null,null],[5,"Sailhant",null,null],[9,"Girton",null,null],[12,"Traveller",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODAz/english-conqueror_64x64.png",
+      "silkc": "GOLD, MAROON VEE, ARMBANDS AND CAP"
      },
      {
       "no": 5,
@@ -748,7 +820,9 @@
         7.5,
         9.5,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODA0/enniroc_64x64.png",
+       "silkc": "PALE GREEN, BLACK ARMBANDS, QUARTERED CAP"
       },
       "jk": "Grady Spokes (a1.5)",
       "bar": 1,
@@ -758,7 +832,9 @@
        2.4,
        "8:15"
       ],
-      "map": [[3,"Dis Is Heaven",17.7,18.2],[6,"Are Ee Que",17.5,18.1],[5,"Gold Lover",17.4,17.9],[8,"Enniroc",17.3,18.3],[7,"Ex Wife",17.1,18.1],[10,"A Touch From Fayt",16.9,18.0],[4,"Damas",16.6,17.8],[9,"Kate's Tiara",16.6,18.5],[1,"Sammy Conquers All",16.0,18.0]]
+      "map": [[3,"Dis Is Heaven",17.7,18.2],[6,"Are Ee Que",17.5,18.1],[5,"Gold Lover",17.4,17.9],[8,"Enniroc",17.3,18.3],[7,"Ex Wife",17.1,18.1],[10,"A Touch From Fayt",16.9,18.0],[4,"Damas",16.6,17.8],[9,"Kate's Tiara",16.6,18.5],[1,"Sammy Conquers All",16.0,18.0]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODA0/damas_64x64.png",
+      "silkc": "PALE BLUE, SILVER EPAULETTES AND CAP"
      },
      {
       "no": 6,
@@ -784,7 +860,9 @@
         19.0,
         10.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzk4/lolita_64x64.png",
+       "silkc": "GOLD, DARK GREEN BRACES AND ARMBANDS, LIME GREEN CAP"
       },
       "jk": "William Galloway (a3)",
       "bar": 2,
@@ -794,7 +872,9 @@
        3.8,
        "8:15"
       ],
-      "map": [[9,"Lolita",17.1,17.5],[10,"Acharnee",17.1,17.3],[2,"Wanjina Rose",16.8,17.9],[1,"Spills",16.7,17.6],[4,"Under Twenty Two",16.7,17.6],[8,"Smashing Nova",16.6,17.5],[7,"Silver Spoon",16.4,17.2],[12,"Vetoed",16.4,17.7],[11,"Naystar",16.0,17.0],[6,"Frankely Sublime",15.8,17.7],[13,"Bianco Nero",15.8,16.5,"em"],[3,"Brief Authority",15.0,18.0]]
+      "map": [[9,"Lolita",17.1,17.5],[10,"Acharnee",17.1,17.3],[2,"Wanjina Rose",16.8,17.9],[1,"Spills",16.7,17.6],[4,"Under Twenty Two",16.7,17.6],[8,"Smashing Nova",16.6,17.5],[7,"Silver Spoon",16.4,17.2],[12,"Vetoed",16.4,17.7],[11,"Naystar",16.0,17.0],[6,"Frankely Sublime",15.8,17.7],[13,"Bianco Nero",15.8,16.5,"em"],[3,"Brief Authority",15.0,18.0]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzk4/brief-authority_64x64.png",
+      "silkc": "DARK GREEN, OLD GOLD HORSE SYMBOL, STRIPED SLEEVES AND CAP"
      },
      {
       "no": 7,
@@ -820,7 +900,9 @@
         6.0,
         4.2,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzk5/g-day-ausbred_64x64.png",
+       "silkc": "WHITE, PINK AND ROYAL BLUE DIAMOND BAND AND ARMBANDS, PINK CAP"
       },
       "jk": "Andrew Mallyon",
       "bar": 11,
@@ -830,7 +912,9 @@
        2.7,
        "8:15"
       ],
-      "map": [[7,"I Am Merida",18.0,17.0],[4,"Parting The Seas",17.2,17.5],[10,"Not So Dubious",17.2,17.2],[2,"Meadowbrook",17.0,17.5],[3,"Nozomu",16.9,17.3],[12,"Vega Nova",16.8,17.8],[8,"River Biscotte",16.7,17.1],[5,"Dazzling Peace",16.5,17.1],[6,"G'day Ausbred",16.1,17.8],[9,"Nutcracker Queen",16.1,17.3],[1,"Markwell Topsort",16.0,16.0]]
+      "map": [[7,"I Am Merida",18.0,17.0],[4,"Parting The Seas",17.2,17.5],[10,"Not So Dubious",17.2,17.2],[2,"Meadowbrook",17.0,17.5],[3,"Nozomu",16.9,17.3],[12,"Vega Nova",16.8,17.8],[8,"River Biscotte",16.7,17.1],[5,"Dazzling Peace",16.5,17.1],[6,"G'day Ausbred",16.1,17.8],[9,"Nutcracker Queen",16.1,17.3],[1,"Markwell Topsort",16.0,16.0]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Nzk5/i-am-merida_64x64.png",
+      "silkc": "ROYAL BLUE, WHITE VEE AND SLEEVES, QUARTERED CAP"
      }
     ],
     "multi": {
@@ -886,7 +970,9 @@
         4.2,
         3.5,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODQx/heart-of-vienna_64x64.png",
+       "silkc": "SKY BLUE, WHITE DIAMOND SASH"
       },
       "jk": "Ryan Wiggins",
       "bar": 1,
@@ -896,7 +982,9 @@
        1.75,
        "8:15"
       ],
-      "map": [[1,"Alberta Bound",17.6,18.0],[4,"Dub Stepping",17.3,17.7],[2,"Stylish Diamond",16.9,18.0],[5,"Heart Of Vienna",16.9,18.0],[7,"Squadrons",16.9,17.5],[6,"Sing Sing Baby",16.1,17.9]]
+      "map": [[1,"Alberta Bound",17.6,18.0],[4,"Dub Stepping",17.3,17.7],[2,"Stylish Diamond",16.9,18.0],[5,"Heart Of Vienna",16.9,18.0],[7,"Squadrons",16.9,17.5],[6,"Sing Sing Baby",16.1,17.9]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODQx/alberta-bound_64x64.png",
+      "silkc": "YELLOW, GREEN SHAMROCK, STARS SLEEVES AND CAP"
      },
      {
       "no": 2,
@@ -922,7 +1010,9 @@
         8.0,
         7.5,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODQy/chance_64x64.png",
+       "silkc": "ROYAL BLUE, WHITE STARS, CERISE STRIPE AND SLEEVES, ROYAL BLUE CAP, CERISE STRIPE"
       },
       "jk": "Anthony Allen",
       "bar": 3,
@@ -932,7 +1022,9 @@
        2.4,
        "8:15"
       ],
-      "map": [[7,"Mohawk Warrior",17.4,17.4],[6,"Not Worth It",16.2,17.3],[2,"Electromagnetic",16.0,17.0],[3,"Holy Holy Holy",16.0,17.0],[4,"Chance",16.0,17.3],[5,"Tell Us Toll",16.0,17.0],[1,"Aqua Storm",15.6,15.5]]
+      "map": [[7,"Mohawk Warrior",17.4,17.4],[6,"Not Worth It",16.2,17.3],[2,"Electromagnetic",16.0,17.0],[3,"Holy Holy Holy",16.0,17.0],[4,"Chance",16.0,17.3],[5,"Tell Us Toll",16.0,17.0],[1,"Aqua Storm",15.6,15.5]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODQy/holy-holy-holy_64x64.png",
+      "silkc": "WHITE, RED ARMBANDS AND CAP"
      },
      {
       "no": 3,
@@ -958,7 +1050,9 @@
         5.0,
         5.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODQz/hurkle-durkle_64x64.png",
+       "silkc": "DARK GREEN, CERISE STARS, DARK GREEN CAP WITH CERISE STARS"
       },
       "jk": "Julie Busuttin (a3)",
       "bar": 9,
@@ -968,7 +1062,9 @@
        2.7,
        "8:15"
       ],
-      "map": [[12,"Volare",17.6,17.4],[6,"Hurkle Durkle",17.2,17.1],[5,"Lieutenant Tambo",16.8,17.3],[11,"Foxtrotting",16.4,16.8],[13,"Yellow Crate",16.2,17.3],[2,"Watch The Fort",16.0,18.0],[8,"Lucky Jay",16.0,16.0],[1,"Invaderlee",null,null],[3,"Dynamic Legend",null,null],[4,"Metal Thief",null,null],[7,"Imalooker",null,null],[10,"Farhah",null,null]]
+      "map": [[12,"Volare",17.6,17.4],[6,"Hurkle Durkle",17.2,17.1],[5,"Lieutenant Tambo",16.8,17.3],[11,"Foxtrotting",16.4,16.8],[13,"Yellow Crate",16.2,17.3],[2,"Watch The Fort",16.0,18.0],[8,"Lucky Jay",16.0,16.0],[1,"Invaderlee",null,null],[3,"Dynamic Legend",null,null],[4,"Metal Thief",null,null],[7,"Imalooker",null,null],[10,"Farhah",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODQz/dynamic-legend_64x64.png",
+      "silkc": "RED, YELLOW STRIPED SLEEVES, YELLOW CAP"
      },
      {
       "no": 4,
@@ -994,7 +1090,9 @@
         3.4,
         3.6,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODQ0/singular_64x64.png",
+       "silkc": "PURPLE, ORANGE DIAMONDS AND SLEEVES"
       },
       "jk": "Ashley Butler",
       "bar": 7,
@@ -1004,7 +1102,9 @@
        3.3,
        "8:15"
       ],
-      "map": [[5,"The Kamikaze",17.7,18.5],[4,"Super Freeze",17.6,18.5],[1,"Singular",17.2,18.5],[8,"Hot Cocoa",17.2,18.2],[2,"Mister Doobee",17.0,18.0],[7,"Andi Don't Care",17.0,17.8],[6,"Tassorting",16.4,18.1]]
+      "map": [[5,"The Kamikaze",17.7,18.5],[4,"Super Freeze",17.6,18.5],[1,"Singular",17.2,18.5],[8,"Hot Cocoa",17.2,18.2],[2,"Mister Doobee",17.0,18.0],[7,"Andi Don't Care",17.0,17.8],[6,"Tassorting",16.4,18.1]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODQ0/hot-cocoa_64x64.png",
+      "silkc": "PURPLE, BLACK AND WHITE CHECKED CROSSED SASHES"
      },
      {
       "no": 5,
@@ -1030,7 +1130,9 @@
         11.0,
         9.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODM4/latin-boss_64x64.png",
+       "silkc": "RED, PINK SLEEVES AND CAP"
       },
       "jk": "Ashley Butler",
       "bar": 3,
@@ -1040,7 +1142,9 @@
        3.2,
        "8:15"
       ],
-      "map": [[3,"Hartshorn",18.5,18.1],[2,"Sowilo Siren",17.8,18.2],[6,"Latin Boss",17.4,18.4],[4,"Almighty Jab",17.2,18.5],[8,"Octavian Treasure",17.0,18.1],[5,"Mind Over Matter",16.9,18.7],[1,"Lean Eagle",16.7,18.0],[9,"Satisfied Mugs",16.4,18.7],[7,"Betterlucknexttime",null,null]]
+      "map": [[3,"Hartshorn",18.5,18.1],[2,"Sowilo Siren",17.8,18.2],[6,"Latin Boss",17.4,18.4],[4,"Almighty Jab",17.2,18.5],[8,"Octavian Treasure",17.0,18.1],[5,"Mind Over Matter",16.9,18.7],[1,"Lean Eagle",16.7,18.0],[9,"Satisfied Mugs",16.4,18.7],[7,"Betterlucknexttime",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODM4/satisfied-mugs_64x64.png",
+      "silkc": "HOT PINK, BLACK CHECKED DIAMONDS, CREAM SLEEVES, BLACK TRIANGLE MOTIFS, CREAM CAP, BLACK DIAMONDS"
      },
      {
       "no": 6,
@@ -1066,7 +1170,9 @@
         4.5,
         3.9,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODM5/prince-pier_64x64.png",
+       "silkc": "TURQUOISE, BLACK STAR, DIAGONAL STRIPED SLEEVES"
       },
       "jk": "Ben Kennedy",
       "bar": 6,
@@ -1076,7 +1182,9 @@
        2.45,
        "8:15"
       ],
-      "map": [[7,"Maravillas",17.0,17.2],[11,"Monazel",17.0,16.7],[8,"Tarong",16.8,17.4],[9,"Grand Voile",16.6,17.0],[3,"Aye Vee Aitch",16.5,17.5],[4,"Future Soldier",16.5,18.1],[10,"Let's Ride",16.2,16.6],[5,"Spirit Of Giving",16.1,17.0],[6,"Prince Pier",16.0,17.5],[1,"Exceedingly Brazen",15.9,17.5],[2,"Looming One",15.8,18.3],[13,"Properleigh",15.6,16.9]]
+      "map": [[7,"Maravillas",17.0,17.2],[11,"Monazel",17.0,16.7],[8,"Tarong",16.8,17.4],[9,"Grand Voile",16.6,17.0],[3,"Aye Vee Aitch",16.5,17.5],[4,"Future Soldier",16.5,18.1],[10,"Let's Ride",16.2,16.6],[5,"Spirit Of Giving",16.1,17.0],[6,"Prince Pier",16.0,17.5],[1,"Exceedingly Brazen",15.9,17.5],[2,"Looming One",15.8,18.3],[13,"Properleigh",15.6,16.9]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODM5/aye-vee-aitch_64x64.png",
+      "silkc": "ORANGE, YELLOW H"
      },
      {
       "no": 7,
@@ -1102,7 +1210,9 @@
         27.0,
         27.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODQw/okay-zoomer_64x64.png",
+       "silkc": "RED, YELLOW STRIPED SLEEVES AND CAP"
       },
       "jk": "Ashley Butler",
       "bar": 9,
@@ -1112,7 +1222,9 @@
        3.3,
        "8:15"
       ],
-      "map": [[6,"Russian Summer",17.4,17.7],[9,"Irresistible Force",17.4,17.5],[5,"Keep Safe",17.0,17.3],[7,"Darts Daly",16.6,17.7],[11,"Ziggy Starcraft",16.5,17.8],[10,"Okay Zoomer",16.4,17.6],[2,"Khabalov",16.3,17.8],[4,"Deep Stealth",16.2,17.3],[8,"Bowdene",16.1,16.8],[1,"Pervade",null,null]]
+      "map": [[6,"Russian Summer",17.4,17.7],[9,"Irresistible Force",17.4,17.5],[5,"Keep Safe",17.0,17.3],[7,"Darts Daly",16.6,17.7],[11,"Ziggy Starcraft",16.5,17.8],[10,"Okay Zoomer",16.4,17.6],[2,"Khabalov",16.3,17.8],[4,"Deep Stealth",16.2,17.3],[8,"Bowdene",16.1,16.8],[1,"Pervade",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3ODQw/ziggy-starcraft_64x64.png",
+      "silkc": "NAVY BLUE, SKY BLUE DIAMONDS, CERISE CAP"
      }
     ],
     "multi": {
@@ -1168,7 +1280,9 @@
         2.6,
         2.7,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Mjcw/capable-angel_64x64.png",
+       "silkc": "BLACK, RED FLOWER, YELLOW BEES ON SLEEVES"
       },
       "jk": "Natasha Faithfull",
       "bar": 5,
@@ -1178,7 +1292,9 @@
        2.25,
        "8:15"
       ],
-      "map": [[3,"Capable Angel",15.9,17.4],[1,"Warralea Lass",15.3,17.3],[5,"Hey True Blue",15.1,16.5],[2,"Kidding Me",null,null],[4,"Arafisio",null,null]]
+      "map": [[3,"Capable Angel",15.9,17.4],[1,"Warralea Lass",15.3,17.3],[5,"Hey True Blue",15.1,16.5],[2,"Kidding Me",null,null],[4,"Arafisio",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Mjcw/kidding-me_64x64.png",
+      "silkc": "PURPLE, BLACK AND WHITE CHECKED HALF, WHITE HALVED SLEEVES, WHITE CAP"
      },
      {
       "no": 2,
@@ -1204,7 +1320,9 @@
         4.0,
         3.4,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Mjcx/tasman-jewel_64x64.png",
+       "silkc": "NAVY BLUE, GOLD HORSESHOE AND HEAD, GOLD SLEEVES, NAVY BLUE LIGHTNING BOLT, GOLD CAP"
       },
       "jk": "Holly Nottle",
       "bar": 6,
@@ -1214,7 +1332,9 @@
        2.7,
        "8:15"
       ],
-      "map": [[4,"Zali's Gift",16.5,17.1],[1,"Sea Of Galilee",16.2,17.0],[7,"Luz Del Sol",16.0,16.0],[5,"Tasman Jewel",15.9,16.6],[8,"Crypto Fortune",15.3,16.4],[2,"No Comebacks",15.2,16.6],[9,"So Much Aura",15.0,16.0],[6,"All American Glory",14.0,17.0],[10,"Moonlight Angel",null,null]]
+      "map": [[4,"Zali's Gift",16.5,17.1],[1,"Sea Of Galilee",16.2,17.0],[7,"Luz Del Sol",16.0,16.0],[5,"Tasman Jewel",15.9,16.6],[8,"Crypto Fortune",15.3,16.4],[2,"No Comebacks",15.2,16.6],[9,"So Much Aura",15.0,16.0],[6,"All American Glory",14.0,17.0],[10,"Moonlight Angel",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Mjcx/crypto-fortune_64x64.png",
+      "silkc": "GOLD, PURPLE STAR, GOLD SLEEVES WITH WHITE STARS, PURPLE CAP"
      },
      {
       "no": 3,
@@ -1240,7 +1360,9 @@
         9.0,
         9.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Mjcy/blinding-luck_64x64.png",
+       "silkc": "PINK, BLACK DIAGONAL STRIPES, WHITE SLEEVES AND CAP"
       },
       "jk": "Victoria Corver",
       "bar": 4,
@@ -1250,7 +1372,9 @@
        3.1,
        "8:15"
       ],
-      "map": [[10,"Bold Alliance",17.0,17.1],[9,"Maurice's Princess",16.4,16.9],[7,"Blinding Luck",16.1,17.1],[1,"Hold My Wine",16.0,16.9],[5,"Auzzie Rain",16.0,16.0],[12,"Sheknowseverything",16.0,17.0],[8,"I Love Lucy A Lot",15.8,17.0],[15,"Perfectly Proper",15.6,17.9,"em"],[2,"Twilight God",15.5,16.9],[11,"Hot Affair",15.2,16.5],[3,"Dundeemicky",null,null],[4,"Kaihautu",null,null],[6,"Sir Windsalot",null,null]]
+      "map": [[10,"Bold Alliance",17.0,17.1],[9,"Maurice's Princess",16.4,16.9],[7,"Blinding Luck",16.1,17.1],[1,"Hold My Wine",16.0,16.9],[5,"Auzzie Rain",16.0,16.0],[12,"Sheknowseverything",16.0,17.0],[8,"I Love Lucy A Lot",15.8,17.0],[15,"Perfectly Proper",15.6,17.9,"em"],[2,"Twilight God",15.5,16.9],[11,"Hot Affair",15.2,16.5],[3,"Dundeemicky",null,null],[4,"Kaihautu",null,null],[6,"Sir Windsalot",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3Mjcy/maurice-s-princess_64x64.png",
+      "silkc": "MAUVE AND GOLD GRADIENT, WHITE HORSE HEAD AND COLLAR, MAUVE POM POM"
      },
      {
       "no": 4,
@@ -1276,7 +1400,9 @@
         7.5,
         7.5,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3MjY2/show-on-the-road_64x64.png",
+       "silkc": "WHITE, ROYAL BLUE STRIPES, WHITE SLEEVES, 3 ROYAL BLUE DIAMONDS, WHITE CAP"
       },
       "jk": "Natasha Faithfull",
       "bar": 8,
@@ -1286,7 +1412,9 @@
        3.4,
        "8:15"
       ],
-      "map": [[1,"Sharamoosh",16.7,16.9],[3,"Ana Carolina",16.6,16.4],[2,"Show On The Road",16.5,17.1],[5,"Shoot To Fame",16.2,16.8],[9,"The Mighty Butch",16.0,16.2],[7,"Moriah",15.9,16.6],[8,"Great Deal",15.9,16.3],[4,"Crashed And Burned",15.6,16.6],[6,"Swing Dancer",15.1,16.5]]
+      "map": [[1,"Sharamoosh",16.7,16.9],[3,"Ana Carolina",16.6,16.4],[2,"Show On The Road",16.5,17.1],[5,"Shoot To Fame",16.2,16.8],[9,"The Mighty Butch",16.0,16.2],[7,"Moriah",15.9,16.6],[8,"Great Deal",15.9,16.3],[4,"Crashed And Burned",15.6,16.6],[6,"Swing Dancer",15.1,16.5]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3MjY2/sharamoosh_64x64.png",
+      "silkc": "RED, WHITE PEARCE RACING LOGO, ROYAL BLUE SLEEVES, QUARTERED CAP"
      },
      {
       "no": 5,
@@ -1312,7 +1440,9 @@
         17.0,
         20.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3MjY3/storm-lord_64x64.png",
+       "silkc": "WHITE, PURPLE DOVE AND CUFFS, QUARTERED CAP"
       },
       "jk": "Natasha Faithfull",
       "bar": 8,
@@ -1322,7 +1452,9 @@
        2.35,
        "8:15"
       ],
-      "map": [[4,"Caladan",16.6,17.2],[6,"We Love Charlie",16.3,17.5],[2,"Our Naughty Secret",16.2,17.8],[3,"Storm Lord",16.2,18.2],[5,"Secret Stones",16.1,17.6],[7,"Pariah's Thanks",16.1,18.0],[9,"Token King",16.0,16.6],[1,"Halatorion",15.5,16.8],[8,"The Mighty Bell",15.2,18.0]]
+      "map": [[4,"Caladan",16.6,17.2],[6,"We Love Charlie",16.3,17.5],[2,"Our Naughty Secret",16.2,17.8],[3,"Storm Lord",16.2,18.2],[5,"Secret Stones",16.1,17.6],[7,"Pariah's Thanks",16.1,18.0],[9,"Token King",16.0,16.6],[1,"Halatorion",15.5,16.8],[8,"The Mighty Bell",15.2,18.0]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3MjY3/pariah-s-thanks_64x64.png",
+      "silkc": "RED, WHITE PEARCE RACING LOGO, ROYAL BLUE SLEEVES, QUARTERED CAP"
      },
      {
       "no": 6,
@@ -1348,7 +1480,9 @@
         7.0,
         7.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3MjY4/pray-again_64x64.png",
+       "silkc": "RED, BLACK DIAMONDS AND ARMBANDS, QUARTERED CAP"
       },
       "jk": "Lisa Staples",
       "bar": 7,
@@ -1358,7 +1492,9 @@
        4.4,
        "8:15"
       ],
-      "map": [[3,"Gift Of The Heart",16.8,17.2],[1,"Noble Connection",16.0,17.2],[4,"Head'em",16.0,16.0],[6,"Pray Again",15.7,17.3],[7,"Red Top",15.3,17.0],[2,"Manavendra",14.7,17.7],[5,"Golden Dore",14.0,17.0],[8,"Storm Away",null,null],[9,"Smart Energy",null,null]]
+      "map": [[3,"Gift Of The Heart",16.8,17.2],[1,"Noble Connection",16.0,17.2],[4,"Head'em",16.0,16.0],[6,"Pray Again",15.7,17.3],[7,"Red Top",15.3,17.0],[2,"Manavendra",14.7,17.7],[5,"Golden Dore",14.0,17.0],[8,"Storm Away",null,null],[9,"Smart Energy",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3MjY4/smart-energy_64x64.png",
+      "silkc": "DARK BLUE, GREEN SPOTS AND SLEEVES, QUARTERED CAP"
      },
      {
       "no": 7,
@@ -1384,7 +1520,9 @@
         23.0,
         34.0,
         "8:15"
-       ]
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3MjY5/american-que-tee_64x64.png",
+       "silkc": "PINK, WHITE MALTESE CROSS, QUARTERED CAP"
       },
       "jk": "Austin Galati",
       "bar": 5,
@@ -1394,7 +1532,9 @@
        2.9,
        "8:15"
       ],
-      "map": [[11,"Tora Bora",16.6,17.5],[10,"Lovin' On Me",16.3,16.8],[12,"Four Seas",16.3,17.1],[1,"Testy Pharoah",16.2,17.7],[5,"Golden Chatter",16.2,17.0],[4,"Brave Wasp",16.1,17.6],[6,"Twisted Trickster",16.1,17.2],[7,"Peanut Butter",16.1,17.4],[8,"Whiplash",16.1,16.3],[9,"American Que Tee",16.1,17.0],[3,"Brave Dragon",15.9,17.8],[13,"O'so Demanding",15.9,17.4,"em"],[2,"Scenic George",null,null]]
+      "map": [[11,"Tora Bora",16.6,17.5],[10,"Lovin' On Me",16.3,16.8],[12,"Four Seas",16.3,17.1],[1,"Testy Pharoah",16.2,17.7],[5,"Golden Chatter",16.2,17.0],[4,"Brave Wasp",16.1,17.6],[6,"Twisted Trickster",16.1,17.2],[7,"Peanut Butter",16.1,17.4],[8,"Whiplash",16.1,16.3],[9,"American Que Tee",16.1,17.0],[3,"Brave Dragon",15.9,17.8],[13,"O'so Demanding",15.9,17.4,"em"],[2,"Scenic George",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk3MjY5/golden-chatter_64x64.png",
+      "silkc": "PINK, WHITE MALTESE CROSS, QUARTERED CAP"
      }
     ],
     "multi": {

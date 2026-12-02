@@ -15,6 +15,8 @@
      race.gem  = {horse, price, why, fc}      GEM pick for that race
      race.map  = [[no,"Name",AES,AFS(,"em")]] speed map, fastest away first
      race.jk / race.bar, race.gem.jk / .bar   jockey + barrier (Sportsbet), shown 🏇 Name · B6
+     race.silk / race.silkc (and on race.gem) jockey silk 64x64 PNG link + colours in words
+                                              (Ladbrokes Affiliate API via tiger/add_silks.py, 3 Dec)
      race.ff / race.fl (and on race.gem)     form figures; [open, latest, time] price move
      race.out = {st, t, pl:[[pos,no,name,win,place]]}   result (tiger/settle_results.py)
      race.stake = true                        TOP also cleared the edge test
@@ -96,7 +98,24 @@ return'<article class="card '+c+'"><div class="row"><div class="no" style="color
             green when it has come in 5%+ (backed), red when it has drifted 5%+, grey otherwise.
             "final" = last fixed price before the jump. */
 function hm(t){var m=/^(\d{1,2}):(\d\d)$/.exec(t||"");if(!m)return t||"";var h=+m[1];return(h%12||12)+":"+m[2]+(h<12?"am":"pm")}
-function jkb(p){if(!p||!p.jk)return"";return'<span style="font:600 11px/1.3 ui-monospace,monospace;color:var(--soft)">\uD83C\uDFC7 '+E(p.jk)+(p.bar?' \u00b7 B'+p.bar:'')+(p.ff?' \u00b7 Form '+E(p.ff):'')+'</span>'}
+/* ---- SILKS (3 Dec) \u2014 the jockey's colours replace the \uD83C\uDFC7 on the jkb() line ----
+   slk(p): a 22px picture of p.silk with the colours (p.silkc) as its alt text.
+   - Only links on cdn.prod.pricekinetics.com are used (Ladbrokes' silk host), so a
+     bad link in data.json can't load anything else.
+   - referrerpolicy="no-referrer": the host can't see the request came from github.io.
+   - If the picture fails (host down, link pruned, no signal), onerror removes it and
+     shows the hidden \uD83C\uDFC7 and "\u00B7 colours in words" spans (class sk) instead.
+   - No silk on the pick (older card, no match): plain \uD83C\uDFC7 as before. */
+var SILK_HOST="https://cdn.prod.pricekinetics.com/";
+function slk(p){
+  if(!p.silk||String(p.silk).indexOf(SILK_HOST)!==0)return'\uD83C\uDFC7 ';
+  return'<img src="'+E(p.silk)+'" width="22" height="22" alt="'+E(p.silkc||'silk')+'" loading="lazy" referrerpolicy="no-referrer"'
+    +' style="vertical-align:-6px;margin-right:4px;border-radius:3px"'
+    +' onerror="var s=this.parentNode.querySelectorAll(\'.sk\');for(var i=0;i<s.length;i++)s[i].style.display=\'inline\';this.remove()">'
+    +'<span class="sk" style="display:none">\uD83C\uDFC7 </span>'}
+/* the colours in words, shown only when the picture failed (see slk) */
+function slw(p){return p.silk&&p.silkc?'<span class="sk" style="display:none"> \u00B7 '+E(p.silkc)+'</span>':''}
+function jkb(p){if(!p||!p.jk)return"";return'<span style="font:600 11px/1.3 ui-monospace,monospace;color:var(--soft)">'+slk(p)+E(p.jk)+(p.bar?' \u00b7 B'+p.bar:'')+(p.ff?' \u00b7 Form '+E(p.ff):'')+slw(p)+'</span>'}
 function flm(p){var f=p&&p.fl;if(!f||!f[0]||!f[1])return"";var ch=(f[1]-f[0])/f[0],col=ch<=-.05?'var(--neon)':ch>=.05?'var(--red)':'var(--soft)';
   return'<span style="font:600 11px/1.3 ui-monospace,monospace;color:'+col+'">\uD83D\uDCCA Opened $'+(+f[0]).toFixed(2)+' \u2192 $'+(+f[1]).toFixed(2)+(ch<=-.05?' backed':ch>=.05?' drifted':'')+(f[2]?' \u00b7 '+(f[2]=="final"?"final":hm(f[2])):'')+'</span>'}
 /* ---- RESULT LINE (race.out from tiger/settle_results.py): 🏁 1st 5 Royal Maximus $6.00 · 2nd 10 Savfield pl $1.30 ... ---- */
