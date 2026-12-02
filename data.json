@@ -5,7 +5,7 @@
   "label": "Wed 2 Dec 2026 — Sandown Lakeside, Warwick Farm, Balaklava, Belmont, Ipswich · NEW APP VERSION: no Home tab at the top? Close the app fully (swipe it away) and open it again.",
   "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at Sandown Lakeside, Warwick Farm, Belmont; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Balaklava, Ipswich. K set so top-rated averages 30% (K 1.50). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.",
   "map_pulled": "2026-12-02 14:42 AEST (R&S speed map)",
-  "res_at": "17:21 AEST"
+  "res_at": "18:26 AEST"
  },
  "racing": {
   "meetings": [
@@ -481,7 +481,8 @@
         3.7,
         "14:26"
        ],
-       "ff": "10x361"
+       "ff": "10x361",
+       "res": "W"
       },
       "map": [[2,"Befuddle",17.1,17.5],[5,"Escarpa",16.8,17.6],[4,"Carriedo",16.6,17.9],[9,"Brass In Pocket",16.6,18.1],[3,"Lady Sadler",16.3,17.3],[7,"Legacy Bay",16.0,18.1],[1,"Parvenu",15.6,17.5]],
       "jk": "Jackson Radley (a2)",
@@ -491,7 +492,42 @@
        3.8,
        "14:26"
       ],
-      "ff": "7x1431"
+      "ff": "7x1431",
+      "out": {
+       "st": "Final",
+       "t": "5:30pm",
+       "pl": [
+        [
+         1,
+         4,
+         "Carriedo",
+         3.0,
+         1.65
+        ],
+        [
+         2,
+         2,
+         "Befuddle",
+         null,
+         1.7
+        ],
+        [
+         3,
+         1,
+         "Parvenu",
+         null,
+         null
+        ],
+        [
+         4,
+         3,
+         "Lady Sadler",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 8,
@@ -517,7 +553,8 @@
         7.5,
         "14:26"
        ],
-       "ff": "363x13"
+       "ff": "363x13",
+       "res": "P"
       },
       "map": [[7,"White Hot Mama",16.4,17.3],[11,"Centenary Florin",16.4,17.1],[4,"Vivacissimo",16.3,17.7],[9,"Discover Lupino",16.3,17.4],[8,"Efferato",16.2,17.4],[2,"Vail Mountain",15.8,16.1],[5,"Ole Royale",15.5,18.0],[3,"Master Copy",14.9,17.7]],
       "jk": "Declan Bates",
@@ -527,7 +564,42 @@
        2.25,
        "14:26"
       ],
-      "ff": "132x41"
+      "ff": "132x41",
+      "out": {
+       "st": "Final",
+       "t": "6:00pm",
+       "pl": [
+        [
+         1,
+         5,
+         "Ole Royale",
+         11.0,
+         2.3
+        ],
+        [
+         2,
+         9,
+         "Discover Lupino",
+         null,
+         2.1
+        ],
+        [
+         3,
+         11,
+         "Centenary Florin",
+         null,
+         1.18
+        ],
+        [
+         4,
+         7,
+         "White Hot Mama",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      }
     ],
     "multi": {
@@ -1502,7 +1574,7 @@
       ],
       "ff": "104x22",
       "out": {
-       "st": "Interim",
+       "st": "Final",
        "t": "5:15pm",
        "pl": [
         [
@@ -1563,7 +1635,8 @@
         7.0,
         "14:27"
        ],
-       "ff": "03293x"
+       "ff": "03293x",
+       "res": "W"
       },
       "map": [[1,"Stolen Kiss",16.7,17.5],[8,"Let It Ride",16.5,16.6],[7,"Win To Retire",16.1,17.3],[3,"Thinkingnintynine",16.0,16.0],[4,"Royal Fox",16.0,17.5],[6,"Ludina",15.9,17.0],[14,"I Run On Air",15.8,16.6],[10,"Johnny The Jet",15.0,17.0],[13,"Bush Inference",14.9,16.7],[11,"Sahha Sweetie",null,null]],
       "jk": "Harry Grace",
@@ -1573,7 +1646,42 @@
        3.1,
        "14:27"
       ],
-      "ff": "328x21"
+      "ff": "328x21",
+      "out": {
+       "st": "Final",
+       "t": "5:45pm",
+       "pl": [
+        [
+         1,
+         3,
+         "Thinkingnintynine",
+         6.0,
+         2.0
+        ],
+        [
+         2,
+         7,
+         "Win To Retire",
+         null,
+         3.0
+        ],
+        [
+         3,
+         4,
+         "Royal Fox",
+         null,
+         1.75
+        ],
+        [
+         4,
+         1,
+         "Stolen Kiss",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      }
     ],
     "multi": {
@@ -1849,7 +1957,8 @@
         7.0,
         "14:27"
        ],
-       "ff": "23x641"
+       "ff": "23x641",
+       "res": "P"
       },
       "map": [[5,"Can't Catch Me",16.2,17.6],[3,"Media Mogul",16.1,17.4],[1,"Point Gibraltar",16.0,17.3],[2,"Kings Park",16.0,17.6],[4,"Beyond A Doubt",15.9,17.4],[8,"Merchant Trader",15.8,17.6],[6,"Ginger Machino",15.7,17.3],[11,"Setagaya",15.5,17.7],[7,"Final Flush",null,null],[9,"Tangle Foot",null,null]],
       "jk": "Natika Portelli (a2)",
@@ -1859,7 +1968,42 @@
        1.6,
        "14:27"
       ],
-      "ff": "21"
+      "ff": "21",
+      "out": {
+       "st": "Final",
+       "t": "5:20pm",
+       "pl": [
+        [
+         1,
+         2,
+         "Kings Park",
+         6.0,
+         1.6
+        ],
+        [
+         2,
+         6,
+         "Ginger Machino",
+         null,
+         1.07
+        ],
+        [
+         3,
+         4,
+         "Beyond A Doubt",
+         null,
+         2.0
+        ],
+        [
+         4,
+         1,
+         "Point Gibraltar",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 5,
@@ -1887,7 +2031,8 @@
         17.0,
         "14:26"
        ],
-       "ff": "673160"
+       "ff": "673160",
+       "res": "P"
       },
       "map": [[7,"Obscentino",15.9,17.4],[13,"Lordgivemestrength",15.7,16.8],[1,"Atlantis Beach",15.6,17.0],[5,"Redrye",15.4,16.9],[10,"Knockoneback",15.4,17.0],[3,"Truevinsky",15.3,17.2],[16,"Whispering Pharaoh",15.3,15.7],[11,"Sunday Mass",15.2,16.8],[4,"Maxwhooshtapin",15.1,17.2],[8,"Snip Of Gossip",15.1,16.8],[2,"Neap Tide",15.0,16.8],[9,"Bob The Baker",15.0,17.0],[14,"Power Missile",15.0,16.1],[12,"Idodomya",14.9,16.5],[6,"Stylax",14.7,16.7],[15,"Warralea Diamond",null,null]],
       "jk": "Steven Parnham",
@@ -1897,7 +2042,42 @@
        2.6,
        "14:26"
       ],
-      "ff": "20x631"
+      "ff": "20x631",
+      "out": {
+       "st": "Final",
+       "t": "5:50pm",
+       "pl": [
+        [
+         1,
+         5,
+         "Redrye",
+         2.35,
+         1.35
+        ],
+        [
+         2,
+         3,
+         "Truevinsky",
+         null,
+         17.0
+        ],
+        [
+         3,
+         1,
+         "Atlantis Beach",
+         null,
+         4.4
+        ],
+        [
+         4,
+         11,
+         "Sunday Mass",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 6,
@@ -2445,7 +2625,7 @@
       ],
       "ff": "10x413",
       "out": {
-       "st": "Interim",
+       "st": "Final",
        "t": "5:05pm",
        "pl": [
         [
@@ -2504,7 +2684,8 @@
         6.5,
         "14:26"
        ],
-       "ff": "324x58"
+       "ff": "324x58",
+       "res": "L"
       },
       "map": [[11,"Hellarious",17.3,17.2],[1,"Imperial Force",17.2,17.9],[6,"Telling",17.0,17.0],[8,"Quein Step",16.9,18.4],[12,"Mercatello",16.9,17.8],[15,"Venom Rush",16.7,18.0,"em"],[3,"Sydney Bowler",16.1,17.9],[4,"Conflict",16.1,18.1],[5,"Cryptolini",16.0,16.0],[10,"Ave Cantare",15.9,18.1]],
       "jk": "Jett Newman (a3)",
@@ -2514,7 +2695,42 @@
        4.4,
        "14:26"
       ],
-      "ff": "2x1221"
+      "ff": "2x1221",
+      "out": {
+       "st": "Final",
+       "t": "5:35pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Imperial Force",
+         3.7,
+         1.5
+        ],
+        [
+         2,
+         3,
+         "Sydney Bowler",
+         null,
+         2.8
+        ],
+        [
+         3,
+         10,
+         "Ave Cantare",
+         null,
+         2.88
+        ],
+        [
+         4,
+         4,
+         "Conflict",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      }
     ],
     "multi": {
