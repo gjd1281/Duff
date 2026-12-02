@@ -4,6 +4,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
+<script src="home.js" defer></script>
 </head><body>
 <div id="toast"><span id="toastText"></span></div>
 <header><div class="w">
@@ -11,12 +12,14 @@
 <div class="mark"><h1>Duffs<span>Way</span></h1><em>V12</em></div>
 <div id="stamp">TIGER v12</div>
 </div>
-<div class="seg"><button id="mR" aria-selected="true">Racing</button><button id="mN" aria-selected="false">NRL</button></div>
+<div class="seg"><button id="mH" aria-selected="false">Home</button><button id="mR" aria-selected="true">Racing</button><button id="mN" aria-selected="false">NRL</button></div>
 </div></header>
 
 <main class="w">
 <div class="bn" id="bn" hidden></div>
 
+<!-- HOME tab (home.js, 2 Dec): next to jump, going alerts, my multis, today -->
+<section id="pH" hidden><div id="hb"></div></section>
 <section id="pR">
 <div class="chips" id="chips"></div>
 <div class="cond">
@@ -72,10 +75,12 @@
 <li><span>&#128682;</span>Wide gate</li><li><span>&#128170;</span>New stable</li>
 <li><span>&#9881;&#65039;</span>Gear change</li><li><span>&#127808;</span>Bad luck last start</li>
 <li><span>&#128207;</span>Bias runner</li><li><span>&#128680;</span>Drifter, model strong</li>
+<li><span>&#128994;</span>Firmed 5%+ since the card</li><li><span>&#128308;</span>Drifted 5%+ since the card</li>
 <li><span>&#9889;</span>Fast sectionals</li>
 </ul>
 <p><b>Pace</b> is set automatically from the track rating. On a wet track the engine rewards on-pace runners and penalises backmarkers; on a dry track it leaves the raw scores alone.</p>
-<p><b>Results</b> &mdash; tap W, P or L after each race. The strike rate at the foot of the page counts wins and places against every race marked, and is stored on this device only.</p></div>
+<p><b>Results</b> &mdash; tap W, P or L after each race. The strike rate at the foot of the page counts wins and places against every race marked, and is stored on this device only.</p>
+<p><b>Home</b> &mdash; next to jump across every meeting, your multis leg by leg, and the day's tally. Put a stake in the $ box on any pick to count it in the profit. Results fill in by themselves once the card is settled; your own tap always wins.</p></div>
 
 <div class="sec">Bookmakers</div>
 <div class="bk">

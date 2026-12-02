@@ -22,8 +22,8 @@ num = lambda s: float(re.search(r'[\d.]+', s).group())
 
 # ---- one pick: compare, tag, rewrite ----
 def move(old, new):
-    if new >= old * 1.05: return 'DRIFTED', '📉'
-    if new <= old / 1.05: return 'FIRMED', '📈'
+    if new >= old * 1.05: return 'DRIFTED', '🔴'   # 🔴 not 📉: app.js uses 📉 for class drop (2 Dec)
+    if new <= old / 1.05: return 'FIRMED', '🟢'
     return 'STEADY', ''
 
 report = []
@@ -36,7 +36,7 @@ for m in d['racing']['meetings']:
         if not x or x['scr'] or 'win' not in x:
             report.append(f"{m['id']} R{r['no']} TOP {r['horse']} SCRATCHED/NO PRICE"); continue
         old = num(r['price']); new = x['win']; tag, emo = move(old, new)
-        r['flags'] = [f for f in r.get('flags', []) if not re.match(r'^(📉|📈)', f)]
+        r['flags'] = [f for f in r.get('flags', []) if not (re.match(r'^(📉|📈|🔴|🟢)', f) and ('FIRMED' in f or 'DRIFTED' in f))]  # drop old price-move tags only
         if emo: r['flags'].insert(0, f'{emo} {tag} ${old:.2f}→${new:.2f}')
         r['price'] = f'${new:.2f}'
         r['why'] = re.sub(r' Price update [^.]*\.$', '', r['why']) + f' Price update {STAMP}: card ${old:.2f} → ${new:.2f} ({tag.lower()}).'

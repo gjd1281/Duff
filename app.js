@@ -16,10 +16,10 @@
      meeting.multi = {legs:[{no,horse,price}], odds}
      racing.combined = {legs:[{track,no,horse,price}], odds}
    ===================================================================== */
-var D={meta:{engine:"TIGER v12",generated:"",label:"data.json not loaded",sample:true},racing:{meetings:[]},nrl:{games:[],multis:[]}},mi=0,vw="card",R={};
+var D={meta:{engine:"TIGER v12",generated:"",label:"data.json not loaded",sample:true},racing:{meetings:[]},nrl:{games:[],multis:[]}},mi=0,vw="card",R={},S={};  /* S = $ stakes per pick id (2 Dec), saved as "dwS" */
 var $=function(s){return document.querySelector(s)};
 var E=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-function ld(){try{R=JSON.parse(localStorage.getItem("dw")||"{}")}catch(e){R={}}}
+function ld(){try{R=JSON.parse(localStorage.getItem("dw")||"{}")}catch(e){R={}}try{S=JSON.parse(localStorage.getItem("dwS")||"{}")}catch(e){S={}}}
 function sv(){try{localStorage.setItem("dw",JSON.stringify(R))}catch(e){}}
 function wet(m){var c=(m.condition||"").toLowerCase();return c.indexOf("soft")>-1||c.indexOf("heavy")>-1}
 function adj(r,m){if(!wet(m))return{g:r.gd,d:0};var d=r.pace=="on"?.3:r.pace=="back"?-.3:0;return{g:Math.round((r.gd+d)*100)/100,d:d}}
@@ -31,7 +31,7 @@ function tier(n){n=n||0;return n>=11?"\uD83E\uDD11\uD83E\uDD11\u26A1\u26A1\uD83D
 function num(p){return parseFloat(String(p).replace(/[^0-9.]/g,""))||0}
 function rough(r){return num(r.price)>=12}
 function fire(p){var n=num(p);if(!n)return"";return n<3?"\uD83D\uDD25":"\uD83D\uDD25\uD83D\uDD25"}
-var FW={"\uD83C\uDF40":3,"\uD83D\uDEAA":3,"\uD83D\uDCAA":3,"\u2699":3,"\uD83C\uDFAF":3,"\uD83D\uDCC9":3,"\uD83C\uDF27":2,"\u26A1":2,"\uD83D\uDCCF":2,"\uD83E\uDDE0":1.5,"\uD83D\uDEA8":1.5,"\uD83D\uDC51":1,"\uD83D\uDC34":1,"\uD83C\uDFC6":1,"\uD83D\uDD25":1,"\u2705":1,"\u26A0":.5};
+var FW={"\uD83C\uDF40":3,"\uD83D\uDEAA":3,"\uD83D\uDCAA":3,"\u2699":3,"\uD83C\uDFAF":3,"\uD83D\uDCC9":3,"\uD83C\uDF27":2,"\u26A1":2,"\uD83D\uDCCF":2,"\uD83E\uDDE0":1.5,"\uD83D\uDEA8":1.5,"\uD83D\uDC51":1,"\uD83D\uDC34":1,"\uD83C\uDFC6":1,"\uD83D\uDD25":1,"\u2705":1,"\u26A0":.5,"\uD83D\uDFE2":1.5,"\uD83D\uDD34":1.5};  /* 🟢 FIRMED / 🔴 DRIFTED price moves (2 Dec) */
 function fw(f){var s=String(f).replace(/\uFE0F/g,"");for(var k in FW){if(s.indexOf(k)===0)return FW[k]}return 0}
 function fsort(a){return(a||[]).slice().sort(function(x,y){return fw(y)-fw(x)})}
 /* ---- FLAG EXPLANATIONS ---- keyed on the emoji, same match rule as fw(). Written once here, every future card gets it free. */
@@ -52,7 +52,9 @@ var FX={
 "\uD83C\uDFC6":"Top of the whole card. 8.50 and above only. Rare, and it should be.",
 "\uD83D\uDD25":"High confidence band, 8.20 to 8.49. Strong on the numbers, still not a lock.",
 "\u2705":"Clears the bar on form and profile. No fireworks.",
-"\u26A0":"Got here on one or two things. Place money, not win money."};
+"\u26A0":"Got here on one or two things. Place money, not win money.",
+"\uD83D\uDFE2":"FIRMED: price has shortened 5% or more since the card was built. Money has come for it.",
+"\uD83D\uDD34":"DRIFTED: price has blown out 5% or more since the card was built. Drifters have won less often for Tiger (12 of 41 to 29 Nov) than firmers (29 of 61)."};
 function fx(f,r){var s=String(f).replace(/\uFE0F/g,""),w;
 if(r&&r.why){for(w in r.why){if(s.indexOf(String(w).replace(/\uFE0F/g,""))===0)return r.why[w]}}
 for(var k in FX){if(s.indexOf(k)===0)return FX[k]}return"No note on this flag yet."}
@@ -72,7 +74,7 @@ return'<article class="card '+c+'"><div class="row"><div class="no" style="color
 +(hf?'<button class="flagbtn" data-t="'+id+'" style="display:block;margin-top:7px;background:#00E5FF;border:0;color:#0A0F08;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;border-radius:20px;padding:7px 11px;box-shadow:0 0 12px rgba(0,229,255,.45);cursor:pointer">\uD83D\uDEA9 FLAGS \u25BE</button>':'')
 +(hf?'<div class="rundown" style="margin-top:5px;font:500 9.5px/1.3 ui-monospace,monospace;color:#6E9C8C;text-align:right;max-width:112px">Straight from the numbers, no hype.</div>':'')
 +'</div></div>'
-+'<div class="res" data-id="'+id+'" data-price="'+E(r.price)+'"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button></div>'
++'<div class="res" data-id="'+id+'" data-price="'+E(r.price)+'"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button>'+'<input class="stk" inputmode="decimal" placeholder="$" data-id="'+id+'" value="'+(S[id]||'')+'" style="width:58px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--chalk);font:600 13px ui-monospace,monospace;padding:6px 8px">'+'</div>'
 +gemrow(r,m)+'</article>'}
 /* ---- GEM ROW ----
    The race's GEM pick, shown inside the same card as the TOP pick.
@@ -82,13 +84,16 @@ return'<div style="margin-top:10px;padding:9px 11px;border-top:1px dashed rgba(2
 +'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div><span data-emo style="font:800 10px/1 ui-monospace,monospace;letter-spacing:.08em;color:#C9A2FF">\uD83D\uDC8E GEM</span> '
 +'<b style="font-size:15px">'+E(g.horse)+'</b></div><span class="pr">'+E(g.price)+'</span></div>'
 +(g.why?'<div style="margin-top:4px;font:400 11.5px/1.5 -apple-system,sans-serif;color:#9FC4B6">'+E(g.why)+'</div>':'')
-+'<div class="res" data-id="'+id+'" data-price="'+E(g.price)+'" style="margin-top:6px"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button></div></div>'}
++'<div class="res" data-id="'+id+'" data-price="'+E(g.price)+'" style="margin-top:6px"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button>'+'<input class="stk" inputmode="decimal" placeholder="$" data-id="'+id+'" value="'+(S[id]||'')+'" style="width:58px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--chalk);font:600 13px ui-monospace,monospace;padding:6px 8px">'+'</div></div>'}
 /* ---- MULTI CARD ----
    One block at the foot of a meeting: its 3-leg multi, then the day's combined multi. */
 function multicard(title,mu,showTrack){if(!mu||!mu.legs||!mu.legs.length)return"";
 return'<article class="card"><div class="meet">'+E(title)+(mu.odds?' \u00b7 \u2248 '+E(mu.odds):'')+'</div>'
 +mu.legs.map(function(l){return'<div class="sub" style="margin-top:4px"><span class="tag">'+(showTrack&&l.track?E(l.track)+' ':'')+'R'+E(l.no)+'</span> '+E(l.horse)+' <span class="pr">'+E(l.price)+'</span></div>'}).join("")+'</article>'}
 function racing(){var b=$("#rb");
+/* SHORT (2 Dec): every TOP at $2.20 or shorter, all meetings, in jump order — the only band that has made money (30 of 48 to 29 Nov) */
+if(vw=="short"){var sh=[];D.racing.meetings.forEach(function(m){(m.races||[]).forEach(function(r){if(!r.alt&&num(r.price)>0&&num(r.price)<=2.2)sh.push({r:r,m:m})})});
+b.innerHTML=sh.map(function(x){return slat(x.r,x.m,1)}).join("")||'<p style="color:#6E9C8C">No TOPs at $2.20 or shorter on this card.</p>';strike();return}
 if(vw=="rough"){var out="",any=0;D.racing.meetings.forEach(function(m){(m.races||[]).forEach(function(r){if(!r.alt&&rough(r)){out+=slat(r,m,1);any++}})});
 b.innerHTML=any?out:'<p style="color:#6E9C8C">No runners at $12 or longer across today\u2019s meetings.</p>';strike();return}
 var m=D.racing.meetings[mi];if(!m){b.innerHTML='<p style="color:#6E9C8C">No meeting data.</p>';return}
@@ -119,7 +124,7 @@ $("#rst").onclick=function(){R={};sv();racing();strike()};
 fetch("data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d}).catch(function(){$("#bn").hidden=false;$("#bn").textContent="data.json didn\u2019t load."}).then(function(){
 $("#stamp").innerHTML=E(D.meta.engine||"TIGER v12")+"<br>"+E(D.meta.generated||"");
 if(D.meta.sample){$("#bn").hidden=false;$("#bn").textContent=D.meta.label||"Sample card"}
-fold();ld();chips();cond();racing();nrl();strike()});
+fold();ld();chips();cond();racing();nrl();strike();if(window.homeInit)homeInit()});  /* homeInit: Home tab (home.js) */
 /* ---- FOLD ----
    Turns an old-format data.json (14-21 Nov style) into the one-card layout:
    "<id>-gem" blocks -> race.gem on the matching race; "<id>-multi" -> meeting.multi;
@@ -144,6 +149,7 @@ var b=document.createElement("button");
 b.setAttribute("data-v","top5");
 b.textContent="TOP 5";
 tb.appendChild(b);
+var sb2=document.createElement("button");sb2.setAttribute("data-v","short");sb2.textContent="\u2264$2.20";tb.appendChild(sb2);  /* SHORT view (2 Dec) */
 function top5(){
 var all=[];
 (D.racing.meetings||[]).forEach(function(m){

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "engine": "TIGER v14 locked (metro set at metro tracks, country set elsewhere) + GEM rev 26 Nov + MULTI",
+  "engine": "TIGER v14",
   "generated": "2026-12-02 07:37 AEST · Belmont patch 10:17 AEST · prices 12:30 AEST",
   "label": "Wed 2 Dec 2026 — Sandown Lakeside, Warwick Farm, Balaklava, Belmont, Ipswich",
   "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at Sandown Lakeside, Warwick Farm, Belmont; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Balaklava, Ipswich. K set so top-rated averages 30% (K 1.50). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet."
@@ -43,7 +43,7 @@
       "pace": "on",
       "fc": 1,
       "flags": [
-       "📉 DRIFTED $3.40→$4.00"
+       "🔴 DRIFTED $3.40→$4.00"
       ],
       "value": false,
       "stake": false,
@@ -64,7 +64,7 @@
       "pace": "on",
       "fc": 1,
       "flags": [
-       "📈 FIRMED $3.40→$3.10"
+       "🟢 FIRMED $3.40→$3.10"
       ],
       "value": true,
       "stake": true,
@@ -104,7 +104,7 @@
       "pace": "on",
       "fc": 2,
       "flags": [
-       "📈 FIRMED $2.60→$2.45"
+       "🟢 FIRMED $2.60→$2.45"
       ],
       "value": false,
       "stake": false,
@@ -125,7 +125,7 @@
       "pace": "mid",
       "fc": 0,
       "flags": [
-       "📈 FIRMED $3.30→$3.10"
+       "🟢 FIRMED $3.30→$3.10"
       ],
       "value": false,
       "stake": false,
@@ -233,7 +233,7 @@
       "pace": "on",
       "fc": 1,
       "flags": [
-       "📈 FIRMED $2.45→$2.25"
+       "🟢 FIRMED $2.45→$2.25"
       ],
       "value": false,
       "stake": false,
@@ -254,7 +254,7 @@
       "pace": "mid",
       "fc": 0,
       "flags": [
-       "📈 FIRMED $3.00→$2.80"
+       "🟢 FIRMED $3.00→$2.80"
       ],
       "value": false,
       "stake": false,
@@ -313,7 +313,7 @@
       "pace": "on",
       "fc": 4,
       "flags": [
-       "📈 FIRMED $6.00→$5.50"
+       "🟢 FIRMED $6.00→$5.50"
       ],
       "value": true,
       "stake": true,
@@ -383,7 +383,7 @@
       "pace": "on",
       "fc": 1,
       "flags": [
-       "📈 FIRMED $2.25→$1.90"
+       "🟢 FIRMED $2.25→$1.90"
       ],
       "value": false,
       "stake": false,
@@ -442,7 +442,7 @@
       "pace": "on",
       "fc": 4,
       "flags": [
-       "📈 FIRMED $3.20→$2.70"
+       "🟢 FIRMED $3.20→$2.70"
       ],
       "value": false,
       "stake": false,
@@ -463,7 +463,7 @@
       "pace": "on",
       "fc": 2,
       "flags": [
-       "📈 FIRMED $3.90→$3.50"
+       "🟢 FIRMED $3.90→$3.50"
       ],
       "value": true,
       "stake": true,
@@ -503,7 +503,7 @@
       "pace": "mid",
       "fc": 3,
       "flags": [
-       "📉 DRIFTED $2.70→$3.00"
+       "🔴 DRIFTED $2.70→$3.00"
       ],
       "value": false,
       "stake": false,
@@ -573,7 +573,7 @@
       "pace": "mid",
       "fc": 1,
       "flags": [
-       "📈 FIRMED $3.50→$2.80"
+       "🟢 FIRMED $3.50→$2.80"
       ],
       "value": false,
       "stake": false,
@@ -613,7 +613,7 @@
       "pace": "mid",
       "fc": 3,
       "flags": [
-       "📈 FIRMED $2.00→$1.65"
+       "🟢 FIRMED $2.00→$1.65"
       ],
       "value": false,
       "stake": false,
@@ -634,7 +634,7 @@
       "pace": "on",
       "fc": 3,
       "flags": [
-       "📈 FIRMED $2.90→$2.60"
+       "🟢 FIRMED $2.90→$2.60"
       ],
       "value": false,
       "stake": false,
@@ -693,7 +693,7 @@
       "pace": "mid",
       "fc": 1,
       "flags": [
-       "📉 DRIFTED $4.50→$5.00"
+       "🔴 DRIFTED $4.50→$5.00"
       ],
       "value": false,
       "stake": false,
@@ -725,7 +725,8 @@
       }
      ],
      "odds": "$9.87"
-    }
+    },
+    "alert": "going upgraded Soft 5 → Good 4 (Sportsbet 10:17 AEST); picks unchanged"
    },
    {
     "id": "ips",
@@ -744,7 +745,7 @@
       "pace": "on",
       "fc": 2,
       "flags": [
-       "📈 FIRMED $1.55→$1.40"
+       "🟢 FIRMED $1.55→$1.40"
       ],
       "value": false,
       "stake": false,
@@ -803,7 +804,7 @@
       "pace": "on",
       "fc": 1,
       "flags": [
-       "📉 DRIFTED $4.80→$7.00"
+       "🔴 DRIFTED $4.80→$7.00"
       ],
       "value": true,
       "stake": true,
@@ -824,7 +825,7 @@
       "pace": "mid",
       "fc": 3,
       "flags": [
-       "📈 FIRMED $3.20→$2.60"
+       "🟢 FIRMED $3.20→$2.60"
       ],
       "value": true,
       "stake": true,
@@ -845,7 +846,7 @@
       "pace": "back",
       "fc": 5,
       "flags": [
-       "📈 FIRMED $5.00→$4.00"
+       "🟢 FIRMED $5.00→$4.00"
       ],
       "value": false,
       "stake": false,
@@ -933,7 +934,93 @@
     }
    ],
    "odds": "$24.81"
-  }
+  },
+  "mybets": [
+   {
+    "name": "Warwick Farm multi",
+    "stake": 10,
+    "odds": 7.9,
+    "legs": [
+     {
+      "track": "Warwick Farm",
+      "no": 1
+     },
+     {
+      "track": "Warwick Farm",
+      "no": 4
+     },
+     {
+      "track": "Warwick Farm",
+      "no": 5
+     }
+    ]
+   },
+   {
+    "name": "Balaklava multi",
+    "stake": 10,
+    "odds": 11.11,
+    "legs": [
+     {
+      "track": "Balaklava",
+      "no": 1
+     },
+     {
+      "track": "Balaklava",
+      "no": 2
+     },
+     {
+      "track": "Balaklava",
+      "no": 7
+     }
+    ]
+   },
+   {
+    "name": "Combined multi",
+    "stake": 20,
+    "odds": 24.8,
+    "legs": [
+     {
+      "track": "Warwick Farm",
+      "no": 4
+     },
+     {
+      "track": "Balaklava",
+      "no": 2
+     },
+     {
+      "track": "Belmont",
+      "no": 1
+     },
+     {
+      "track": "Sandown Lakeside",
+      "no": 8
+     },
+     {
+      "track": "Ipswich",
+      "no": 3
+     }
+    ]
+   },
+   {
+    "name": "Sandown multi",
+    "stake": 10,
+    "odds": 18.53,
+    "legs": [
+     {
+      "track": "Sandown Lakeside",
+      "no": 3
+     },
+     {
+      "track": "Sandown Lakeside",
+      "no": 4
+     },
+     {
+      "track": "Sandown Lakeside",
+      "no": 8
+     }
+    ]
+   }
+  ]
  },
  "nrl": {
   "games": [],
