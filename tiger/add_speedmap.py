@@ -8,10 +8,15 @@ WHAT: reads saved Parallel web_fetch dumps of the R&S speedmap pages
       Then drops runners Sportsbet shows as Scratched and tags Sportsbet
       emergencies ("EmN") with a 5th item "em" — from saved Sportsbet race pages
       (sportsbet.com.au/horse-racing/australia-nz/<sb slug>/race-<n>-<id>).
-      ALSO (2 Dec 14:36, Gavin: jockey beside picks): from the same Sportsbet pages
-      writes race.jk / race.bar (TOP) and race.gem.jk / race.gem.bar (GEM) = the
-      jockey as Sportsbet lists it (apprentice claim kept, e.g. "Jason Li (a3)") and
-      the barrier. The app shows them as "🏇 Jockey · B6".
+      ALSO, from the same Sportsbet pages (read with tiger/parse_sb.py), on the TOP
+      (race.*) and the GEM (race.gem.*):
+        jk  = jockey as Sportsbet lists it, apprentice claim kept ("Jason Li (a3)")
+              (2 Dec 14:36, Gavin: jockey beside picks) — app: "🏇 Jockey · B6"
+        bar = barrier
+        fl  = [opening fixed, latest fixed, "2:26pm" pull time or "final" once the
+              race has jumped] (2 Dec 14:38, Gavin "3": price move since opening)
+        ff  = Sportsbet form figures, most recent run LAST, x = spell
+              (2 Dec 14:40, Gavin "1": last starts beside picks)
 WHY:  the engine already uses the speed map (PACE = AES rank, GEM +1 point for
       "early speed rank 1-4", SECTIONALS = AFS rank) but data.json only carried
       one word for the TOP pick (race.pace on/mid/back). Gavin (2 Dec 14:21):
@@ -68,26 +73,10 @@ def parse(page):
     # fastest early speed first; no-data runners last, by saddlecloth
     return sorted(rows, key=lambda r: (r[2] is None, -(r[2] or 0), r[0]))
 
-def sb_field(page):
-    """Sportsbet race page -> (scratched set, emergency set, {no: (jockey, barrier)}).
-    A runner line is 'N. Name (barrier)'; the next line is 'Scratched ...' or
-    'W: ...kg' with 'J: <jockey>' after it; an 'EmN' line just before a runner
-    marks it as an emergency."""
-    lines = [l.strip() for l in page.replace('\\', '').split('### Expert Tips')[0].split('\n') if l.strip()]
-    scr, em, pend, jb = set(), set(), False, {}
-    for i, l in enumerate(lines):
-        if re.fullmatch(r'Em\d', l):
-            pend = True; continue
-        m = re.fullmatch(r'(\d+)\. .+\((\d+)\)', l)
-        if m and i + 1 < len(lines):
-            n = int(m.group(1))
-            if lines[i + 1].startswith('Scratched'): scr.add(n)
-            else:
-                if pend: em.add(n)
-                j = next((x[3:].strip() for x in lines[i + 1:i + 4] if x.startswith('J: ')), '')
-                jb[n] = (j, int(m.group(2)))
-            pend = False
-    return scr, em, jb
+# Sportsbet race pages are read with the engine's own parser (tiger/parse_sb.py):
+# scratched / emergency status, jockey + claim, barrier, open price, live win price, pull time.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from parse_sb import parse_sb
 
 # ---------- read every dump (keeps the fullest copy of each R&S page, newest Sportsbet page) ----------
 maps, field = {}, {}
@@ -101,7 +90,7 @@ for f in sorted(glob.glob(os.path.join(src, '*')), key=os.path.getmtime):
     for r in (d.get('results') or []) if isinstance(d, dict) else []:
         s = re.search(r'sportsbet\.com\.au/horse-racing/australia-nz/([a-z\-]+)/race-(\d+)-\d+$', r.get('url', ''))
         if s and s.group(1) in SB_TO_ID and r.get('full_content'):
-            field[(SB_TO_ID[s.group(1)], int(s.group(2)))] = sb_field(r['full_content'])
+            field[(SB_TO_ID[s.group(1)], int(s.group(2)))] = parse_sb(r['full_content'])
             continue
         m = re.search(r'australia/([a-z\-]+)/\d{4}-\d\d-\d\d/R(\d+)/speedmap', r.get('url', ''))
         if not m or m.group(1) not in SLUG_TO_ID:
@@ -114,13 +103,28 @@ for f in sorted(glob.glob(os.path.join(src, '*')), key=os.path.getmtime):
 # ---------- write into data.json ----------
 D = json.load(open(out))
 done, miss = 0, []
+NOW_HM = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=10)).strftime('%H:%M')   # AEST
 for mt in D['racing']['meetings']:
     for race in mt['races']:
         rows = maps.get((mt['id'], race['no']))
-        scr, em, jb = field.get((mt['id'], race['no']), (set(), set(), {}))
-        for pick in (race, race.get('gem')):               # jockey + barrier on TOP and GEM
-            if pick and jb.get(int(pick['horse'].split('.')[0])):
-                pick['jk'], pick['bar'] = jb[int(pick['horse'].split('.')[0])]
+        sb = field.get((mt['id'], race['no']), {'runners': {}})
+        R = sb['runners']
+        scr = {k for k, v in R.items() if v.get('scr')}
+        em = {k for k, v in R.items() if v.get('em') and not v.get('scr')}
+        when = 'final' if sb.get('jumped') else (sb.get('pulled') or '').replace(' AEST', '')
+        if when not in ('', 'final') and when.zfill(5) > NOW_HM:
+            when = ''          # 2 Dec: one cached page's Session clock read 17:32 AEDT at 14:41 AEST — a time
+                               # in the future is wrong, so show no time rather than a wrong one
+        for pick in (race, race.get('gem')):               # TOP and GEM: jockey, barrier, price move
+            v = pick and R.get(int(pick['horse'].split('.')[0]))
+            if not v or v.get('scr'):
+                continue
+            pick['jk'] = v['jockey'] + (' (a%g)' % v['claim'] if v.get('claim') else '')
+            pick['bar'] = v['barrier']
+            if v.get('figs') and v['figs'] != '-':
+                pick['ff'] = v['figs']                    # Sportsbet form figures, latest run last ("2x3168")
+            if v.get('open') and v.get('win'):
+                pick['fl'] = [v['open'], v['win'], when]   # [opening fixed, latest fixed, pull time or "final"]
         if rows:
             rows = [x + (['em'] if x[0] in em else []) for x in rows if x[0] not in scr]
             race['map'] = rows; done += 1

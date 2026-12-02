@@ -170,17 +170,25 @@ window.homeRender=home;
 /* ---------- self-update (2 Dec) ----------
    A Home Screen web app on iPhone keeps the old page open instead of reloading it, so a new
    version never showed up (Gavin 13:15). Now: whenever the app comes back to the front, and
-   every 5 minutes while open, it reads version.json (never cached). If the version or the
-   card (meta.generated) has changed, it reloads itself at a NEW address (?v=…), which forces
-   iOS to fetch fresh files. It won't reload while you're typing a stake.
+   every 5 minutes while open, it reads version.json (18 bytes, never cached) — a new APP
+   version reloads the app. For a new CARD, PRICES or RESULTS it asks GitHub only for
+   data.json's headers (a HEAD request, a few hundred bytes) and reloads if its ETag /
+   Last-Modified has changed since this page loaded.
+   WHY HEAD (2 Dec 14:46, Gavin on mobile data): the old check downloaded the whole data.json
+   (~72 KB) every 5 minutes just to compare meta.generated. Any push of data.json — card,
+   price patch, going patch, speed map, results — now triggers the reload, no stamp needed.
+   It won't reload while you're typing a stake. Reload goes to a NEW address (?v=…), which
+   forces iOS to fetch fresh files.
    RULE: bump APP_V here, "v" in version.json and the ?v= tags in index.html together. */
-var APP_V="20261202g";
+var APP_V="20261202h",DTAG=null;
+function tag(){return fetch("data.json?t="+Date.now(),{method:"HEAD",cache:"no-store"}).then(function(r){
+  return r.ok?(r.headers.get("ETag")||r.headers.get("Last-Modified")||""):null}).catch(function(){return null})}
+tag().then(function(t){DTAG=t});                                 // baseline = the data.json this page loaded
 function check(){if(document.hidden)return;var a=document.activeElement;if(a&&a.tagName=="INPUT")return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
-    if(!v)return;var gen=D.meta&&D.meta.generated||"";
+    if(!v)return;
     if(v.v!=APP_V){location.replace(location.pathname+"?v="+v.v);return}
-    fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
-      if(d&&d.meta&&d.meta.generated&&d.meta.generated!=gen)location.replace(location.pathname+"?v="+v.v+"&c="+Date.now())})
+    tag().then(function(t){if(t&&DTAG&&t!=DTAG)location.replace(location.pathname+"?v="+v.v+"&c="+Date.now());else if(t&&!DTAG)DTAG=t})
   }).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
 setInterval(check,300000);

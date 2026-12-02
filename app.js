@@ -15,6 +15,8 @@
      race.gem  = {horse, price, why, fc}      GEM pick for that race
      race.map  = [[no,"Name",AES,AFS(,"em")]] speed map, fastest away first
      race.jk / race.bar, race.gem.jk / .bar   jockey + barrier (Sportsbet), shown 🏇 Name · B6
+     race.ff / race.fl (and on race.gem)     form figures; [open, latest, time] price move
+     race.out = {st, t, pl:[[pos,no,name,win,place]]}   result (tiger/settle_results.py)
      race.stake = true                        TOP also cleared the edge test
      meeting.multi = {legs:[{no,horse,price}], odds}
      racing.combined = {legs:[{track,no,horse,price}], odds}
@@ -70,7 +72,7 @@ function slat(r,m,lbl){var a=adj(r,m),v=rate(a.g,rough(r)?"ROUGHIE":r.bet,r),c=v
 return'<article class="card '+c+'"><div class="row"><div class="no" style="color:#0A0F08;background:#F5FF00;text-shadow:none;font-weight:800;box-shadow:0 0 10px rgba(245,255,0,.55);border-color:transparent">R'+r.no+'</div><div>'
 +(lbl?'<div class="meet">'+E(m.track)+'</div>':'')
 +'<div class="hn">'+E(r.horse)+'<span class="gwon" data-gid="'+id+'"'+(cu=="W"?'':' hidden')+' style="margin-left:6px;vertical-align:middle;white-space:nowrap;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;color:#0A0F08;background:var(--neon);border-radius:20px;padding:3px 7px">\uD83C\uDFC6 WON</span></div><div class="sub"><span class="pr">'+E(r.price)+'</span>'+(r.time?'<span class="tag">'+E(r.time)+'</span>':'')+'<span class="tag">TAB</span>'+((r.stake||r.value)?'<span class="tag" data-emo style="color:#FFB43D;border-color:rgba(255,180,61,.5)">\uD83E\uDDE0 EDGE</span>':'')+'<span class="tag">'+E((r.pace||"mid").toUpperCase())+'-PACE</span></div>'
-+(r.jk?'<div style="margin-top:3px">'+jkb(r)+'</div>':'')
++(r.jk?'<div style="margin-top:3px">'+jkb(r)+'</div>':'')+(r.fl?'<div>'+flm(r)+'</div>':'')
 +'<div class="sig"><span class="em">'+tier(r.fc)+fire(r.price)+'</span><span class="ct">SIG '+(r.fc||0)+'/'+sx+'</span></div>'
 +(hf?'<div class="ftop" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">'+tp.map(function(f){return'<span data-emo style="font:600 10px/1.4 ui-monospace,monospace;color:#00E5FF;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.3);border-radius:20px;padding:2px 8px">'+E(f)+'</span>'}).join("")+'</div>':'')
 +(hf?'<div class="flagpanel" id="fp-'+id+'" hidden style="margin-top:8px;padding:9px 11px;font-size:12px;color:#CFE8DE;background:rgba(0,0,0,.25);border-top:1px dashed rgba(0,229,255,.25)">'+(r.why?'<div style="font:400 12.5px/1.65 -apple-system,sans-serif;color:#CFE8DE">'+E(r.why)+'</div>':fl.map(function(f){return'<div style="margin:0 0 8px"><b style="color:#00E5FF;font:700 11px/1.5 ui-monospace,monospace">'+E(f)+'</b><br><span style="font:400 11.5px/1.55 -apple-system,sans-serif;color:#9FC4B6">'+E(fx(f,r))+'</span></div>'}).join(""))+'<div style="margin-top:2px;padding-top:6px;border-top:1px solid rgba(255,255,255,.07);font:500 9.5px/1.45 ui-monospace,monospace;color:#6E9C8C">Why this one, in our words \u2014 not a promise it wins.</div></div>':'')
@@ -79,7 +81,7 @@ return'<article class="card '+c+'"><div class="row"><div class="no" style="color
 +(hf?'<div class="rundown" style="margin-top:5px;font:500 9.5px/1.3 ui-monospace,monospace;color:#6E9C8C;text-align:right;max-width:112px">Straight from the numbers, no hype.</div>':'')
 +'</div></div>'
 +'<div class="res" data-id="'+id+'" data-price="'+E(r.price)+'"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button>'+'<input class="stk" inputmode="decimal" placeholder="$" data-id="'+id+'" value="'+(S[id]||'')+'" style="width:58px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--chalk);font:600 13px ui-monospace,monospace;padding:6px 8px">'+'</div>'
-+gemrow(r,m)+mapbox(r,m)+'</article>'}
++gemrow(r,m)+outl(r)+mapbox(r,m)+'</article>'}
 /* ---- GEM ROW ----
    The race's GEM pick, shown inside the same card as the TOP pick.
    Own W/P/L id (<meeting>-<race>-g) so GEM results are tracked separately.
@@ -88,15 +90,27 @@ return'<article class="card '+c+'"><div class="row"><div class="no" style="color
      - BET switch Place / E-W / Win under the stake box, so the Home tally pays
        a winner the way it was actually backed. Place is the default (the engine's
        GEM is a place bet); E-W = the stake box amount on win AND on place. */
-/* jockey + barrier line (race.jk/bar, gem.jk/bar from tiger/add_speedmap.py, Sportsbet live field) */
-function jkb(p){return p&&p.jk?'<span style="font:600 11px/1.3 ui-monospace,monospace;color:#9FC4B6;white-space:nowrap">\uD83C\uDFC7 '+E(p.jk)+(p.bar?' \u00b7 B'+p.bar:'')+'</span>':''}
+/* ---- PICK INFO LINES (2 Dec, all from Sportsbet via tiger/add_speedmap.py) ----
+   jkb(p):  "🏇 Jockey · B6 · Form 2x3168"   (p.jk, p.bar, p.ff — form figures, latest run LAST, x = spell)
+   flm(p):  "📊 Opened $2.35 → $1.90 · 2:27pm"   (p.fl = [open, latest, "14:27" | "final"])
+            green when it has come in 5%+ (backed), red when it has drifted 5%+, grey otherwise.
+            "final" = last fixed price before the jump. */
+function hm(t){var m=/^(\d{1,2}):(\d\d)$/.exec(t||"");if(!m)return t||"";var h=+m[1];return(h%12||12)+":"+m[2]+(h<12?"am":"pm")}
+function jkb(p){if(!p||!p.jk)return"";return'<span style="font:600 11px/1.3 ui-monospace,monospace;color:#9FC4B6">\uD83C\uDFC7 '+E(p.jk)+(p.bar?' \u00b7 B'+p.bar:'')+(p.ff?' \u00b7 Form '+E(p.ff):'')+'</span>'}
+function flm(p){var f=p&&p.fl;if(!f||!f[0]||!f[1])return"";var ch=(f[1]-f[0])/f[0],col=ch<=-.05?'var(--neon)':ch>=.05?'var(--red)':'#9FC4B6';
+  return'<span style="font:600 11px/1.3 ui-monospace,monospace;color:'+col+'">\uD83D\uDCCA Opened $'+(+f[0]).toFixed(2)+' \u2192 $'+(+f[1]).toFixed(2)+(ch<=-.05?' backed':ch>=.05?' drifted':'')+(f[2]?' \u00b7 '+(f[2]=="final"?"final":hm(f[2])):'')+'</span>'}
+/* ---- RESULT LINE (race.out from tiger/settle_results.py): 🏁 1st 5 Royal Maximus $6.00 · 2nd 10 Savfield pl $1.30 ... ---- */
+function outl(r){var o=r.out;if(!o||!o.pl||!o.pl.length)return"";var ord=["","1st","2nd","3rd","4th"];
+  return'<div style="padding:0 13px 8px;font:600 11.5px/1.5 ui-monospace,monospace;color:var(--chalk)">\uD83C\uDFC1 '
+  +o.pl.map(function(x){return ord[x[0]]+' '+x[1]+' '+E(x[2])+(x[0]==1&&x[3]?' $'+(+x[3]).toFixed(2):'')+(x[0]>1&&x[4]?' pl $'+(+x[4]).toFixed(2):'')}).join(' \u00b7 ')
+  +' <span style="color:#6E9C8C">('+E(o.st)+(o.t?' '+E(o.t):'')+')</span></div>'}
 function gemrow(r,m){var g=r.gem;if(!g)return"";var id=m.id+"-"+r.no+"-g",cu=R[id]||"";
 return'<div style="margin-top:10px;padding:9px 11px;border-top:1px dashed rgba(201,162,255,.35);background:rgba(201,162,255,.06)">'
 +'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div><span data-emo style="font:800 10px/1 ui-monospace,monospace;letter-spacing:.08em;color:#C9A2FF">\uD83D\uDC8E GEM</span> '
 +'<b style="font-size:15px">'+E(g.horse)+'</b>'
 +'<span class="gwon" data-gid="'+id+'"'+(cu=="W"?'':' hidden')+' style="margin-left:6px;white-space:nowrap;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;color:#0A0F08;background:var(--neon);border-radius:20px;padding:3px 7px">\uD83C\uDFC6 WON</span>'
 +'</div><span class="pr">'+E(g.price)+'</span></div>'
-+(g.jk?'<div style="margin-top:2px">'+jkb(g)+'</div>':'')
++(g.jk?'<div style="margin-top:2px">'+jkb(g)+'</div>':'')+(g.fl?'<div>'+flm(g)+'</div>':'')
 +(g.why?'<div style="margin-top:4px;font:400 11.5px/1.5 -apple-system,sans-serif;color:#9FC4B6">'+E(g.why)+'</div>':'')
 +'<div class="res" data-id="'+id+'" data-price="'+E(g.price)+'" style="margin-top:6px"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button>'+'<input class="stk" inputmode="decimal" placeholder="$" data-id="'+id+'" value="'+(S[id]||'')+'" style="width:58px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--chalk);font:600 13px ui-monospace,monospace;padding:6px 8px">'+'</div>'
 +(function(){var t=G[id]||"P";return'<div class="gbt" data-id="'+id+'"><span>BET</span>'+[["P","Place"],["E","E-W"],["W","Win"]].map(function(o){return'<button data-t="'+o[0]+'" aria-pressed="'+(t==o[0])+'">'+o[1]+'</button>'}).join("")+(t=="E"?'<span class="gnote">stake each way</span>':'')+'</div>'})()
