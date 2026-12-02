@@ -16,9 +16,12 @@ import tiger_engine as E
 
 # ---- inputs ----
 MID, RS, SB, BAND, RATING, NOTE = sys.argv[1:7]
-K = 1.4977                                  # card K (Checker: 1.4977 over all 37 races)
 CARD = '/home/claude/work/out/data.json'
 d = json.load(open(CARD))
+# card K at FULL precision — never round it (2 Dec: 1.4977 v 1.4977285… moved gd by 0.01).
+# New cards carry meta.k_full (build_card.py); older cards: pass it as the 7th argument
+# (check_card.py check 8b prints it in full).
+K = float(sys.argv[7]) if len(sys.argv) > 7 else d['meta']['k_full']
 M = [m for m in d['racing']['meetings'] if m['id'] == MID][0]
 
 # ---- re-score each race on the new band ----

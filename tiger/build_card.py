@@ -183,6 +183,9 @@ old = json.load(open('/home/claude/duff/data.json'))
 now = NOW
 data = {'meta': {'engine': 'TIGER v14 locked (metro set at metro tracks, country set elsewhere) + GEM rev 26 Nov + MULTI',
                  'generated': now.strftime('%Y-%m-%d %H:%M AEST'),
+                 # full-precision K so going/price patches and the Checker re-score exactly (2 Dec defect:
+                 # patch_going used the rounded 1.4977 and gd drifted by 0.01); app.js ignores this key
+                 'k_full': K,
                  'label': NOW.strftime('%a %-d %b %Y') + ' — ' + ', '.join(m['M']['track'] for m in card),
                  'sample': ('gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. '
                             'Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). '
@@ -205,4 +208,4 @@ if MERGE:
 import os; os.makedirs('out', exist_ok=True)
 json.dump(data, open('out/data.json', 'w'), ensure_ascii=False, indent=1)
 open('out/card.txt', 'w').write('\n'.join(summary) + '\nK=%.3f\n' % K)
-print('\n'.join(summary)); print('K', round(K, 3))
+print('\n'.join(summary)); print('K', round(K, 3), '(full %r)' % K)
