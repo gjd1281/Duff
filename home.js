@@ -174,7 +174,7 @@ window.homeRender=home;
    card (meta.generated) has changed, it reloads itself at a NEW address (?v=…), which forces
    iOS to fetch fresh files. It won't reload while you're typing a stake.
    RULE: bump APP_V here, "v" in version.json and the ?v= tags in index.html together. */
-var APP_V="20261202f";
+var APP_V="20261202g";
 function check(){if(document.hidden)return;var a=document.activeElement;if(a&&a.tagName=="INPUT")return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
     if(!v)return;var gen=D.meta&&D.meta.generated||"";

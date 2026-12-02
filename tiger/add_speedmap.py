@@ -8,6 +8,10 @@ WHAT: reads saved Parallel web_fetch dumps of the R&S speedmap pages
       Then drops runners Sportsbet shows as Scratched and tags Sportsbet
       emergencies ("EmN") with a 5th item "em" — from saved Sportsbet race pages
       (sportsbet.com.au/horse-racing/australia-nz/<sb slug>/race-<n>-<id>).
+      ALSO (2 Dec 14:36, Gavin: jockey beside picks): from the same Sportsbet pages
+      writes race.jk / race.bar (TOP) and race.gem.jk / race.gem.bar (GEM) = the
+      jockey as Sportsbet lists it (apprentice claim kept, e.g. "Jason Li (a3)") and
+      the barrier. The app shows them as "🏇 Jockey · B6".
 WHY:  the engine already uses the speed map (PACE = AES rank, GEM +1 point for
       "early speed rank 1-4", SECTIONALS = AFS rank) but data.json only carried
       one word for the TOP pick (race.pace on/mid/back). Gavin (2 Dec 14:21):
@@ -65,20 +69,25 @@ def parse(page):
     return sorted(rows, key=lambda r: (r[2] is None, -(r[2] or 0), r[0]))
 
 def sb_field(page):
-    """Sportsbet race page -> (scratched set, emergency set). A runner line is
-    'N. Name (barrier)'; the next line is 'Scratched ...' or 'W: ...kg'; an 'EmN'
-    line just before a runner marks it as an emergency."""
+    """Sportsbet race page -> (scratched set, emergency set, {no: (jockey, barrier)}).
+    A runner line is 'N. Name (barrier)'; the next line is 'Scratched ...' or
+    'W: ...kg' with 'J: <jockey>' after it; an 'EmN' line just before a runner
+    marks it as an emergency."""
     lines = [l.strip() for l in page.replace('\\', '').split('### Expert Tips')[0].split('\n') if l.strip()]
-    scr, em, pend = set(), set(), False
+    scr, em, pend, jb = set(), set(), False, {}
     for i, l in enumerate(lines):
         if re.fullmatch(r'Em\d', l):
             pend = True; continue
-        m = re.fullmatch(r'(\d+)\. .+\(\d+\)', l)
+        m = re.fullmatch(r'(\d+)\. .+\((\d+)\)', l)
         if m and i + 1 < len(lines):
-            if lines[i + 1].startswith('Scratched'): scr.add(int(m.group(1)))
-            elif pend: em.add(int(m.group(1)))
+            n = int(m.group(1))
+            if lines[i + 1].startswith('Scratched'): scr.add(n)
+            else:
+                if pend: em.add(n)
+                j = next((x[3:].strip() for x in lines[i + 1:i + 4] if x.startswith('J: ')), '')
+                jb[n] = (j, int(m.group(2)))
             pend = False
-    return scr, em
+    return scr, em, jb
 
 # ---------- read every dump (keeps the fullest copy of each R&S page, newest Sportsbet page) ----------
 maps, field = {}, {}
@@ -108,7 +117,10 @@ done, miss = 0, []
 for mt in D['racing']['meetings']:
     for race in mt['races']:
         rows = maps.get((mt['id'], race['no']))
-        scr, em = field.get((mt['id'], race['no']), (set(), set()))
+        scr, em, jb = field.get((mt['id'], race['no']), (set(), set(), {}))
+        for pick in (race, race.get('gem')):               # jockey + barrier on TOP and GEM
+            if pick and jb.get(int(pick['horse'].split('.')[0])):
+                pick['jk'], pick['bar'] = jb[int(pick['horse'].split('.')[0])]
         if rows:
             rows = [x + (['em'] if x[0] in em else []) for x in rows if x[0] not in scr]
             race['map'] = rows; done += 1
