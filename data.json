@@ -5,7 +5,7 @@
   "label": "Wed 2 Dec 2026 — Sandown Lakeside, Warwick Farm, Balaklava, Belmont, Ipswich · NEW APP VERSION: no Home tab at the top? Close the app fully (swipe it away) and open it again.",
   "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at Sandown Lakeside, Warwick Farm, Belmont; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Balaklava, Ipswich. K set so top-rated averages 30% (K 1.50). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.",
   "map_pulled": "2026-12-02 14:42 AEST (R&S speed map)",
-  "res_at": "15:44 AEST"
+  "res_at": "16:33 AEST"
  },
  "racing": {
   "meetings": [
@@ -261,7 +261,8 @@
         3.2,
         "14:27"
        ],
-       "ff": "26x1"
+       "ff": "26x1",
+       "res": "P"
       },
       "map": [[7,"Relinquishing",16.5,17.9],[4,"Luna Vega",16.4,17.4],[5,"Angelic Rise",16.4,17.8],[2,"Profumo",16.1,17.5],[1,"Give It A Year",15.0,17.0]],
       "jk": "Jett Stanley",
@@ -271,7 +272,42 @@
        2.6,
        "14:27"
       ],
-      "ff": "36x2x1"
+      "ff": "36x2x1",
+      "out": {
+       "st": "Final",
+       "t": "3:50pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Give It A Year",
+         5.0,
+         1.95
+        ],
+        [
+         2,
+         2,
+         "Profumo",
+         null,
+         1.5
+        ],
+        [
+         3,
+         4,
+         "Luna Vega",
+         null,
+         null
+        ],
+        [
+         4,
+         7,
+         "Relinquishing",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 5,
@@ -299,7 +335,8 @@
         18.0,
         "14:27"
        ],
-       "ff": "x22331"
+       "ff": "x22331",
+       "res": "L"
       },
       "map": [[3,"The Mean Fiddler",15.9,17.1],[2,"Gazerati",15.8,17.5],[7,"Farakta",15.5,17.6],[4,"Mister Martini",15.4,17.9],[8,"Dela Bella",15.1,17.7],[5,"M'lady Rose",15.0,17.6],[11,"Enigmatise",null,null]],
       "jk": "Lachlan Neindorf",
@@ -309,7 +346,42 @@
        2.4,
        "14:27"
       ],
-      "ff": "624x23"
+      "ff": "624x23",
+      "out": {
+       "st": "Interim",
+       "t": "4:25pm",
+       "pl": [
+        [
+         1,
+         2,
+         "Gazerati",
+         2.05,
+         1.35
+        ],
+        [
+         2,
+         4,
+         "Mister Martini",
+         null,
+         5.0
+        ],
+        [
+         3,
+         7,
+         "Farakta",
+         null,
+         null
+        ],
+        [
+         4,
+         3,
+         "The Mean Fiddler",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 6,
@@ -780,7 +852,7 @@
       ],
       "ff": "664351",
       "out": {
-       "st": "Interim",
+       "st": "Final",
        "t": "3:40pm",
        "pl": [
         [
@@ -841,7 +913,8 @@
         5.0,
         "14:27"
        ],
-       "ff": "423447"
+       "ff": "423447",
+       "res": "W"
       },
       "map": [[2,"Miss Hades",16.7,17.5],[5,"Sneaky Choice",16.0,17.7],[3,"Naina",15.8,17.9],[9,"It's A Wonder",15.8,17.6],[10,"Me Me",15.7,17.9],[6,"Upwardly Mobile",15.6,17.6],[7,"Djapana",15.6,18.0],[1,"Placid Pearl",14.9,17.8]],
       "jk": "Leeshelle Small (a3)",
@@ -851,7 +924,42 @@
        5.5,
        "14:27"
       ],
-      "ff": "825631"
+      "ff": "825631",
+      "out": {
+       "st": "Final",
+       "t": "4:15pm",
+       "pl": [
+        [
+         1,
+         3,
+         "Naina",
+         6.5,
+         2.1
+        ],
+        [
+         2,
+         2,
+         "Miss Hades",
+         null,
+         2.2
+        ],
+        [
+         3,
+         5,
+         "Sneaky Choice",
+         null,
+         1.75
+        ],
+        [
+         4,
+         1,
+         "Placid Pearl",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 7,
@@ -957,7 +1065,7 @@
        "final"
       ],
       "out": {
-       "st": "Interim",
+       "st": "Final",
        "t": "2:20pm",
        "pl": [
         [
@@ -1163,7 +1271,8 @@
         3.9,
         "14:27"
        ],
-       "ff": "8x2254"
+       "ff": "8x2254",
+       "res": "P"
       },
       "map": [[1,"Suits",17.8,17.7],[3,"The Magistrate",17.5,17.6],[7,"Rich Lady",16.7,17.7],[2,"Manage The Cycle",15.9,18.7],[11,"My Truth",15.6,16.5],[8,"Mon Ami",14.9,14.6],[4,"Conjoin",null,null],[5,"Tall Letter",null,null],[6,"Chilli Crab",null,null],[10,"Peerless Lad",null,null]],
       "jk": "Todd Pannell",
@@ -1173,7 +1282,42 @@
        2.5,
        "14:27"
       ],
-      "ff": "662842"
+      "ff": "662842",
+      "out": {
+       "st": "Final",
+       "t": "4:05pm",
+       "pl": [
+        [
+         1,
+         3,
+         "The Magistrate",
+         1.85,
+         1.16
+        ],
+        [
+         2,
+         6,
+         "Chilli Crab",
+         null,
+         4.4
+        ],
+        [
+         3,
+         7,
+         "Rich Lady",
+         null,
+         1.5
+        ],
+        [
+         4,
+         2,
+         "Manage The Cycle",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 5,
@@ -1415,7 +1559,8 @@
         16.0,
         "14:27"
        ],
-       "ff": "55x874"
+       "ff": "55x874",
+       "res": "P"
       },
       "map": [[6,"Morikawa",16.7,17.0],[11,"Greyt Ruby",16.3,17.3],[3,"Badger Bob",16.2,16.9],[1,"Watto's Warrior",16.0,17.7],[4,"Torque Of War",15.7,16.7],[15,"Shenton Road",15.3,17.6],[12,"My Breanna",15.1,17.2],[13,"Angel Of Dreams",15.1,16.8],[8,"Violet Victory",15.0,17.0],[14,"Jousting Sticks",15.0,17.0],[7,"Cryptomania",14.7,17.5],[2,"Rocking In Broome",14.5,16.9],[5,"Air Horse One",null,null],[9,"Like A Stone",null,null],[10,"Major Encounter",null,null],[16,"Autumn Sea",null,null]],
       "jk": "Patrick Carbery",
@@ -1425,7 +1570,42 @@
        2.8,
        "14:27"
       ],
-      "ff": "29x303"
+      "ff": "29x303",
+      "out": {
+       "st": "Interim",
+       "t": "4:09pm",
+       "pl": [
+        [
+         1,
+         7,
+         "Cryptomania",
+         3.5,
+         1.4
+        ],
+        [
+         2,
+         1,
+         "Watto's Warrior",
+         null,
+         3.75
+        ],
+        [
+         3,
+         3,
+         "Badger Bob",
+         null,
+         2.2
+        ],
+        [
+         4,
+         14,
+         "Jousting Sticks",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 3,
@@ -1924,7 +2104,8 @@
         61.0,
         "14:27"
        ],
-       "ff": "24274x"
+       "ff": "24274x",
+       "res": "L"
       },
       "map": [[9,"Little Miss Classy",16.0,17.6],[2,"Kawerau",15.9,17.0],[7,"Elemiss",15.8,16.0],[12,"Shark Park",15.8,17.0],[1,"I Am Louie",15.7,17.0],[3,"Prince Phoenix",15.7,16.3],[6,"Almaaz",15.6,17.7],[4,"Pungwe River",15.4,16.9],[11,"Rainey",15.0,17.0],[14,"Symbolise",15.0,17.0],[5,"Whiskey And Wine",null,null],[8,"Flying Poppi",null,null],[10,"Mystic Meadow",null,null],[13,"Sun In June",null,null]],
       "jk": "Ryan Maloney",
@@ -1934,7 +2115,42 @@
        7.0,
        "14:27"
       ],
-      "ff": "x86593"
+      "ff": "x86593",
+      "out": {
+       "st": "Final",
+       "t": "3:58pm",
+       "pl": [
+        [
+         1,
+         1,
+         "I Am Louie",
+         7.0,
+         2.15
+        ],
+        [
+         2,
+         5,
+         "Whiskey And Wine",
+         null,
+         1.8
+        ],
+        [
+         3,
+         6,
+         "Almaaz",
+         null,
+         2.0
+        ],
+        [
+         4,
+         3,
+         "Prince Phoenix",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 5,
