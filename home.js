@@ -122,7 +122,17 @@ document.addEventListener("input",function(e){var i=e.target;if(!i.classList||!i
   try{localStorage.setItem("dwS",JSON.stringify(S))}catch(x){}});
 
 /* ---------- start-up (called by app.js after data.json loads) ---------- */
-window.homeInit=function(){if(autofill()){racing();strike()}mode("H");
+/* ---------- new card day: archive yesterday's taps ----------
+   W/P/L ids are "<meeting>-<race>" (e.g. san-3), so a tap from an earlier Sandown card
+   would land on today's san-3. The first time a new card date loads, any saved tap on
+   today's ids is moved to "<old day>|<id>" — still counted in the strike rate, but off
+   today's card, multis and tally. Stakes for those ids are cleared the same way. */
+function newDay(){var day=String(D.meta.generated||"").slice(0,10),was="";try{was=localStorage.getItem("dwDay")||""}catch(e){}
+  if(!day||was==day)return 0;var n=0,tag=(was||"before")+"|";
+  (D.racing.meetings||[]).forEach(function(m){(m.races||[]).forEach(function(r){[m.id+"-"+r.no,m.id+"-"+r.no+"-g"].forEach(function(id){
+    if(R[id]){R[tag+id]=R[id];delete R[id];n++}if(S[id])delete S[id];if(A[id])delete A[id]})})});
+  try{localStorage.setItem("dwDay",day);localStorage.setItem("dwS",JSON.stringify(S))}catch(e){}sv();svA();return n}
+window.homeInit=function(){var moved=newDay();if(autofill()||moved){racing();strike()}mode("H");
   setInterval(function(){if(!$("#pH").hidden)home()},30000)};   // countdowns tick every 30 s
 window.homeRender=home;
 })();
