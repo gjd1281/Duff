@@ -416,6 +416,7 @@ if(vw=="top5"){top5()}else{racing()}};
   /* menu section, added under the existing theme buttons */
   var pk=document.getElementById("thPick");if(!pk)return;
   var h='<div style="margin:4px 2px 0;font:700 10px/1.6 ui-monospace,monospace;letter-spacing:.12em;color:var(--dim)">🏆 CHAMPION SILKS</div>'
+    +'<div id="silkOpRow" style="display:flex;align-items:center;gap:8px;padding:4px 4px 6px;font:700 10px ui-monospace,monospace;letter-spacing:.08em;color:var(--dim)">STRENGTH<input id="silkOp" type="range" min="5" max="80" step="5" style="flex:1;min-width:90px;accent-color:var(--neon)"><span id="silkOpV" style="min-width:30px;text-align:right;color:var(--chalk)"></span></div>'
     +'<button data-silk="none"><span>✖</span>No silk</button>'
     +C.map(function(c){return'<button data-silk="'+c[0]+'"><span style="display:inline-block;width:20px;height:20px;border-radius:5px;border:1px solid rgba(255,255,255,.35);background-image:'+img(c).replace(/"/g,"&quot;")+';background-size:'+Math.round(c[2]/2)+'px '+Math.round(c[3]/2)+'px"></span>'+c[1]+'</button>'}).join("");
   pk.insertAdjacentHTML("beforeend",h);
@@ -428,4 +429,14 @@ if(vw=="top5"){top5()}else{racing()}};
   var s=null;try{s=localStorage.getItem("dwSilk")}catch(e){}
   put(s||"none");
   pk.addEventListener("click",function(e){var b=e.target.closest("[data-silk]");if(b){put(b.dataset.silk);pk.hidden=true}});
+  /* STRENGTH SLIDER (3 Dec 09:23, Gavin: "make a slide to enhance on screen").
+     5%–80% in 5% steps; changes the wallpaper live while dragging (menu stays open so
+     you can see it), saved on this phone as "dwSilkOp". Default = SILK_OP (30%). */
+  var sl=document.getElementById("silkOp"),sv=document.getElementById("silkOpV");
+  function op(v){v=Math.max(5,Math.min(80,Math.round(+v||SILK_OP*100)));
+    bg.style.opacity=v/100;sl.value=v;sv.textContent=v+"%";
+    try{localStorage.setItem("dwSilkOp",v)}catch(e){}}
+  var so=null;try{so=localStorage.getItem("dwSilkOp")}catch(e){}
+  op(so||SILK_OP*100);
+  sl.addEventListener("input",function(){op(sl.value)});
 })();
