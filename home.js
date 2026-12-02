@@ -150,4 +150,22 @@ function newDay(){var day=String(D.meta.generated||"").slice(0,10),was="";try{wa
 window.homeInit=function(){var moved=newDay();if(autofill()||moved){racing();strike()}mode("H");
   setInterval(function(){if(!$("#pH").hidden)home()},30000)};   // countdowns tick every 30 s
 window.homeRender=home;
+
+/* ---------- self-update (2 Dec) ----------
+   A Home Screen web app on iPhone keeps the old page open instead of reloading it, so a new
+   version never showed up (Gavin 13:15). Now: whenever the app comes back to the front, and
+   every 5 minutes while open, it reads version.json (never cached). If the version or the
+   card (meta.generated) has changed, it reloads itself at a NEW address (?v=…), which forces
+   iOS to fetch fresh files. It won't reload while you're typing a stake.
+   RULE: bump APP_V here, "v" in version.json and the ?v= tags in index.html together. */
+var APP_V="20261202d";
+function check(){if(document.hidden)return;var a=document.activeElement;if(a&&a.tagName=="INPUT")return;
+  fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
+    if(!v)return;var gen=D.meta&&D.meta.generated||"";
+    if(v.v!=APP_V){location.replace(location.pathname+"?v="+v.v);return}
+    fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(d&&d.meta&&d.meta.generated&&d.meta.generated!=gen)location.replace(location.pathname+"?v="+v.v+"&c="+Date.now())})
+  }).catch(function(){})}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
+setInterval(check,300000);
 })();
