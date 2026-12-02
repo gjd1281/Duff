@@ -88,7 +88,7 @@ for f in sorted(glob.glob(os.path.join(src, '*')), key=os.path.getmtime):
     except Exception:
         continue
     for r in (d.get('results') or []) if isinstance(d, dict) else []:
-        s = re.search(r'sportsbet\.com\.au/horse-racing/australia-nz/([a-z\-]+)/race-(\d+)-\d+$', r.get('url', ''))
+        s = re.search(r'sportsbet\.com\.au/horse-racing/australia-nz/([a-z\-]+)/race-(\d+)-\d+(?:\?[^/]*)?$', r.get('url', ''))
         if s and s.group(1) in SB_TO_ID and r.get('full_content'):
             field[(SB_TO_ID[s.group(1)], int(s.group(2)))] = parse_sb(r['full_content'])
             continue

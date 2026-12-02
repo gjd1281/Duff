@@ -5,7 +5,7 @@
   "label": "Wed 2 Dec 2026 — Sandown Lakeside, Warwick Farm, Balaklava, Belmont, Ipswich · NEW APP VERSION: no Home tab at the top? Close the app fully (swipe it away) and open it again.",
   "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at Sandown Lakeside, Warwick Farm, Belmont; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Balaklava, Ipswich. K set so top-rated averages 30% (K 1.50). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.",
   "map_pulled": "2026-12-02 14:42 AEST (R&S speed map)",
-  "res_at": "14:42 AEST"
+  "res_at": "15:44 AEST"
  },
  "racing": {
   "meetings": [
@@ -115,7 +115,8 @@
         11.0,
         "14:26"
        ],
-       "ff": "75x632"
+       "ff": "75x632",
+       "res": "L"
       },
       "map": [[2,"Silver Lightning",16.2,17.1],[10,"Contarini",16.2,16.5],[3,"Blue And Gold",15.9,17.7],[8,"Charlotte's Web",15.6,17.7],[6,"Smart Step",15.4,17.5],[12,"Sondera",15.3,17.2],[4,"Doolin",15.0,17.0],[7,"Begonia",15.0,18.0],[5,"Pinasette",null,null],[9,"Ottolenghi",null,null]],
       "jk": "Blake Shinn",
@@ -125,7 +126,42 @@
        3.9,
        "14:26"
       ],
-      "ff": "35x2"
+      "ff": "35x2",
+      "out": {
+       "st": "Final",
+       "t": "2:40pm",
+       "pl": [
+        [
+         1,
+         10,
+         "Contarini",
+         4.2,
+         1.55
+        ],
+        [
+         2,
+         9,
+         "Ottolenghi",
+         null,
+         1.18
+        ],
+        [
+         3,
+         7,
+         "Begonia",
+         null,
+         3.2
+        ],
+        [
+         4,
+         8,
+         "Charlotte's Web",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 3,
@@ -153,7 +189,8 @@
         11.0,
         "14:26"
        ],
-       "ff": "7x1145"
+       "ff": "7x1145",
+       "res": "L"
       },
       "map": [[6,"General Blu",16.9,18.0],[5,"Art's Alive",16.7,17.6],[7,"Holding Captive",16.7,17.5],[4,"Redders",16.6,18.2],[2,"Ten Warriors",16.3,17.9],[8,"Oceanella",16.3,17.6],[1,"Charming Nic",16.2,17.4],[3,"Deliberate Ploy",16.2,17.8]],
       "jk": "Jye Mcneil",
@@ -163,7 +200,42 @@
        3.1,
        "14:26"
       ],
-      "ff": "25x1"
+      "ff": "25x1",
+      "out": {
+       "st": "Final",
+       "t": "3:15pm",
+       "pl": [
+        [
+         1,
+         7,
+         "Holding Captive",
+         5.0,
+         1.75
+        ],
+        [
+         2,
+         6,
+         "General Blu",
+         null,
+         1.35
+        ],
+        [
+         3,
+         2,
+         "Ten Warriors",
+         null,
+         2.25
+        ],
+        [
+         4,
+         8,
+         "Oceanella",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 4,
@@ -551,7 +623,8 @@
         9.0,
         "14:09"
        ],
-       "ff": "217211"
+       "ff": "217211",
+       "res": "L"
       },
       "map": [[4,"Lugarno",15.7,17.4],[3,"Zweigelt",15.6,15.7],[2,"Can't Recall One",15.5,17.5],[7,"Don's Party",15.5,16.2],[1,"Saint Emilion",15.4,17.8],[5,"Sonic Bender",15.0,17.4],[6,"Philipsburg",14.0,18.0]],
       "jk": "James Mc Donald",
@@ -561,7 +634,42 @@
        2.6,
        "14:09"
       ],
-      "ff": "776625"
+      "ff": "776625",
+      "out": {
+       "st": "Final",
+       "t": "2:30pm",
+       "pl": [
+        [
+         1,
+         5,
+         "Sonic Bender",
+         3.3,
+         1.7
+        ],
+        [
+         2,
+         4,
+         "Lugarno",
+         null,
+         2.35
+        ],
+        [
+         3,
+         1,
+         "Saint Emilion",
+         null,
+         null
+        ],
+        [
+         4,
+         3,
+         "Zweigelt",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 4,
@@ -587,7 +695,8 @@
         6.5,
         ""
        ],
-       "ff": "x48513"
+       "ff": "x48513",
+       "res": "L"
       },
       "map": [[7,"Shady Road",17.0,18.6],[4,"Regimental Colours",16.8,17.8],[3,"Manukau",16.7,18.1],[1,"Sanctified",16.5,17.9],[2,"Good Hotspur",16.2,17.3],[8,"War King",null,null]],
       "jk": "Zac Lloyd",
@@ -597,7 +706,42 @@
        1.95,
        ""
       ],
-      "ff": "303x22"
+      "ff": "303x22",
+      "out": {
+       "st": "Final",
+       "t": "3:05pm",
+       "pl": [
+        [
+         1,
+         7,
+         "Shady Road",
+         1.9,
+         1.26
+        ],
+        [
+         2,
+         8,
+         "War King",
+         null,
+         1.55
+        ],
+        [
+         3,
+         1,
+         "Sanctified",
+         null,
+         null
+        ],
+        [
+         4,
+         3,
+         "Manukau",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 5,
@@ -623,7 +767,8 @@
         13.0,
         "14:27"
        ],
-       "ff": "21x041"
+       "ff": "21x041",
+       "res": "W"
       },
       "map": [[3,"Leica Storm",16.4,17.4],[7,"Viva Mauricio",16.4,17.7],[6,"Clancy",16.2,17.5],[5,"Chappy",16.0,17.7],[1,"Centenario",15.9,17.8],[4,"Unavoidable",15.0,17.0]],
       "jk": "James Mc Donald",
@@ -633,7 +778,42 @@
        1.85,
        "14:27"
       ],
-      "ff": "664351"
+      "ff": "664351",
+      "out": {
+       "st": "Interim",
+       "t": "3:40pm",
+       "pl": [
+        [
+         1,
+         5,
+         "Chappy",
+         14.0,
+         4.0
+        ],
+        [
+         2,
+         3,
+         "Leica Storm",
+         null,
+         2.5
+        ],
+        [
+         3,
+         7,
+         "Viva Mauricio",
+         null,
+         null
+        ],
+        [
+         4,
+         1,
+         "Centenario",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 6,
@@ -837,7 +1017,8 @@
         6.0,
         "14:27"
        ],
-       "ff": "35038"
+       "ff": "35038",
+       "res": "L"
       },
       "map": [[7,"Champagne Ladies",16.9,17.1],[1,"Candy In Miami",16.6,17.3],[4,"Testa Dura",16.0,16.0],[11,"Secret Alliance",15.8,16.6],[14,"No Bail",15.2,16.6,"em"],[6,"Solar Flare",null,null],[8,"Front Bar Filly",null,null],[10,"Playback Time",null,null]],
       "jk": "Harry Grace",
@@ -847,7 +1028,42 @@
        1.95,
        "14:27"
       ],
-      "ff": "55x"
+      "ff": "55x",
+      "out": {
+       "st": "Final",
+       "t": "2:55pm",
+       "pl": [
+        [
+         1,
+         14,
+         "No Bail",
+         4.2,
+         1.35
+        ],
+        [
+         2,
+         11,
+         "Secret Alliance",
+         null,
+         1.08
+        ],
+        [
+         3,
+         6,
+         "Solar Flare",
+         null,
+         1.75
+        ],
+        [
+         4,
+         10,
+         "Playback Time",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 3,
@@ -873,7 +1089,8 @@
         5.5,
         "14:27"
        ],
-       "ff": "285224"
+       "ff": "285224",
+       "res": "W"
       },
       "map": [[2,"Flying Brant",15.6,16.8],[1,"Empirestateofmind",15.5,16.4],[6,"Rockin' Dee Fox",15.1,16.4],[8,"Fiery Moon",15.0,16.5],[9,"In Private",15.0,17.0],[3,"Tan Tat Gold",14.8,16.8],[10,"Lady Deeds",14.7,16.4],[4,"Enuff Rein",null,null],[5,"Majestic Moshe",null,null],[7,"Think Lu Bella",null,null]],
       "jk": "Andrew Stead",
@@ -883,7 +1100,42 @@
        3.3,
        "14:27"
       ],
-      "ff": "746563"
+      "ff": "746563",
+      "out": {
+       "st": "Final",
+       "t": "3:30pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Empirestateofmind",
+         5.0,
+         1.65
+        ],
+        [
+         2,
+         7,
+         "Think Lu Bella",
+         null,
+         2.1
+        ],
+        [
+         3,
+         2,
+         "Flying Brant",
+         null,
+         1.28
+        ],
+        [
+         4,
+         10,
+         "Lady Deeds",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 4,
@@ -1089,7 +1341,8 @@
         2.2,
         "14:27"
        ],
-       "ff": "53x212"
+       "ff": "53x212",
+       "res": "P"
       },
       "map": [[2,"Heza Hellraiser",16.1,17.4],[4,"Lotta Charm",16.0,17.0],[8,"Aspen Ready",16.0,17.0],[5,"Mystic Smile",15.8,17.3],[3,"Blue Sparx",15.7,17.4],[9,"Sunblood",15.7,17.1],[7,"God's Enchantment",15.6,17.5],[1,"She's A Splinter",15.5,17.7],[6,"Starr Maquina",null,null]],
       "jk": "William Pike",
@@ -1099,7 +1352,42 @@
        2.3,
        "14:27"
       ],
-      "ff": "2x3168"
+      "ff": "2x3168",
+      "out": {
+       "st": "Final",
+       "t": "3:34pm",
+       "pl": [
+        [
+         1,
+         9,
+         "Sunblood",
+         21.0,
+         3.1
+        ],
+        [
+         2,
+         1,
+         "She's A Splinter",
+         null,
+         1.13
+        ],
+        [
+         3,
+         5,
+         "Mystic Smile",
+         null,
+         1.05
+        ],
+        [
+         4,
+         7,
+         "God's Enchantment",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 2,
@@ -1490,7 +1778,8 @@
         8.0,
         "14:27"
        ],
-       "ff": "x24621"
+       "ff": "x24621",
+       "res": "L"
       },
       "map": [[5,"Aristocratic Girl",17.3,17.8],[4,"Boomshanka",17.1,16.7],[10,"Miss Rapide",17.0,16.0],[1,"Eco Force",16.8,17.7],[6,"Jada Rose",16.8,16.7],[8,"It'sall About Mary",16.8,18.0],[2,"Reconciliate",16.7,17.8],[3,"Trevatt Court",16.6,17.1],[7,"Dreams Don't Die",16.1,16.6],[9,"Subsiding",15.9,17.5]],
       "jk": "Ben E Thompson",
@@ -1500,7 +1789,42 @@
        1.8,
        "14:27"
       ],
-      "ff": "x634x2"
+      "ff": "x634x2",
+      "out": {
+       "st": "Final",
+       "t": "2:48pm",
+       "pl": [
+        [
+         1,
+         3,
+         "Trevatt Court",
+         1.7,
+         1.1
+        ],
+        [
+         2,
+         2,
+         "Reconciliate",
+         null,
+         2.4
+        ],
+        [
+         3,
+         1,
+         "Eco Force",
+         null,
+         1.73
+        ],
+        [
+         4,
+         4,
+         "Boomshanka",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 3,
@@ -1526,7 +1850,8 @@
         20.0,
         "14:27"
        ],
-       "ff": "63"
+       "ff": "63",
+       "res": "P"
       },
       "map": [[6,"Vela Fortune",16.0,17.0],[8,"Paula",15.5,16.9],[7,"My House",15.4,16.4],[9,"Flashy",15.0,17.0],[10,"Bellissimo",15.0,16.0],[3,"Miss Black Betty",14.9,17.7],[1,"Motivating",null,null],[4,"Yastunnah",null,null],[5,"Baltusrol",null,null]],
       "jk": "Ryan Maloney",
@@ -1536,7 +1861,42 @@
        1.28,
        "14:27"
       ],
-      "ff": "7x6962"
+      "ff": "7x6962",
+      "out": {
+       "st": "Final",
+       "t": "3:23pm",
+       "pl": [
+        [
+         1,
+         3,
+         "Miss Black Betty",
+         1.2,
+         1.01
+        ],
+        [
+         2,
+         6,
+         "Vela Fortune",
+         null,
+         2.25
+        ],
+        [
+         3,
+         8,
+         "Paula",
+         null,
+         2.0
+        ],
+        [
+         4,
+         1,
+         "Motivating",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 4,
