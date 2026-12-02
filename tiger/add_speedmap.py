@@ -14,6 +14,9 @@ WHY:  the engine already uses the speed map (PACE = AES rank, GEM +1 point for
       "apply speed map to app". This adds DATA ONLY — no score, pick, price or
       weight changes. The app (app.js speedmap()) draws it.
 USAGE: python3 tiger/add_speedmap.py <tool-results dir> [data.json]
+       Run it from the repo root (or a work dir holding tiger/build_card.py) after
+       build_card.py, and again after the pre-push Sportsbet re-pull (Tiger skill,
+       Ship step). Meetings come from ALL_MEETINGS in tiger/build_card.py.
 NOTES:
   - R&S drops early scratchings but LAGS on late ones (2 Dec: BEL R5/R8 No.17
     scratched 11:05 and BAL R1 No.3 were still on the map at 14:23) and lists
@@ -23,17 +26,26 @@ NOTES:
     A scratching after the Sportsbet pull is not reflected.
   - AES/AFS = R&S average early / finishing speed in m/s; "-" (no data, e.g.
     first starters) is kept as null and the app shows those runners separately.
-  - Track slugs follow build_card.py ALL_MEETINGS (R&S slug -> meeting id).
+  - Track slugs are read from build_card.py ALL_MEETINGS with ast (same method as
+    check_card.py — the builder is never imported, because importing runs a build).
 """
-import json, re, glob, os, sys, datetime
+import json, re, glob, os, sys, datetime, ast
 
 # ---------- inputs ----------
 src = sys.argv[1]
 out = sys.argv[2] if len(sys.argv) > 2 else 'data.json'
-SLUG_TO_ID = {'sandown-lakeside': 'san', 'warwick-farm': 'wfm', 'balaklava': 'bal',
-              'belmont-park': 'bel', 'ipswich': 'ips'}      # today's meetings (build_card.py)
-SB_TO_ID = {'sandown': 'san', 'warwick-farm': 'wfm', 'balaklava': 'bal',
-            'belmont': 'bel', 'ipswich': 'ips'}              # Sportsbet slugs differ (build_card.py sb=)
+def meetings(path):
+    """ALL_MEETINGS out of build_card.py without importing it (every value is a literal)."""
+    for node in ast.walk(ast.parse(open(path).read())):
+        if isinstance(node, ast.Assign) and any(getattr(t, 'id', None) == 'ALL_MEETINGS' for t in node.targets):
+            return [{kw.arg: ast.literal_eval(kw.value) for kw in el.keywords} for el in node.value.elts]
+    sys.exit('ALL_MEETINGS not found in ' + path)
+BUILDER = next((p for p in ('tiger/build_card.py', 'build_card.py',
+                            os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_card.py'))
+                if os.path.exists(p)), None) or sys.exit('build_card.py not found')
+MEET = meetings(BUILDER)
+SLUG_TO_ID = {M['slug']: M['id'] for M in MEET}                    # R&S slug -> meeting id
+SB_TO_ID = {M.get('sb', M['slug']): M['id'] for M in MEET}         # Sportsbet slug -> id (they differ)
 
 # ---------- helpers ----------
 def name_case(s):
