@@ -153,6 +153,7 @@ b.innerHTML=sh.map(function(x){return slat(x.r,x.m,1)}).join("")||'<p style="col
 if(vw=="rough"){var out="",any=0;D.racing.meetings.forEach(function(m){(m.races||[]).forEach(function(r){if(!r.alt&&rough(r)){out+=slat(r,m,1);any++}})});
 b.innerHTML=any?out:'<p style="color:var(--dim)">No runners at $12 or longer across today\u2019s meetings.</p>';strike();return}
 var m=D.racing.meetings[mi];if(!m){b.innerHTML='<p style="color:var(--dim)">No meeting data.</p>';return}
+if(vw=="quick"){b.innerHTML=quick(m);strike();return}
 b.innerHTML=(m.races||[]).filter(function(r){return !r.alt}).map(function(r){return slat(r,m,0)}).join("")
 +multicard(m.track+" \uD83D\uDCB0 MULTI",m.multi,0,m.id)+multicard("\uD83D\uDCB0 COMBINED MULTI",D.racing.combined,1,"combined");strike()}
 function nrl(){var n=D.nrl||{},g=(n.games||[]).slice().sort(function(a,b){return b.gd-a.gd}),t3={};g.slice(0,3).forEach(function(x){t3[x.home+x.away]=1});
@@ -200,6 +201,26 @@ ms.forEach(function(m){var id=m.id||"";
  m.races.forEach(function(r){if(/^STAKE/.test(r.why||""))r.stake=true});
  keep.push(m)});
 D.racing.meetings=keep}
+/* ---- QUICK VIEW (2 Dec 15:00, /app-build "make this amazing") ----
+   The whole meeting on one screen: one tight row per race — race no + time, the TOP
+   with its price, the GEM with its place price, and its result (✅ won / 🥈 placed /
+   ❌ lost / ⏳ to run) from your taps or the auto results. Tap a row to open that
+   race's full card. WHY: the full cards are long; on a 7-8 race meeting you scroll a
+   lot to see where you're at. Display only — uses the same data and W/P/L taps. */
+function qi(v){return v=="W"?"\u2705":v=="P"?"\uD83E\uDD48":v=="L"?"\u274C":"\u23F3"}
+function quick(m){var rs=(m.races||[]).filter(function(r){return !r.alt});
+  return'<div class="qhead">'+E(m.track)+' \u00b7 tap a race for the full card</div>'
+  +rs.map(function(r){var id=m.id+"-"+r.no,g=r.gem,w=r.out&&r.out.pl&&r.out.pl[0];
+    return'<div class="qrow" data-no="'+r.no+'">'
+    +'<div class="qn">R'+r.no+'<small>'+E(r.time||"")+'</small></div>'
+    +'<div class="qp"><div><span class="qi">'+qi(R[id])+'</span>\uD83C\uDFAF <b>'+E(r.horse)+'</b> <span class="pr">'+E(r.price)+'</span></div>'
+    +(g?'<div><span class="qi">'+qi(R[id+"-g"])+'</span>\uD83D\uDC8E '+E(g.horse)+' <span class="pr">pl $'+(function(){var x=/pl \$([\d.]+)/.exec(g.price||"");return x?x[1]:"\u2013"})()+'</span></div>':'')
+    +(w?'<div class="qw">\uD83C\uDFC1 '+w[1]+' '+E(w[2])+(w[3]?' $'+(+w[3]).toFixed(2):'')+'</div>':'')
+    +'</div></div>'}).join("")}
+$("#rb").addEventListener("click",function(e){var q=e.target.closest(".qrow");if(!q)return;   /* quick row -> full card */
+  vw="card";document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",x.getAttribute("data-v")=="card")});racing();
+  var m=D.racing.meetings[mi],t=document.querySelector('.res[data-id="'+m.id+'-'+q.dataset.no+'"]');
+  if(t){var c=t.closest(".card"),hd=document.querySelector("header"),off=hd?hd.getBoundingClientRect().bottom:0;window.scrollTo(0,c.getBoundingClientRect().top+window.pageYOffset-Math.max(off,0)-10)}});
 /* multi odds = product of the legs' prices, shown as "$x.xx" */
 function mo(legs){var p=1;(legs||[]).forEach(function(x){p*=num(x.price)||1});return"$"+p.toFixed(2)}
 (function(){
@@ -208,6 +229,7 @@ var b=document.createElement("button");
 b.setAttribute("data-v","top5");
 b.textContent="TOP 5";
 tb.appendChild(b);
+var qb=document.createElement("button");qb.setAttribute("data-v","quick");qb.textContent="Quick";tb.insertBefore(qb,tb.firstChild.nextSibling);  /* QUICK view (2 Dec) */
 var sb2=document.createElement("button");sb2.setAttribute("data-v","short");sb2.textContent="\u2264$2.20";tb.appendChild(sb2);  /* SHORT view (2 Dec) */
 function top5(){
 var all=[];

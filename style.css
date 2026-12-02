@@ -29,8 +29,8 @@ header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,var(--v
 .pace{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-left:2px solid var(--bulb);border-radius:var(--r);padding:9px 13px;margin-bottom:14px;background:var(--deep)}
 .pace .v{font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--bulb)}
 .pace .d{margin-left:auto;text-align:right;font-size:11px;color:var(--dim);max-width:58%;line-height:1.4}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tabs button{flex:1;border:1px solid var(--line);background:var(--deep);color:var(--dim);border-radius:var(--r);padding:10px 4px;font:700 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.18em;transition:.2s}
+.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1;border:1px solid var(--line);background:var(--deep);color:var(--dim);border-radius:var(--r);padding:10px 12px;font:700 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;flex:1 0 auto;transition:.2s}   /* 2 Dec: 5 tabs now (Quick added) — full labels, the row swipes sideways if it doesn't fit */
 .tabs button[aria-selected=true]{border-color:var(--neon);color:var(--neon);background:linear-gradient(180deg,rgba(var(--neonr),.1),transparent);box-shadow:0 0 18px rgba(var(--neonr),.14)}
 .card{position:relative;background:linear-gradient(135deg,var(--panel),var(--deep));border:1px solid var(--line);border-radius:var(--r);margin-bottom:9px;overflow:hidden}
 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--dim)}
@@ -121,3 +121,13 @@ html[data-theme=maroon]{--neon2:#D9A63A;--void:#170409;--deep:#22060D;--panel:#3
   background:transparent;color:var(--chalk);font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 #thPick button[aria-pressed=true]{border-color:var(--neon);box-shadow:0 0 12px rgba(var(--neonr),.35)}
 #thPick button span{font-size:16px;letter-spacing:0}
+/* QUICK view (2 Dec, app.js quick()): one tight row per race */
+.qhead{font:600 11px/1.4 ui-monospace,monospace;color:var(--dim);margin:2px 0 8px}
+.qrow{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:start;padding:9px 11px;margin-bottom:6px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);cursor:pointer}
+.qn{font:800 16px/1 "Barlow Condensed",sans-serif;color:var(--top);text-align:center}
+.qn small{display:block;margin-top:3px;font:600 9.5px/1 ui-monospace,monospace;color:var(--dim)}
+.qp{font-size:13.5px;line-height:1.55;min-width:0}
+.qp>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qp .pr{font-size:12px}
+.qi{display:inline-block;width:20px}
+.qw{font:600 11px/1.5 ui-monospace,monospace;color:var(--soft)}

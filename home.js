@@ -10,6 +10,8 @@
                          set in the multi card's "I'm on it" box): legs ✅ / ❌ / ⏳,
                          next leg time, stake → return
      4. Today          — TOP wins, GEM places (+ 🏆 GEMs that won), staked v back and profit
+     5. Scoreboard     — per meeting: race-by-race ✅/❌ with winners' prices, multis, and a
+                         📋 button that copies the day's results as a text for the mates
    It also:
      - fills W/P/L from race.res / race.gem.res in data.json (written at settle)
        when you haven't tapped one yourself — your own tap always wins
@@ -124,7 +126,61 @@ function home(){var h=$("#hb");if(!h)return;var now=Date.now(),L=all(),legs={};
     +tile("TOPs won",tw+" / "+tn)+tile("GEMs placed",gp+" / "+gn+(gw?'<span style="display:block;font-size:12px;color:var(--neon);margin-top:2px">\uD83C\uDFC6 '+gw+' won</span>':''))
     +tile("Staked · back","$"+$m.st.toFixed(0)+" · $"+$m.back.toFixed(2))
     +tile("Profit (settled)",'<span style="color:'+(pl>=0?'var(--neon)':'var(--red)')+'">'+(pl>=0?"+":"−")+"$"+Math.abs(pl).toFixed(2)+'</span>')+'</div>'
-    +'<p style="color:var(--dim);font-size:11px;margin-top:8px">Bets still running: $'+$m.open.toFixed(2)+'. Stakes and taps are saved on this phone only.</p>'}
+    +'<p style="color:var(--dim);font-size:11px;margin-top:8px">Bets still running: $'+$m.open.toFixed(2)+'. Stakes and taps are saved on this phone only.</p>'
+    +board()}
+
+/* ---------- SCOREBOARD + COPY RESULTS (2 Dec 15:00, /app-build "make this amazing") ----------
+   board(): under "Today", one block per meeting — TOP wins / GEM places so far, the
+   meeting multi (✅ / ❌ / ⏳) and a line per race that has a result: TOP and GEM ✅/❌
+   and the winner with its price. Results = your W/P/L taps, else the auto results
+   (race.res / race.gem.res via autofill), winner + price from race.out.
+   resultsText(): the same day as ONE plain-text block to paste into a text message to
+   the mates — Gavin's results format (29 Nov): overall line, each meeting, then race by
+   race short form, TOP + GEM on one line, ✅/❌, winners' prices, "Q" when TOP and GEM ran
+   1st and 2nd. No markdown, short — he's often on low mobile data.
+   Counting: TOP = win bet (W only counts as a win, P/L = loss); GEM = place bet
+   (W or P = placed). Multi: every leg W = ✅, any leg not W = ❌, else ⏳. */
+function sym(v,gem){return !v?"\u23F3":(v=="W"||(gem&&v=="P"))?"\u2705":"\u274C"}
+function q(r){var o=r.out&&r.out.pl;if(!o||!r.gem)return false;var t=parseInt(r.horse,10),g=parseInt(r.gem.horse,10),a=o.filter(function(x){return x[0]<=2}).map(function(x){return x[1]});
+  return a.indexOf(t)>-1&&a.indexOf(g)>-1}
+function mstate(legs,track){var st=(legs||[]).map(function(l){return legState(find(l.track||track,l.no))});
+  return st.indexOf("L")>-1?"\u274C":st.indexOf("?")>-1?"\u23F3":"\u2705"}
+function tally(){var M=[],T={tw:0,tn:0,gp:0,gn:0,q:0,mw:0,mn:0,mo:0};
+  (D.racing.meetings||[]).forEach(function(m){var k={m:m,tw:0,tn:0,gp:0,gn:0,q:0,rows:[]};
+    (m.races||[]).filter(function(r){return !r.alt}).forEach(function(r){var a=R[m.id+"-"+r.no],b=R[m.id+"-"+r.no+"-g"];
+      if(a){k.tn++;if(a=="W")k.tw++}if(b){k.gn++;if(b!="L")k.gp++}if(q(r))k.q++;
+      if(a||b)k.rows.push({r:r,a:a,b:b})});
+    k.multi=m.multi&&m.multi.legs?mstate(m.multi.legs,m.track):"";
+    ["tw","tn","gp","gn","q"].forEach(function(x){T[x]+=k[x]});
+    if(k.multi){T.mn++;if(k.multi=="\u2705")T.mw++;if(k.multi=="\u23F3")T.mo++}M.push(k)});
+  var c=D.racing.combined;T.comb=c&&c.legs?mstate(c.legs):"";if(T.comb){T.mn++;if(T.comb=="\u2705")T.mw++;if(T.comb=="\u23F3")T.mo++}
+  return{M:M,T:T}}
+function short(h){return String(h||"").replace(/^\d+\.\s*/,"")}
+function win(r){var w=r.out&&r.out.pl&&r.out.pl[0];return w?short(w[2])+(w[3]?" $"+(+w[3]).toFixed(2):""):""}
+function board(){var x=tally();if(!x.M.some(function(k){return k.rows.length}))return'<div class="sec">Scoreboard</div><p style="color:var(--dim);font-size:13px">Results show here as races are run (your W/P/L taps or the auto results).</p>';
+  return'<div class="sec">Scoreboard</div>'+x.M.map(function(k){
+    return'<article class="card" style="padding:10px 13px"><div style="display:flex;justify-content:space-between;gap:8px"><span class="meet">'+E(k.m.track)+'</span>'
+    +'<span class="pr" style="font-size:12px;white-space:nowrap">TOP '+k.tw+'/'+k.tn+' \u00b7 GEM '+k.gp+'/'+k.gn+(k.multi?' \u00b7 Multi '+k.multi:'')+'</span></div>'
+    +(k.rows.length?'':'<div class="sub" style="margin-top:4px;font-size:12px;color:var(--dim)">No results yet</div>')
+    +k.rows.map(function(o){var r=o.r;return'<div class="sub" style="margin-top:4px;font-size:12.5px;flex-wrap:wrap"><b style="color:var(--top)">R'+r.no+'</b>'
+      +'<span>'+sym(o.a)+' '+E(short(r.horse))+'</span><span>'+sym(o.b,1)+' '+E(short(r.gem&&r.gem.horse))+'</span>'
+      +(win(r)?'<span style="color:var(--dim)">\uD83C\uDFC1 '+E(win(r))+'</span>':'')+(q(r)?'<span class="tag">Q</span>':'')+'</div>'}).join("")
+    +'</article>'}).join("")
+  +'<button id="cpRes" style="width:100%;margin-top:4px;padding:12px;border-radius:var(--r);border:1px solid var(--neon);background:rgba(var(--neonr),.1);color:var(--neon);font:800 13px/1 \'Barlow Condensed\',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer">\uD83D\uDCCB Copy results for the mates</button>'
+  +'<textarea id="cpBox" readonly hidden style="width:100%;height:220px;margin-top:8px;background:var(--panel);color:var(--chalk);border:1px solid var(--line);border-radius:var(--r);font:12px/1.4 ui-monospace,monospace;padding:8px"></textarea>'}
+window.resultsText=function(){var x=tally(),T=x.T,set=T.tn,lo=set-T.tw,pc=function(a,b){return b?Math.round(a/b*100)+"%":"-"};
+  var out=["TIGER RESULTS "+String(D.meta.generated||"").slice(0,10),
+    "Wins "+T.tw+" | Losses "+lo+" | Win "+pc(T.tw,set)+" | Loss "+pc(lo,set)+" | GEM places "+T.gp+"/"+T.gn+" | Quinellas "+T.q+" | Multis "+T.mw+"/"+T.mn+(T.mo?" ("+T.mo+" running)":""),""];
+  x.M.forEach(function(k){if(!k.rows.length)return;            // meeting not started: leave it out of the text
+    out.push(k.m.track.toUpperCase()+" - Wins "+k.tw+"/"+k.tn+" | GEM "+k.gp+"/"+k.gn+" | Q "+k.q+(k.multi?" | Multi "+k.multi:""));
+    k.rows.forEach(function(o){var r=o.r;out.push("R"+r.no+" "+short(r.horse)+" "+sym(o.a)+" / "+short(r.gem&&r.gem.horse)+" "+sym(o.b,1)+(win(r)?" - Won "+win(r):"")+(q(r)?" Q":""))});
+    out.push("")});
+  if(T.comb)out.push("Combined multi "+T.comb);
+  return out.join("\n").trim()};
+document.addEventListener("click",function(e){if(!e.target.closest("#cpRes"))return;var t=resultsText(),bx=$("#cpBox");
+  bx.value=t;bx.hidden=false;var b=$("#cpRes");
+  function ok(){b.textContent="\u2705 Copied \u2014 paste it in a text";setTimeout(function(){b.textContent="\uD83D\uDCCB Copy results for the mates"},2500)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){bx.select()});else bx.select()});
 
 /* ---------- mode switch: Home / Racing / NRL (replaces app.js's two-way switch) ---------- */
 function mode(k){[["#mH","H"],["#mR","R"],["#mN","N"]].forEach(function(p){var b=$(p[0]);if(b)b.setAttribute("aria-selected",p[1]==k)});
@@ -164,7 +220,7 @@ function newDay(){var day=String(D.meta.generated||"").slice(0,10),was="";try{wa
     if(R[id]){R[tag+id]=R[id];delete R[id];n++}if(S[id])delete S[id];if(G[id])delete G[id];if(A[id])delete A[id]})})});
   try{localStorage.setItem("dwDay",day);localStorage.setItem("dwS",JSON.stringify(S));localStorage.setItem("dwG",JSON.stringify(G))}catch(e){}sv();svA();return n}
 window.homeInit=function(){var moved=newDay();if(autofill()||moved){racing();strike()}mode("H");
-  setInterval(function(){if(!$("#pH").hidden)home()},30000)};   // countdowns tick every 30 s
+  setInterval(function(){var cb=$("#cpBox");if(!$("#pH").hidden&&!(cb&&!cb.hidden))home()},30000)};   // countdowns tick every 30 s — paused while the copied-results box is open (Tester 2 Dec: the redraw hid it)
 window.homeRender=home;
 
 /* ---------- self-update (2 Dec) ----------
@@ -180,7 +236,7 @@ window.homeRender=home;
    It won't reload while you're typing a stake. Reload goes to a NEW address (?v=…), which
    forces iOS to fetch fresh files.
    RULE: bump APP_V here, "v" in version.json and the ?v= tags in index.html together. */
-var APP_V="20261202i",DTAG=null;
+var APP_V="20261202j",DTAG=null;
 function tag(){return fetch("data.json?t="+Date.now(),{method:"HEAD",cache:"no-store"}).then(function(r){
   return r.ok?(r.headers.get("ETag")||r.headers.get("Last-Modified")||""):null}).catch(function(){return null})}
 tag().then(function(t){DTAG=t});                                 // baseline = the data.json this page loaded
