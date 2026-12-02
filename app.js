@@ -73,7 +73,7 @@ else{$("#pV").textContent="PACE LOCKED \u2014 DRY";$("#pD").textContent="Raw eng
 function slat(r,m,lbl){var a=adj(r,m),v=rate(a.g,rough(r)?"ROUGHIE":r.bet,r),c=v.c,id=m.id+"-"+r.no+(r.alt?"-a":""),cu=R[id]||"",fl=fsort(r.flags),hf=(r.why||fl.length>=2)?1:0,tp=fl.slice(0,3),sx=m.sigMax||15;
 return'<article class="card '+c+'"><div class="row"><div class="no" style="color:var(--ink);background:var(--top);text-shadow:none;font-weight:800;box-shadow:0 0 10px rgba(var(--topr),.55);border-color:transparent">R'+r.no+'</div><div>'
 +(lbl?'<div class="meet">'+E(m.track)+'</div>':'')
-+'<div class="hn">'+E(r.horse)+'<span class="gwon" data-gid="'+id+'"'+(cu=="W"?'':' hidden')+' style="margin-left:6px;vertical-align:middle;white-space:nowrap;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;color:var(--ink);background:var(--neon);border-radius:20px;padding:3px 7px">\uD83C\uDFC6 WON</span></div><div class="sub"><span class="pr">'+E(r.price)+'</span>'+(r.time?'<span class="tag">'+E(r.time)+'</span>':'')+'<span class="tag">TAB</span>'+((r.stake||r.value)?'<span class="tag" data-emo style="color:var(--bulb);border-color:rgba(var(--bulbr),.5)">\uD83E\uDDE0 EDGE</span>':'')+'<span class="tag">'+E((r.pace||"mid").toUpperCase())+'-PACE</span></div>'
++'<div class="hn">'+sbig(r,34)+E(r.horse)+'<span class="gwon" data-gid="'+id+'"'+(cu=="W"?'':' hidden')+' style="margin-left:6px;vertical-align:middle;white-space:nowrap;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;color:var(--ink);background:var(--neon);border-radius:20px;padding:3px 7px">\uD83C\uDFC6 WON</span></div><div class="sub"><span class="pr">'+E(r.price)+'</span>'+(r.time?'<span class="tag">'+E(r.time)+'</span>':'')+'<span class="tag">TAB</span>'+((r.stake||r.value)?'<span class="tag" data-emo style="color:var(--bulb);border-color:rgba(var(--bulbr),.5)">\uD83E\uDDE0 EDGE</span>':'')+'<span class="tag">'+E((r.pace||"mid").toUpperCase())+'-PACE</span></div>'
 +(r.jk?'<div style="margin-top:3px">'+jkb(r)+'</div>':'')+(r.fl?'<div>'+flm(r)+'</div>':'')
 +'<div class="sig"><span class="em">'+tier(r.fc)+fire(r.price)+'</span><span class="ct">SIG '+(r.fc||0)+'/'+sx+'</span></div>'
 +(hf?'<div class="ftop" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">'+tp.map(function(f){return'<span data-emo style="font:600 10px/1.4 ui-monospace,monospace;color:var(--cy);background:rgba(var(--cyr),.07);border:1px solid rgba(var(--cyr),.3);border-radius:20px;padding:2px 8px">'+E(f)+'</span>'}).join("")+'</div>':'')
@@ -98,24 +98,26 @@ return'<article class="card '+c+'"><div class="row"><div class="no" style="color
             green when it has come in 5%+ (backed), red when it has drifted 5%+, grey otherwise.
             "final" = last fixed price before the jump. */
 function hm(t){var m=/^(\d{1,2}):(\d\d)$/.exec(t||"");if(!m)return t||"";var h=+m[1];return(h%12||12)+":"+m[2]+(h<12?"am":"pm")}
-/* ---- SILKS (3 Dec) \u2014 the jockey's colours replace the \uD83C\uDFC7 on the jkb() line ----
-   slk(p): a 22px picture of p.silk with the colours (p.silkc) as its alt text.
+/* ---- SILKS (3 Dec; moved 08:46 to sit big beside the number + name) ----
+   sbig(p,px): a px-square picture of p.silk placed in front of "9. Kirkstone"
+               (TOP 34px, GEM 28px), the colours (p.silkc) as its alt text.
    - Only links on cdn.prod.pricekinetics.com are used (Ladbrokes' silk host), so a
      bad link in data.json can't load anything else.
    - referrerpolicy="no-referrer": the host can't see the request came from github.io.
-   - If the picture fails (host down, link pruned, no signal), onerror removes it and
-     shows the hidden \uD83C\uDFC7 and "\u00B7 colours in words" spans (class sk) instead.
-   - No silk on the pick (older card, no match): plain \uD83C\uDFC7 as before. */
-var SILK_HOST="https://cdn.prod.pricekinetics.com/";
-function slk(p){
-  if(!p.silk||String(p.silk).indexOf(SILK_HOST)!==0)return'\uD83C\uDFC7 ';
-  return'<img src="'+E(p.silk)+'" width="22" height="22" alt="'+E(p.silkc||'silk')+'" loading="lazy" referrerpolicy="no-referrer"'
-    +' style="vertical-align:-6px;margin-right:4px;border-radius:3px"'
-    +' onerror="var s=this.parentNode.querySelectorAll(\'.sk\');for(var i=0;i<s.length;i++)s[i].style.display=\'inline\';this.remove()">'
-    +'<span class="sk" style="display:none">\uD83C\uDFC7 </span>'}
-/* the colours in words, shown only when the picture failed (see slk) */
-function slw(p){return p.silk&&p.silkc?'<span class="sk" style="display:none"> \u00B7 '+E(p.silkc)+'</span>':''}
-function jkb(p){if(!p||!p.jk)return"";return'<span style="font:600 11px/1.3 ui-monospace,monospace;color:var(--soft)">'+slk(p)+E(p.jk)+(p.bar?' \u00b7 B'+p.bar:'')+(p.ff?' \u00b7 Form '+E(p.ff):'')+slw(p)+'</span>'}
+   - Each picture gets its own key (p._sk). If it fails (host down, link pruned, no
+     signal), onerror removes it and shows that pick's "· colours in words" span on
+     its 🏇 jockey line (slw). Keys stop a failed GEM silk showing the TOP's words.
+   - No silk on the pick (older card, no match): nothing extra, layout as before. */
+var SILK_HOST="https://cdn.prod.pricekinetics.com/",SKN=0;
+function sbig(p,px){
+  if(!p||!p.silk||String(p.silk).indexOf(SILK_HOST)!==0)return'';
+  var k=p._sk="sk"+(++SKN);
+  return'<img src="'+E(p.silk)+'" width="'+px+'" height="'+px+'" alt="'+E(p.silkc||'silk')+'" referrerpolicy="no-referrer"'
+    +' style="vertical-align:middle;margin:-4px 7px -2px 0;border-radius:5px;background:rgba(255,255,255,.08)"'
+    +' onerror="var s=document.querySelectorAll(\'.'+k+'\');for(var i=0;i<s.length;i++)s[i].style.display=\'inline\';this.remove()">'}
+/* the colours in words, shown only when that pick's picture failed (see sbig) */
+function slw(p){return p._sk&&p.silkc?'<span class="'+p._sk+'" style="display:none"> · '+E(p.silkc)+'</span>':''}
+function jkb(p){if(!p||!p.jk)return"";return'<span style="font:600 11px/1.3 ui-monospace,monospace;color:var(--soft)">🏇 '+E(p.jk)+(p.bar?' · B'+p.bar:'')+(p.ff?' · Form '+E(p.ff):'')+slw(p)+'</span>'}
 function flm(p){var f=p&&p.fl;if(!f||!f[0]||!f[1])return"";var ch=(f[1]-f[0])/f[0],col=ch<=-.05?'var(--neon)':ch>=.05?'var(--red)':'var(--soft)';
   return'<span style="font:600 11px/1.3 ui-monospace,monospace;color:'+col+'">\uD83D\uDCCA Opened $'+(+f[0]).toFixed(2)+' \u2192 $'+(+f[1]).toFixed(2)+(ch<=-.05?' backed':ch>=.05?' drifted':'')+(f[2]?' \u00b7 '+(f[2]=="final"?"final":hm(f[2])):'')+'</span>'}
 /* ---- RESULT LINE (race.out from tiger/settle_results.py): 🏁 1st 5 Royal Maximus $6.00 · 2nd 10 Savfield pl $1.30 ... ---- */
@@ -126,7 +128,7 @@ function outl(r){var o=r.out;if(!o||!o.pl||!o.pl.length)return"";var ord=["","1s
 function gemrow(r,m){var g=r.gem;if(!g)return"";var id=m.id+"-"+r.no+"-g",cu=R[id]||"";
 return'<div style="margin-top:10px;padding:9px 11px;border-top:1px dashed rgba(var(--gemr),.35);background:rgba(var(--gemr),.06)">'
 +'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div><span data-emo style="font:800 10px/1 ui-monospace,monospace;letter-spacing:.08em;color:var(--gem)">\uD83D\uDC8E GEM</span> '
-+'<b style="font-size:15px">'+E(g.horse)+'</b>'
++sbig(g,28)+'<b style="font-size:15px">'+E(g.horse)+'</b>'
 +'<span class="gwon" data-gid="'+id+'"'+(cu=="W"?'':' hidden')+' style="margin-left:6px;white-space:nowrap;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;color:var(--ink);background:var(--neon);border-radius:20px;padding:3px 7px">\uD83C\uDFC6 WON</span>'
 +'</div><span class="pr">'+E(g.price)+'</span></div>'
 +(g.jk?'<div style="margin-top:2px">'+jkb(g)+'</div>':'')+(g.fl?'<div>'+flm(g)+'</div>':'')
