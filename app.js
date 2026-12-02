@@ -346,7 +346,7 @@ if(vw=="top5"){top5()}else{racing()}};
 (function(){
   var css=document.createElement("style");
   css.textContent="html.day{filter:invert(1) hue-rotate(180deg);background:#fff}"
-    +"html.day .em,html.day #dwBar,html.day #dnBtn,html.day #thPick,html.day [data-emo]{filter:invert(1) hue-rotate(180deg)}";
+    +"html.day .em,html.day #dwBar,html.day #dnBtn,html.day #thPick,html.day [data-emo],html.day #silkBg{filter:invert(1) hue-rotate(180deg)}";
   document.head.appendChild(css);
   var T=[["night","\uD83C\uDF19","Night"],["day","\u2600\uFE0F","Day"],["fluro","\u26A1","Fluro"],["turf","\uD83C\uDFC7","Turf"],["maroon","\uD83C\uDFC9","Maroon"]];
   var BG={night:"#04120E",day:"#FFFFFF",fluro:"#000000",turf:"#05180B",maroon:"#170409"};
@@ -366,6 +366,66 @@ if(vw=="top5"){top5()}else{racing()}};
   var saved=null,old=null;try{saved=localStorage.getItem("dwTheme");old=localStorage.getItem("dwMode")}catch(e){}
   set(saved||(old?old:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"day":"night")));
   btn.onclick=function(e){e.stopPropagation();pk.hidden=!pk.hidden};
-  pk.onclick=function(e){var b=e.target.closest("button");if(b){set(b.dataset.th);pk.hidden=true}};
+  /* only theme buttons carry data-th; the CHAMPION SILKS buttons below handle themselves */
+  pk.onclick=function(e){var b=e.target.closest("button");if(b&&b.dataset.th){set(b.dataset.th);pk.hidden=true}};
   document.addEventListener("click",function(e){if(!pk.hidden&&!e.target.closest("#thPick"))pk.hidden=true});
+})();
+/* ---- CHAMPION SILKS WALLPAPER (3 Dec 2026) ----
+   Gavin: "past champion horses to pick from, when picked the colours are administered as
+   behind screen colours and shapes as silk" + "keep already active picks" + "not as bold
+   but almost see through background".
+   - A second section in the theme menu (🏆 CHAMPION SILKS). It sits ON TOP of whichever
+     theme is picked (Night/Day/Fluro/Turf/Maroon all stay); "No silk" turns it off.
+   - The wallpaper is one fixed layer (#silkBg) behind everything at SILK_OP strength
+     (almost see-through). Cards, prices and the TOP/GEM/win/loss colours are untouched.
+   - Remembered on this phone as "dwSilk". In Day mode the layer is flipped back
+     (see html.day #silkBg in the theme picker) so the real colours show.
+   COLOURS + SOURCES (each tile is drawn from the registered description, no logos):
+     Black Caviar  salmon, black spots, salmon and black spots cap   (Wikipedia, Black Caviar)
+     Winx          dark blue, white "M" and epaulettes               (cwallerracing.com)
+     Phar Lap      red, red/black/white hooped sleeves, red cap (1930) (VRC "Racing's colourful history")
+     Tulloch       red and white stripes, black sleeves               (VRC "Racing's colourful history")
+     Carbine       black, white sleeves, red cap (1890 Cup)           (VRC "Racing's colourful history")
+     Makybe Diva   royal blue, white Southern Cross, red-and-white checks (2026 Melbourne Cup Carnival mag; VRC)
+   Each tile: [key, name, tile width, tile height, SVG body]. */
+(function(){
+  var SILK_OP=.13;   /* wallpaper strength: .13 = almost see-through; raise for bolder */
+  var C=[
+   ["caviar","Black Caviar",44,44,'<rect width="44" height="44" fill="#F4A08A"/><circle cx="11" cy="11" r="6" fill="#111"/><circle cx="33" cy="33" r="6" fill="#111"/>'],
+   ["winx","Winx",64,56,'<rect width="64" height="56" fill="#1A2A5E"/><path d="M14 42V16l10 14 10-14v26" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M42 6h18l-9 9z" fill="#fff"/>'],
+   ["pharlap","Phar Lap",60,60,'<rect width="60" height="60" fill="#B5121B"/><rect y="22" width="60" height="7" fill="#111"/><rect y="29" width="60" height="7" fill="#fff"/>'],
+   ["tulloch","Tulloch",48,48,'<rect width="48" height="48" fill="#fff"/><rect width="12" height="48" fill="#C8102E"/><rect x="24" width="12" height="48" fill="#C8102E"/><rect y="40" width="48" height="8" fill="#111"/>'],
+   ["carbine","Carbine",56,56,'<rect width="56" height="56" fill="#141414"/><path d="M-4 60L60-4" stroke="#fff" stroke-width="9"/><circle cx="42" cy="42" r="6" fill="#C8102E"/>'],
+   ["makybe","Makybe Diva",120,120,'<rect width="120" height="120" fill="#1D3FA5"/><g fill="#fff"><circle cx="30" cy="18" r="4"/><circle cx="16" cy="42" r="4"/><circle cx="46" cy="40" r="4"/><circle cx="30" cy="66" r="4"/><circle cx="38" cy="52" r="2.5"/></g><g fill="#D52B1E"><rect x="0" y="96" width="12" height="12"/><rect x="24" y="96" width="12" height="12"/><rect x="48" y="96" width="12" height="12"/><rect x="72" y="96" width="12" height="12"/><rect x="96" y="96" width="12" height="12"/><rect x="12" y="108" width="12" height="12"/><rect x="36" y="108" width="12" height="12"/><rect x="60" y="108" width="12" height="12"/><rect x="84" y="108" width="12" height="12"/><rect x="108" y="108" width="12" height="12"/></g><g fill="#fff"><rect x="12" y="96" width="12" height="12"/><rect x="36" y="96" width="12" height="12"/><rect x="60" y="96" width="12" height="12"/><rect x="84" y="96" width="12" height="12"/><rect x="108" y="96" width="12" height="12"/><rect x="0" y="108" width="12" height="12"/><rect x="24" y="108" width="12" height="12"/><rect x="48" y="108" width="12" height="12"/><rect x="72" y="108" width="12" height="12"/><rect x="96" y="108" width="12" height="12"/></g>']
+  ];
+  /* tile -> CSS background-image (SVG data URI) */
+  function img(c){return'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+c[2]+'" height="'+c[3]+'">'+c[4]+'</svg>')+'")'}
+  /* the wallpaper layer: fixed, behind everything (z-index -1), never catches taps */
+  /* LAYER ORDER FIX (3 Dec test): a z-index:-1 layer paints UNDER the body's own
+     background whenever <html> has a background (Day mode sets one), so the silk was
+     hidden. While a silk is on (html.silk), the app background (colour + grid lines)
+     moves to <html> and <body> goes clear, so the order is always:
+     html background -> #silkBg -> cards. Day's invert still flips html as before. */
+  var st=document.createElement("style");
+  st.textContent="html.silk,html.silk.day{background-color:var(--void);background-image:linear-gradient(rgba(var(--neonr),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--neonr),.035) 1px,transparent 1px);background-size:34px 34px;background-attachment:fixed}"
+    +"html.silk body{background:transparent}";
+  document.head.appendChild(st);
+  var bg=document.createElement("div");bg.id="silkBg";
+  bg.style.cssText="position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;opacity:"+SILK_OP;
+  document.body.insertBefore(bg,document.body.firstChild);
+  /* menu section, added under the existing theme buttons */
+  var pk=document.getElementById("thPick");if(!pk)return;
+  var h='<div style="margin:4px 2px 0;font:700 10px/1.6 ui-monospace,monospace;letter-spacing:.12em;color:var(--dim)">🏆 CHAMPION SILKS</div>'
+    +'<button data-silk="none"><span>✖</span>No silk</button>'
+    +C.map(function(c){return'<button data-silk="'+c[0]+'"><span style="display:inline-block;width:20px;height:20px;border-radius:5px;border:1px solid rgba(255,255,255,.35);background-image:'+img(c).replace(/"/g,"&quot;")+';background-size:'+Math.round(c[2]/2)+'px '+Math.round(c[3]/2)+'px"></span>'+c[1]+'</button>'}).join("");
+  pk.insertAdjacentHTML("beforeend",h);
+  pk.style.maxHeight="calc(100vh - 70px)";pk.style.overflowY="auto";   /* 12 buttons: scroll if the phone is short */
+  function put(k){var c=C.filter(function(x){return x[0]==k})[0];
+    bg.style.backgroundImage=c?img(c):"none";
+    document.documentElement.classList.toggle("silk",!!c);
+    pk.querySelectorAll("[data-silk]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.silk==(c?k:"none"))});
+    try{localStorage.setItem("dwSilk",c?k:"none")}catch(e){}}
+  var s=null;try{s=localStorage.getItem("dwSilk")}catch(e){}
+  put(s||"none");
+  pk.addEventListener("click",function(e){var b=e.target.closest("[data-silk]");if(b){put(b.dataset.silk);pk.hidden=true}});
 })();
