@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  TALLY SHED — shopfront  (index.html)
+  ----------------------------------------------------------------------------
+  WHAT:  A one-page shop window for the Tally Shed Etsy store. It shows all 7
+         spreadsheet templates, lets visitors filter by who they are (tradie,
+         landlord, Airbnb host), and sends every "Buy" tap to the matching
+         Etsy listing, where Etsy takes payment and delivers the download.
+  WHY:   Etsy search alone is a slow trickle. This page is a link Gavin can
+         post on Facebook, Pinterest, YouTube or in tradie groups, so buyers
+         land on one tidy page and go straight to checkout.
+  HOW:   Single self-contained file. No build step, no libraries, no
+         accounts. Host it on GitHub Pages by uploading this one file.
+  EDIT:  To add / change a product, edit the PRODUCTS list in the <script>
+         near the bottom. Nothing else needs touching. The 8 Launch Kit
+         templates not yet on Etsy sit in the COMING list (shown as
+         "Coming soon", no Buy button) until their Etsy link exists.
+  LIVE:  gjd1281.github.io/Duff/tallyshed/  (folder in the Duff repo)
+  NOTES: - Prices are the AUD prices set in the Etsy listings (3 Dec 2026).
+           Etsy converts for overseas buyers, so the final price is always
+           whatever Etsy shows at checkout (said on the page too).
+         - Each Buy link carries utm_ tags so Etsy Stats shows sales that
+           came from this site ("tallyshed_site").
+  ============================================================================
+-->
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally Shed — Spreadsheets for Tradies, Landlords and Airbnb Hosts</title>
+<meta name="description" content="Ready-to-use Excel and Google Sheets templates for tradies, landlords and Airbnb hosts. Instant download through Etsy.">
+
+<!-- Link previews when the URL is shared on Facebook / Messenger / iMessage -->
+<meta property="og:title" content="Tally Shed — Spreadsheets that do the sums for you">
+<meta property="og:description" content="Job costing, quotes, charge-out rates, landlord and Airbnb trackers. Excel + Google Sheets. Instant download.">
+<meta property="og:type" content="website">
+
+<!-- Favicon drawn inline (a little tally-mark shed) so there is no image file to upload -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 30 32 8l26 22v28H6z' fill='%231f3d2b'/%3E%3Cg stroke='%23f2e6cf' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M20 34v16M28 34v16M36 34v16M44 34v16M16 46l32-8'/%3E%3C/g%3E%3C/svg%3E">
+
+<style>
+/* ==========================================================================
+   1. THEME — workshop colours: shed green, kraft paper, timber, pencil red
+   ========================================================================== */
+:root{
+  --green:#1f3d2b;      /* main brand colour (shed paint) */
+  --green-2:#2e5a40;    /* hover / accents */
+  --kraft:#f2e6cf;      /* page background (kraft paper) */
+  --card:#fffaf0;       /* product cards */
+  --timber:#b5793a;     /* highlights, prices */
+  --pencil:#c0392b;     /* small "tally" accents */
+  --ink:#22231f;        /* body text */
+  --muted:#6b6658;      /* secondary text */
+  --line:#e3d5b8;       /* ledger rule lines */
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--kraft);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* ==========================================================================
+   2. HEADER + HERO
+   The hero background is faint ledger lines (a repeating gradient) to give
+   the "accounts book" feel without loading an image.
+   ========================================================================== */
+header.top{
+  background:var(--green);color:var(--kraft);
+  position:sticky;top:0;z-index:10;
+}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.3px;text-decoration:none}
+.brand svg{width:30px;height:30px}
+header.top nav a{text-decoration:none;font-weight:600;font-size:15px;margin-left:18px;opacity:.9}
+header.top nav a:hover{opacity:1;text-decoration:underline}
+
+.hero{
+  background:
+    repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 32px),
+    var(--kraft);
+  border-bottom:4px solid var(--green);
+  padding:56px 0 48px;
+}
+.hero h1{
+  font-size:clamp(30px,6vw,52px);line-height:1.08;margin:0 0 14px;
+  color:var(--green);letter-spacing:-.5px;max-width:15ch;
+}
+.hero h1 .tally{color:var(--pencil);white-space:nowrap}
+.hero p.lead{font-size:clamp(17px,2.4vw,20px);max-width:56ch;margin:0 0 26px;color:#3b3a33}
+.btn{
+  display:inline-block;background:var(--green);color:var(--kraft);
+  padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;
+  border:2px solid var(--green);transition:background .15s,transform .15s;
+}
+.btn:hover{background:var(--green-2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--green);margin-left:8px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;padding:0;list-style:none;font-weight:600;color:var(--green)}
+.ticks li::before{content:"✔ ";color:var(--timber)}
+
+/* ==========================================================================
+   3. FILTER CHIPS — "Who are you?" buttons that show/hide product cards
+   ========================================================================== */
+section{padding:52px 0}
+h2{font-size:clamp(24px,4vw,34px);color:var(--green);margin:0 0 6px;letter-spacing:-.3px}
+.sub{color:var(--muted);margin:0 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{
+  font:inherit;font-weight:700;font-size:15px;cursor:pointer;
+  padding:10px 16px;border-radius:999px;border:2px solid var(--green);
+  background:transparent;color:var(--green);
+}
+.chip[aria-pressed="true"]{background:var(--green);color:var(--kraft)}
+
+/* ==========================================================================
+   4. PRODUCT CARDS
+   Each card has a coloured "sheet tab" strip to look like a spreadsheet tab,
+   the who-it's-for tag, title, 3 key features, price and the Buy button.
+   ========================================================================== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 2px 0 rgba(31,61,43,.08);
+  transition:transform .15s,box-shadow .15s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(31,61,43,.12)}
+.card[hidden]{display:none}
+/* the mini "spreadsheet" header graphic at the top of each card */
+.sheet{
+  height:92px;position:relative;
+  background:
+    repeating-linear-gradient(to right,transparent 0 47px,rgba(255,255,255,.18) 47px 48px),
+    repeating-linear-gradient(to bottom,transparent 0 17px,rgba(255,255,255,.18) 17px 18px),
+    var(--tab,var(--green));
+}
+.sheet .icon{position:absolute;left:18px;bottom:-22px;width:48px;height:48px;border-radius:12px;
+  background:var(--card);display:grid;place-items:center;font-size:26px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.card .body{padding:32px 18px 18px;display:flex;flex-direction:column;flex:1}
+.tag{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--timber)}
+.card h3{font-size:19px;line-height:1.25;margin:4px 0 8px;color:var(--green)}
+.card p{margin:0 0 10px;color:#3b3a33;font-size:15px}
+.card ul{margin:0 0 16px;padding-left:18px;font-size:14.5px;color:#3b3a33}
+.card ul li{margin-bottom:3px}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px dashed var(--line);padding-top:14px}
+.price{font-size:22px;font-weight:800;color:var(--ink)}
+.price small{font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.buy .btn{padding:11px 18px;font-size:15px}
+
+/* Coming-soon strip: a ledger-style list under the cards, deliberately quieter */
+.soon{margin-top:30px;background:var(--card);border:2px dashed var(--line);border-radius:var(--radius);padding:18px 18px 8px}
+.soon h3{margin:0 0 10px;font-size:18px;color:var(--green)}
+.soon ul{list-style:none;margin:0;padding:0}
+.soon li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.soon li small{color:var(--muted)}
+.soon li[hidden]{display:none}
+.soon .sp{font-weight:800;white-space:nowrap;color:var(--muted)}
+.soon[hidden]{display:none}
+
+/* ==========================================================================
+   5. HOW IT WORKS + FAQ
+   ========================================================================== */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;
+  width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--kraft);font-weight:800;margin-bottom:8px}
+.step h3{margin:0 0 4px;font-size:17px;color:var(--green)}
+.step p{margin:0;color:#3b3a33;font-size:15px}
+
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;color:var(--green)}
+.faq details p{margin:10px 0 0;color:#3b3a33}
+
+/* ==========================================================================
+   6. FOOTER
+   ========================================================================== */
+footer{background:var(--green);color:var(--kraft);padding:34px 0;font-size:14px}
+footer a{font-weight:700}
+footer .fine{opacity:.75;margin-top:8px}
+
+@media (max-width:560px){
+  header.top nav a:not(.keep){display:none}   /* keep header tidy on iPhone */
+  .btn.ghost{margin:10px 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <!-- same shed-with-tally-marks mark as the favicon -->
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 30 32 8l26 22v28H6z" fill="#f2e6cf"/><g stroke="#1f3d2b" stroke-width="4" stroke-linecap="round"><path d="M20 34v16M28 34v16M36 34v16M44 34v16M16 46l32-8"/></g></svg>
+      Tally Shed
+    </a>
+    <nav>
+      <a href="#shop" class="keep">Shop</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap">
+    <h1>Spreadsheets that do the <span class="tally">sums</span> for you.</h1>
+    <p class="lead">Ready-made Excel and Google Sheets templates for tradies, landlords and Airbnb hosts. Fill in the yellow cells and the formulas do the rest.</p>
+    <a class="btn" href="#shop">See the templates</a>
+    <a class="btn ghost" href="https://www.etsy.com/shop/TallyShed?utm_source=tallyshed_site&amp;utm_medium=referral&amp;utm_campaign=hero" target="_blank" rel="noopener">Visit the Etsy shop</a>
+    <ul class="ticks">
+      <li>Instant download</li>
+      <li>Excel + Google Sheets</li>
+      <li>No macros</li>
+      <li>Sample data included</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SHOP ===================== -->
+<section id="shop">
+  <div class="wrap">
+    <h2>Pick your shed</h2>
+    <p class="sub">Every template comes with a blank workbook, a filled-in sample, and a Start-Here PDF guide.</p>
+
+    <!-- Filter chips. data-filter must match a product's "who" value, or "all". -->
+    <div class="chips" role="group" aria-label="Filter templates">
+      <button class="chip" data-filter="all" aria-pressed="true">All 7</button>
+      <button class="chip" data-filter="tradie" aria-pressed="false">🔨 Tradies</button>
+      <button class="chip" data-filter="landlord" aria-pressed="false">🏠 Landlords &amp; investors</button>
+      <button class="chip" data-filter="host" aria-pressed="false">🛏️ Airbnb hosts</button>
+    </div>
+
+    <!-- Cards are built by the script below from the PRODUCTS list -->
+    <div class="grid" id="grid"></div>
+
+    <!-- Coming soon: built from the COMING list in the script (no Buy buttons) -->
+    <div class="soon" id="soon">
+      <h3>Coming soon to the shed</h3>
+      <ul id="soonList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section id="how" style="padding-top:10px">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Checkout and delivery are handled by Etsy, so your payment is protected.</p>
+    <div class="steps">
+      <div class="step"><h3>Tap Buy</h3><p>You go straight to the template's Etsy listing.</p></div>
+      <div class="step"><h3>Pay on Etsy</h3><p>Card, PayPal, Apple Pay or Google Pay, whatever Etsy offers in your country.</p></div>
+      <div class="step"><h3>Download</h3><p>The files appear on your Etsy Purchases page straight away.</p></div>
+      <div class="step"><h3>Fill the yellow cells</h3><p>Follow the Start-Here guide. Formula cells are locked so nothing breaks.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq" class="faq" style="padding-top:10px">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Does it work in Google Sheets?</summary>
+      <p>Yes. Upload the .xlsx file to Google Drive and open it with Google Sheets (needs a free Google account). The templates are built for Excel 2016 or later, on Windows, Mac or Excel for the web.</p></details>
+    <details><summary>What about Apple Numbers?</summary>
+      <p>They haven't been tested in Numbers, so Excel or Google Sheets is the safe bet.</p></details>
+    <details><summary>Are there macros?</summary>
+      <p>No. No macros or scripts, so no security pop-ups.</p></details>
+    <details><summary>Can I change the currency and tax?</summary>
+      <p>Yes. The templates have a Settings area for currency, tax name and rate (GST, VAT, sales tax) and, where it applies, your financial-year start month.</p></details>
+    <details><summary>Why is the price different on Etsy?</summary>
+      <p>Prices here are in Australian dollars. Etsy converts them for buyers overseas, and the price at Etsy checkout is the one that counts.</p></details>
+    <details><summary>Is it a physical product?</summary>
+      <p>No. It's a digital download, so nothing is posted to you.</p></details>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div><strong>Tally Shed</strong>, made in Queensland, Australia. Shop and checkout on <a href="https://www.etsy.com/shop/TallyShed?utm_source=tallyshed_site&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">Etsy</a>.</div>
+    <div class="fine">Templates are tools for working out your numbers. They aren't tax, legal or financial advice. Check anything important with your accountant.</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================================
+   PRODUCTS — the only part you need to edit to change the shop.
+   who:   "tradie" | "landlord" | "host"  (drives the filter chips)
+   price: AUD as set on the Etsy listing
+   url:   the Etsy listing link WITHOUT tracking; tags are added automatically
+   tab:   colour of the spreadsheet strip on the card
+   ============================================================================ */
+const PRODUCTS = [
+  {
+    id: "job-costing", who: "tradie", icon: "📊", tab: "#1f3d2b",
+    title: "Job Costing Spreadsheet",
+    blurb: "See budget against actual on every job, and know your gross profit before the final invoice.",
+    points: ["Cost log, costed timesheets and variations", "GP % per job with colour flags against your target", "Dashboard with financial-year revenue and top/bottom 5 jobs"],
+    price: 34.95,
+    url: "https://www.etsy.com/listing/4604577262/job-costing-spreadsheet-for-contractors"
+  },
+  {
+    id: "estimate", who: "tradie", icon: "🧾", tab: "#2e5a40",
+    title: "Contractor Estimate & Quote Builder",
+    blurb: "Build quotes from your own price book, then print a clean client quote that hides your costs.",
+    points: ["Reusable price book with codes, markup and labour minutes", "Margin warning when a quote drops below target", "Quote register that tracks your win rate"],
+    price: 34.95,
+    url: "https://www.etsy.com/listing/4604529533/contractor-estimate-template-job-quote"
+  },
+  {
+    id: "charge-out", who: "tradie", icon: "⏱️", tab: "#b5793a",
+    title: "Tradie Charge-Out Rate Calculator",
+    blurb: "Work out the hourly rate you actually need, and stop mixing up markup and margin.",
+    points: ["Break-even rate from your pay, hours and up to 15 overheads", "Markup ↔ margin converter with a 5–100% table", "25-line materials quick-price sheet"],
+    price: 5.95,
+    url: "https://www.etsy.com/listing/4604559428/tradie-charge-out-rate-calculator-markup"
+  },
+  {
+    id: "landlord", who: "landlord", icon: "🔑", tab: "#1f3d2b",
+    title: "Landlord Income & Expense Tracker",
+    blurb: "Rent, expenses and arrears for up to 25 properties in one workbook, with joint-ownership splits.",
+    points: ["Weekly, fortnightly or monthly rent converted automatically", "Monthly P&L per property plus an annual summary", "Arrears view of expected against received rent"],
+    price: 27.95,
+    url: "https://www.etsy.com/listing/4604500570/landlord-spreadsheet-rental-property"
+  },
+  {
+    id: "rental-calc", who: "landlord", icon: "🏘️", tab: "#2e5a40",
+    title: "Rental Property Deal Analyser",
+    blurb: "Run the numbers on a property before you buy, and compare up to five side by side.",
+    points: ["Cash flow, yield, cap rate, cash-on-cash and DSCR", "10-year projection plus rate and rent sensitivity grid", "Handles weekly rent, LVR and interest-only loans"],
+    price: 24.95,
+    url: "https://www.etsy.com/listing/4604677441/rental-property-calculator-real-estate"
+  },
+  {
+    id: "host-tracker", who: "host", icon: "🛏️", tab: "#b5793a",
+    title: "Airbnb Host Income Tracker",
+    blurb: "Bookings, turnovers and expenses for up to 10 short-stay properties, with real profit per month.",
+    points: ["Occupancy, ADR, RevPAR and cleaning cost %", "Channel mix and 12-month dashboard charts", "No guest personal details needed"],
+    price: 34.95,
+    url: "https://www.etsy.com/listing/4604495617/track-bookings-turnovers-and-expenses"
+  },
+  {
+    id: "host-pricing", who: "host", icon: "💲", tab: "#1f3d2b",
+    title: "Airbnb Pricing Calculator",
+    blurb: "Find your break-even nightly rate and the minimum stay that hits your target.",
+    points: ["Guest price, payout and net per stay and per night", "1–14 night length-of-stay table", "Compare four booking channels side by side"],
+    price: 5.95,
+    url: "https://www.etsy.com/listing/4604573608/airbnb-pricing-calculator-nightly-rate"
+  }
+];
+
+/* ============================================================================
+   COMING — built and written up in the Tally Shed Launch Kit (Oct 2026) but
+   NOT yet published on Etsy. Shown in a small "Coming soon" strip with no
+   Buy button, so nobody is sent to a listing that doesn't exist.
+   TO GO LIVE: publish it on Etsy, then move it up into PRODUCTS above with
+   its listing url, who, icon, tab and points (copy the style of the others).
+   Codes match the Launch Kit (T4, T5, L3, L4, S3, C1, C2, C3).
+   ============================================================================ */
+const COMING = [
+  { code: "T5", who: "tradie",   title: "Trades Business Bundle (4 workbooks)",            price: 79.95, note: "Save $23.85 on all 4 tradie sheets" },
+  { code: "T4", who: "tradie",   title: "Progress Claim, Variation & Retention Tracker",   price: 27.95 },
+  { code: "S3", who: "host",     title: "Property Investor Mega Bundle (5 workbooks)",     price: 84.95, note: "Every landlord + Airbnb sheet" },
+  { code: "L4", who: "landlord", title: "Landlord Portfolio Bundle (3 workbooks)",         price: 56.95, note: "Save $15.90" },
+  { code: "L3", who: "landlord", title: "Lease, Maintenance & Deposit Tracker",            price: 19.95 },
+  { code: "C3", who: "cleaner",  title: "Cleaning Business Bundle (2 workbooks)",          price: 36.95 },
+  { code: "C2", who: "cleaner",  title: "Cleaning Business Manager",                       price: 39.95 },
+  { code: "C1", who: "cleaner",  title: "Cleaning Job Price Calculator",                   price: 5.95 }
+];
+
+/* Labels shown on each card for the "who" value */
+const WHO_LABEL = { tradie: "For tradies", landlord: "For landlords & investors", host: "For Airbnb hosts", cleaner: "For cleaners" };
+
+/* ----------------------------------------------------------------------------
+   Tracking: adds utm tags so Etsy Stats > Traffic shows "tallyshed_site".
+   utm_content = product id, so you can see which card got the tap.
+   ---------------------------------------------------------------------------- */
+function trackedUrl(p){
+  const u = new URL(p.url);
+  u.searchParams.set("utm_source", "tallyshed_site");
+  u.searchParams.set("utm_medium", "referral");
+  u.searchParams.set("utm_campaign", "shopfront");
+  u.searchParams.set("utm_content", p.id);
+  return u.toString();
+}
+
+/* Small helper so product text can't break the HTML (escapes < > & " ') */
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+/* ----------------------------------------------------------------------------
+   Build the product cards from PRODUCTS
+   ---------------------------------------------------------------------------- */
+const grid = document.getElementById("grid");
+grid.innerHTML = PRODUCTS.map(p => `
+  <article class="card" data-who="${esc(p.who)}">
+    <div class="sheet" style="--tab:${esc(p.tab)}"><div class="icon" aria-hidden="true">${p.icon}</div></div>
+    <div class="body">
+      <span class="tag">${esc(WHO_LABEL[p.who] || "")}</span>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.blurb)}</p>
+      <ul>${p.points.map(pt => `<li>${esc(pt)}</li>`).join("")}</ul>
+      <div class="buy">
+        <span class="price">A$${p.price.toFixed(2)}<small>AUD</small></span>
+        <a class="btn" href="${esc(trackedUrl(p))}" target="_blank" rel="noopener">Buy on Etsy</a>
+      </div>
+    </div>
+  </article>`).join("");
+
+/* ----------------------------------------------------------------------------
+   Coming-soon strip (built from COMING). Hidden entirely when COMING is empty.
+   ---------------------------------------------------------------------------- */
+const soon = document.getElementById("soon");
+if (COMING.length) {
+  document.getElementById("soonList").innerHTML = COMING.map(c => `
+    <li data-who="${esc(c.who)}">
+      <span><b>${esc(c.title)}</b><br><small>${esc(WHO_LABEL[c.who] || "")}${c.note ? " · " + esc(c.note) : ""}</small></span>
+      <span class="sp">A$${c.price.toFixed(2)}</span>
+    </li>`).join("");
+} else {
+  soon.hidden = true;
+}
+
+/* ----------------------------------------------------------------------------
+   Filter chips: show only the cards for the chosen group.
+   Also remembers the choice in the URL (#tradie etc.) so you can share a
+   link that opens pre-filtered, e.g. .../tallyshed/#tradie for tradie groups.
+   ---------------------------------------------------------------------------- */
+const chips = document.querySelectorAll(".chip");
+function applyFilter(f){
+  if (!["all","tradie","landlord","host"].includes(f)) f = "all";
+  chips.forEach(c => c.setAttribute("aria-pressed", String(c.dataset.filter === f)));
+  document.querySelectorAll(".card, .soon li").forEach(el => {
+    el.hidden = !(f === "all" || el.dataset.who === f);
+  });
+}
+chips.forEach(c => c.addEventListener("click", () => {
+  applyFilter(c.dataset.filter);
+  history.replaceState(null, "", c.dataset.filter === "all" ? location.pathname : "#" + c.dataset.filter);
+}));
+
+/* Open pre-filtered if the link ends in #tradie / #landlord / #host */
+const start = location.hash.slice(1);
+if (["tradie","landlord","host"].includes(start)) {
+  applyFilter(start);
+  document.getElementById("shop").scrollIntoView();
+}
+</script>
+</body>
+</html>
