@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  TALLY SHED — FRAGRANCE FINDER  (tallyshed/fragrances/index.html)
+  ----------------------------------------------------------------------------
+  WHAT:  A perfume/cologne search page. A visitor types any fragrance (or taps
+         a popular pick) and gets one-tap buttons to that search at
+         My Perfume Shop AU, Amazon AU and eBay AU.
+  WHY:   Commission income. Tally Shed sells nothing here; the shops pay a
+         cut of sales that come through tracked links.
+  MONEY: Earns $0 until Gavin's affiliate codes are pasted into AFF below.
+         Each shop starts paying the moment its code is in. Codes come from
+         (Gavin signs up himself — needs name/ABN/bank):
+           - Commission Factory  -> My Perfume Shop deep-link prefix
+           - Amazon Associates AU -> tracking tag, e.g. "tallyshed-22"
+           - eBay Partner Network -> campaign id (campid)
+  HOW:   Single self-contained file, no libraries, no accounts, nothing
+         stored. Search URLs checked 3 Dec 2026 (My Perfume Shop
+         /search?q=dior+sauvage returned 165 results).
+  ============================================================================
+-->
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally Shed Fragrance Finder — compare perfume and cologne across AU shops</title>
+<meta name="description" content="Search any perfume or cologne and jump straight to My Perfume Shop, Amazon AU and eBay AU to compare.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='18' y='22' width='28' height='34' rx='6' fill='%231f3d2b'/%3E%3Crect x='26' y='10' width='12' height='12' rx='2' fill='%23b5793a'/%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   THEME — same palette as the Tally Shed shopfront so the two pages match
+   ========================================================================== */
+:root{--green:#1f3d2b;--green-2:#2e5a40;--kraft:#f2e6cf;--card:#fffaf0;--timber:#b5793a;--ink:#22231f;--muted:#6b6658;--line:#e3d5b8;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--kraft);line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{background:var(--green);color:var(--kraft)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+header a{color:inherit;text-decoration:none;font-weight:700}
+h1{font-size:clamp(28px,6vw,44px);color:var(--green);margin:34px 0 8px;line-height:1.1}
+.lead{margin:0 0 20px;color:#3b3a33;font-size:18px}
+
+/* ==========================================================================
+   SEARCH BOX + SHOP BUTTONS
+   Buttons are real links (not JS clicks) so iPhone opens them in a new tab
+   reliably; their href is rewritten as the visitor types.
+   ========================================================================== */
+.search{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.search input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:2px solid var(--green);border-radius:12px;background:#fff}
+.shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.shop{display:block;text-align:center;text-decoration:none;font-weight:700;padding:13px;border-radius:999px;background:var(--green);color:var(--kraft)}
+.shop:hover{background:var(--green-2)}
+.shop.off{opacity:.45;pointer-events:none}   /* greyed until something is typed */
+.hint{color:var(--muted);font-size:14px;margin:10px 0 0}
+
+/* ==========================================================================
+   POPULAR PICKS — tap a name to fill the search box
+   ========================================================================== */
+h2{color:var(--green);margin:34px 0 6px}
+.sub{color:var(--muted);margin:0 0 14px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:9px 14px;border-radius:999px;border:2px solid var(--green);background:transparent;color:var(--green)}
+.pick:hover{background:var(--green);color:var(--kraft)}
+.group{margin-bottom:18px}
+.group h3{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--timber);margin:0 0 8px}
+footer{margin-top:40px;background:var(--green);color:var(--kraft);padding:26px 0;font-size:14px}
+footer p{margin:0 0 6px;opacity:.85}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a href="../">← Tally Shed</a><span>Fragrance Finder</span></div></header>
+
+<main class="wrap">
+  <h1>Find your scent at the best price.</h1>
+  <p class="lead">Type any perfume or cologne, then check it at three Australian shops in one tap each.</p>
+
+  <!-- ===================== SEARCH ===================== -->
+  <div class="search">
+    <input id="q" type="search" placeholder="e.g. Dior Sauvage, Chanel No 5…" autocomplete="off" enterkeyhint="search" aria-label="Fragrance name">
+    <div class="shops">
+      <a class="shop off" id="s-mps"  target="_blank" rel="noopener sponsored">My Perfume Shop</a>
+      <a class="shop off" id="s-amz"  target="_blank" rel="noopener sponsored">Amazon AU</a>
+      <a class="shop off" id="s-ebay" target="_blank" rel="noopener sponsored">eBay AU</a>
+    </div>
+    <p class="hint">Prices and stock are set by each shop and change often. Check the size (ml) and whether it's EDT, EDP or parfum before you buy.</p>
+  </div>
+
+  <!-- ===================== PICKS (built by the script) ===================== -->
+  <h2>Popular picks</h2>
+  <p class="sub">Tap one to search it.</p>
+  <div id="picks"></div>
+</main>
+
+<footer><div class="wrap">
+  <p>Tally Shed may earn a commission when you buy through these links, at no extra cost to you.</p>
+  <p>Tally Shed isn't connected to any fragrance brand. Brand names belong to their owners.</p>
+</div></footer>
+
+<script>
+/* ============================================================================
+   AFF — affiliate settings. PASTE GAVIN'S CODES HERE (empty = plain link).
+   mpsPrefix: Commission Factory deep-link prefix for My Perfume Shop. The
+              shop URL is URL-encoded and added on the end. Copy the exact
+              prefix from Commission Factory's deep-link tool when approved.
+   amazonTag: Amazon Associates AU tracking id (ends in -22).
+   ebayCampid: eBay Partner Network campaign id (numbers only).
+   ============================================================================ */
+const AFF = {
+  mpsPrefix: "",
+  amazonTag: "",
+  ebayCampid: ""
+};
+
+/* ----------------------------------------------------------------------------
+   Build each shop's search link for a query, adding the affiliate code if set.
+   eBay AU tracking params: rotation id 705-53470-19255-0 is eBay's AU
+   marketplace id (CHECK against EPN's link generator when the campid comes).
+   ---------------------------------------------------------------------------- */
+function links(q){
+  const e = encodeURIComponent(q);
+  let mps  = "https://www.myperfumeshop.com.au/search?q=" + e;
+  let amz  = "https://www.amazon.com.au/s?k=" + e + "&i=beauty";
+  let ebay = "https://www.ebay.com.au/sch/i.html?_nkw=" + e;
+  if (AFF.mpsPrefix)  mps  = AFF.mpsPrefix + encodeURIComponent(mps);
+  if (AFF.amazonTag)  amz += "&tag=" + encodeURIComponent(AFF.amazonTag);
+  if (AFF.ebayCampid) ebay += "&mkcid=1&mkrid=705-53470-19255-0&siteid=15&campid=" +
+                              encodeURIComponent(AFF.ebayCampid) + "&toolid=10001&mkevt=1";
+  return { mps, amz, ebay };
+}
+
+/* Update the three buttons as the visitor types; grey them out when empty */
+const q = document.getElementById("q");
+const btn = { mps: s("s-mps"), amz: s("s-amz"), ebay: s("s-ebay") };
+function s(id){ return document.getElementById(id); }
+function refresh(){
+  const text = q.value.trim();
+  const L = links(text);
+  for (const k in btn){
+    btn[k].classList.toggle("off", !text);
+    if (text) btn[k].href = L[k]; else btn[k].removeAttribute("href");
+  }
+}
+q.addEventListener("input", refresh);
+/* Enter / Search on the iPhone keyboard opens My Perfume Shop (the AU specialist) */
+q.addEventListener("keydown", ev => { if (ev.key === "Enter" && q.value.trim()) { ev.preventDefault(); window.open(btn.mps.href, "_blank", "noopener"); } });
+
+/* ----------------------------------------------------------------------------
+   POPULAR PICKS — names only (no prices: they change daily at each shop).
+   Edit freely; each group becomes a row of tap-to-search buttons.
+   ---------------------------------------------------------------------------- */
+const PICKS = {
+  "For him": ["Dior Sauvage", "Bleu de Chanel", "Versace Eros", "Paco Rabanne 1 Million", "Jean Paul Gaultier Le Male", "Acqua di Gio", "YSL Y", "Hugo Boss Bottled", "Montblanc Explorer"],
+  "For her": ["Chanel No 5", "Chanel Coco Mademoiselle", "YSL Black Opium", "Lancome La Vie Est Belle", "Dior J'adore", "Carolina Herrera Good Girl", "Viktor & Rolf Flowerbomb", "Marc Jacobs Daisy"],
+  "Gift sets & shared": ["Le Labo Santal 33", "Maison Margiela Jazz Club", "Jo Malone Wood Sage & Sea Salt", "Tom Ford Black Orchid", "Fragrance gift set", "Rollerball travel spray"]
+};
+document.getElementById("picks").innerHTML = Object.entries(PICKS).map(([g, names]) =>
+  `<div class="group"><h3>${g}</h3><div class="picks">${
+    names.map(n => `<button class="pick" type="button">${n.replace(/&/g,"&amp;")}</button>`).join("")
+  }</div></div>`).join("");
+document.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => {
+  q.value = b.textContent; refresh(); q.scrollIntoView({ behavior: "smooth", block: "center" });
+}));
+
+/* Open pre-filled from a shared link, e.g. .../fragrances/#Dior%20Sauvage */
+if (location.hash.length > 1) { q.value = decodeURIComponent(location.hash.slice(1)); refresh(); }
+</script>
+</body>
+</html>
