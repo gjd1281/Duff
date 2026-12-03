@@ -18,6 +18,9 @@
        3 GEM PLACES   GEMs with the most points (place bets); place under $1.30 skipped
        4 MIXED        best TOP (win) and best GEM (place), taking turns
        5 MODEL EDGE 🧠 TOPs the model rates above their price (race.value/stake)
+       6 GEM WINNERS  GEMs backed to WIN (3 Dec 10:12, Gavin: "Give options for Gem winners also")
+       7 GEM EACH-WAY GEMs each-way: the bet size is split, half win and half place
+       A plan's 5th field is the GEM bet type it fills: "W" win, "E" each-way, none = place.
        If a plan has fewer picks than bets, the spare units stack on its best picks
        (round robin) instead of adding weaker runners.
      MULTIS — conservative to risky, one bet of BET SIZE on the multi
@@ -60,7 +63,9 @@ var PLANS=[
  ["2","Short TOPs ⭐","Shortest TOPs first, win bets. Record: 30 of 48 won to 29 Nov (app notes, the only band in profit); 4 of 8 on 2 Dec (−21%).",function(P){return P.T.slice().sort(byPrice)}],
  ["3","GEM places","Most GEM points, place bets (place under $1.30 skipped). Record: 16 of 37 placed on 2 Dec (−7.7%).",function(P){return P.G.filter(function(g){return g.pl>=1.3}).sort(function(a,b){return b.pts-a.pts||a.win-b.win})}],
  ["4","Mixed","Best TOP to win and best GEM to place, taking turns.",function(P){var a=P.T.slice().sort(byGd),b=P.G.filter(function(g){return g.pl>=1.3}).sort(function(x,y){return y.pts-x.pts}),o=[];for(var i=0;i<Math.max(a.length,b.length);i++){if(a[i])o.push(a[i]);if(b[i])o.push(b[i])}return o}],
- ["5","Model edge 🧠","TOPs the model rates above their price. Weakest record: the value line went 1 of 26 (−46%) on 21 Nov.",function(P){return P.T.filter(function(t){return t.edge}).sort(byGd)}]];
+ ["5","Model edge 🧠","TOPs the model rates above their price. Weakest record: the value line went 1 of 26 (−46%) on 21 Nov.",function(P){return P.T.filter(function(t){return t.edge}).sort(byGd)}],
+ ["6","GEM winners","GEMs backed to WIN, most points first. Record: 7 GEM winners from 37 on 2 Dec, backed to win that day +17% (Tiger log). Bigger prices, longer losing runs.",function(P){return P.G.filter(function(g){return g.win>0}).sort(function(a,b){return b.pts-a.pts||a.win-b.win})},"W"],
+ ["7","GEM each-way","GEMs each-way: half the bet to win, half to place, most points first. Pays something on a 2nd or 3rd, more on a win.",function(P){return P.G.filter(function(g){return g.pl>0&&g.win>0}).sort(function(a,b){return b.pts-a.pts||a.win-b.win})},"E"]];
 var MULTIS=[
  ["A","Conservative","2 shortest TOPs",function(P){return P.T.slice().sort(byPrice).slice(0,2)}],
  ["B","Steady","3 shortest TOPs",function(P){return P.T.slice().sort(byPrice).slice(0,3)}],
@@ -75,8 +80,8 @@ function draw(){var box=$("#planBox");if(!box||!D||!D.racing)return;var P=picks(
   var btn=function(k,lab){return'<button data-plan="'+k+'" aria-pressed="'+(ST.plan==k)+'">'+lab+'</button>'};
   var pl=PLANS.filter(function(x){return x[0]==ST.plan})[0],mu=MULTIS.filter(function(x){return x[0]==ST.plan})[0];
   if(pl){var u=units(pl[3](P),n);fill=u;
-    out='<div class="pn">'+esc(pl[2])+'</div>'+(u.length?u.map(function(x){var p=x.p,amt=x.n*sz,isG=p.kind=="gem",pr=isG?p.pl:p.win;staked+=amt;
-      return'<div class="prow"><span class="pw">'+esc(p.track)+' R'+p.no+' · '+esc(p.time)+'</span><b>'+esc(p.horse)+'</b><span>'+(isG?'PLACE pl '+money(pr):'WIN '+money(pr))+'</span><span class="pa">'+money(amt)+(x.n>1?' ('+x.n+'×)':'')+' → '+money(amt*pr)+'</span></div>'}).join(""):'<div class="pn">No open races for this plan right now.</div>')}
+    out='<div class="pn">'+esc(pl[2])+'</div>'+(u.length?u.map(function(x){var p=x.p,amt=x.n*sz,isG=p.kind=="gem",gm=isG?(pl[4]||"P"):"",pr=isG?(gm=="W"?p.win:p.pl):p.win;staked+=amt;
+      return'<div class="prow"><span class="pw">'+esc(p.track)+' R'+p.no+' · '+esc(p.time)+'</span><b>'+esc(p.horse)+'</b><span>'+(!isG?'WIN '+money(pr):gm=='W'?'GEM WIN '+money(p.win):gm=='E'?'E-W '+money(p.win)+' / pl '+money(p.pl):'PLACE pl '+money(pr))+'</span>'+'<span class="pa">'+money(amt)+(x.n>1?' ('+x.n+'×)':'')+' → '+(gm=='E'?money(amt/2*p.win+amt/2*p.pl)+' win / '+money(amt/2*p.pl)+' place':money(amt*pr))+'</span></div>'   /* E-W: the bet is split half win, half place; shows what a win and a place return */}).join(""):'<div class="pn">No open races for this plan right now.</div>')}
   else if(mu){var legs=mu[3](P),o=1,c=1;legs.forEach(function(l){o*=l.win;c*=1/l.win});staked=legs.length>1?sz:0;
     out='<div class="pn">'+mu[0]+' '+esc(mu[1])+' — '+esc(mu[2])+'. One '+money(sz)+' multi on Sportsbet (not in the tally). Record: card multis 1 of 6 won on 2 Dec.</div>'
     +(legs.length>1?legs.map(function(l){return'<div class="prow"><span class="pw">'+esc(l.track)+' R'+l.no+' · '+esc(l.time)+'</span><b>'+esc(l.horse)+'</b><span>WIN '+money(l.win)+'</span></div>'}).join("")
@@ -99,7 +104,9 @@ function draw(){var box=$("#planBox");if(!box||!D||!D.racing)return;var P=picks(
 document.addEventListener("click",function(e){var b=e.target.closest("#planBox [data-plan]");if(b){ST.plan=b.dataset.plan;save();draw();return}
   if(e.target.id=="pFill"){var f=$("#planBox")._fill||[],sz=+ST.size||0,P=picks();
     P.T.concat(P.G).forEach(function(p){delete S[p.id]});                 // clear open races first
-    f.forEach(function(x){S[x.p.id]=x.n*sz;if(x.p.kind=="gem")delete G[x.p.id]});   // GEM -> Place (default)
+    var gm=(PLANS.filter(function(q){return q[0]==ST.plan})[0]||[])[4]||"P";
+    f.forEach(function(x){var amt=x.n*sz;if(x.p.kind!="gem"){S[x.p.id]=amt;return}
+      if(gm=="E"){S[x.p.id]=amt/2;G[x.p.id]="E"}else if(gm=="W"){S[x.p.id]=amt;G[x.p.id]="W"}else{S[x.p.id]=amt;delete G[x.p.id]}});   // GEM bet switch follows the plan; E-W box = half (the card doubles it each way)
     try{localStorage.setItem("dwS",JSON.stringify(S));localStorage.setItem("dwG",JSON.stringify(G))}catch(x){}
     if(window.racing)racing();if(window.homeRedraw)homeRedraw();
     if(window.toast)toast("Stakes filled: "+f.length+" bets",0)}});

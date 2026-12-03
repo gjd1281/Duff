@@ -106,7 +106,7 @@ function mv2(p){var f=p.fl;if(!f||!f[0]||!f[1])return"";var ch=(f[1]-f[0])/f[0];
 /* one pick row — used for BOTH the TOP and the GEM ("do exact for top and gem") */
 function pick2(kind,p,id,price,place,score){var cu=R[id]||"",isG=kind=="gem";
   return'<div class="pk2 '+(isG?'g2':'t2')+'">'
-  +'<div class="ph2"><span class="lb2">'+(isG?'💎 GEM · place bet':'🎯 TOP · win bet')+'</span>'+(score||'')+'</div>'
+  +'<div class="ph2"><span class="lb2">'+(isG?'\uD83D\uDC8E GEM \u00b7 '+({W:'win bet',E:'each-way'}[G[id]]||'place bet'):'\uD83C\uDFAF TOP \u00b7 win bet')+'</span>'+(score||'')+'</div>'
   +'<div class="pr2">'+silk2(p)
   +'<div class="nm2"><div class="hn2">'+E(p.horse)+'<span class="gwon" data-gid="'+id+'"'+(cu=="W"?'':' hidden')+' style="margin-left:6px;vertical-align:middle;white-space:nowrap;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;color:var(--ink);background:var(--neon);border-radius:20px;padding:3px 7px">🏆 WON</span></div>'
   +'<div class="jk2">'+(p.jk?E(p.jk):'')+(p.bar?' · B'+p.bar:'')+(p.ff?' · form '+E(p.ff):'')+slw(p)+'</div></div>'
@@ -118,7 +118,7 @@ function pick2(kind,p,id,price,place,score){var cu=R[id]||"",isG=kind=="gem";
 function slat2(r,m,lbl){var a=adj(r,m),id=m.id+"-"+r.no+(r.alt?"-a":""),g=r.gem,fl=fsort(r.flags),hf=(r.why||(g&&g.why)||fl.length)?1:0,sx=m.sigMax||15;
   var tb=badge2('GD '+a.g.toFixed(2),band2("top",a.g)),gp=g?/(\d+)\/12 points/.exec(g.why||""):null;
   var gw=g?(/\$([\d.]+)/.exec(g.price||"")||[])[1]:null,gpl=g?(/pl \$([\d.]+)/.exec(g.price||"")||[])[1]:null;
-  return'<article class="card c2"><div class="rh2"><span class="rn2">'+(lbl?E(m.track)+' · ':'')+'Race '+r.no+'</span><span class="rt2">'+E(r.time||'')+'</span></div>'
+  return'<article class="card c2"><div class="rh2"><span class="rn2">'+(lbl?E(m.track)+' · ':'')+'Race <b>'+r.no+'</b></span><span class="rt2">'+E(r.time||'')+'</span></div>'
   +pick2("top",r,id,r.price,r.pl,tb)
   +(g?pick2("gem",g,id+"-g",gw?'$'+(+gw).toFixed(2):g.price,gpl,gp?badge2(gp[1]+'/12 pts',band2("gem",+gp[1])):''):'')
   +'<div class="ch2">'+(hf?'<button class="flagbtn" data-t="'+id+'">🚩 WHY ▾</button>':'')
@@ -520,3 +520,7 @@ if(vw=="top5"){top5()}else{racing()}};
   pk.addEventListener("click",function(e){var b=e.target.closest("[data-lay]");if(!b)return;LAYOUT=b.dataset.lay;
     try{localStorage.setItem("dwLayout",LAYOUT)}catch(x){}document.documentElement.classList.toggle("lay2",LAYOUT=="new");
     mark();pk.hidden=true;if(D.racing.meetings.length){cond();racing()}})})();
+
+/* 3 Dec: GEM label on Race card 2.0 follows its BET switch (place bet / win bet / each-way) */
+document.addEventListener("click",function(e){var b=e.target.closest(".pk2 .gbt button");if(!b)return;
+  setTimeout(function(){var pk=b.closest(".pk2"),lb=pk&&pk.querySelector(".lb2"),t=b.dataset.t;if(lb)lb.textContent="\uD83D\uDC8E GEM \u00b7 "+(t=="W"?"win bet":t=="E"?"each-way":"place bet")},0)});

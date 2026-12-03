@@ -142,7 +142,9 @@ html.lay2 .cond,html.lay2 .pace,html.lay2 #stamp{display:none}
 html.lay2 #sub2{display:block;font:500 11px/1.3 Inter,sans-serif;color:var(--dim);letter-spacing:.02em;margin-top:2px}
 .c2{padding:0 0 12px}
 .c2 .rh2{display:flex;justify-content:space-between;align-items:center;padding:11px 12px 4px}
-.c2 .rn2{font:700 15px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--chalk)}
+/* 3 Dec 10:12 Gavin: "Make race number bigger" -> 26px, number in the TOP colour */
+.c2 .rn2{font:800 26px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.05em;color:var(--chalk)}
+.c2 .rn2 b{color:var(--top)}
 .c2 .rt2{font:600 12px ui-monospace,monospace;color:var(--soft)}
 .pk2{margin:8px 12px 0;padding:2px 0 2px 10px;border-left:3px solid var(--top)}
 .pk2.g2{border-left-color:var(--gem);margin-top:14px}
