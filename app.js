@@ -66,11 +66,76 @@ function fx(f,r){var s=String(f).replace(/\uFE0F/g,""),w;
 if(r&&r.why){for(w in r.why){if(s.indexOf(String(w).replace(/\uFE0F/g,""))===0)return r.why[w]}}
 for(var k in FX){if(s.indexOf(k)===0)return FX[k]}return"No note on this flag yet."}
 function chips(){var m=D.racing.meetings;$("#chips").innerHTML=m.map(function(x,i){return'<button class="chip" aria-pressed="'+(i==mi)+'" data-i="'+i+'">'+E(x.track)+'</button>'}).join("")||'<span style="color:var(--dim);font-size:13px">No meetings in data.json</span>'}
-function cond(){var m=D.racing.meetings[mi];if(!m)return;$("#cT").textContent=m.track;$("#cC").textContent=m.condition;$("#cR").textContent=m.rail;
+function cond(){var m=D.racing.meetings[mi];if(!m)return;if(window.strip2)strip2();$("#cT").textContent=m.track;$("#cC").textContent=m.condition;$("#cR").textContent=m.rail;
 var cw=(m.direction||"clockwise")=="clockwise",o=$("#mo");o.setAttribute("keyPoints",cw?"0;1":"1;0");o.parentNode.replaceChild(o.cloneNode(true),o);$("#dir").textContent=cw?"CW":"ACW";
 if(wet(m)){$("#pV").textContent="PACE LOCKED \u2014 WET";$("#pD").textContent="On-pace runners +0.30, backmarkers \u22120.30"}
 else{$("#pV").textContent="PACE LOCKED \u2014 DRY";$("#pD").textContent="Raw engine scores, no pace adjustment"}}
-function slat(r,m,lbl){var a=adj(r,m),v=rate(a.g,rough(r)?"ROUGHIE":r.bet,r),c=v.c,id=m.id+"-"+r.no+(r.alt?"-a":""),cu=R[id]||"",fl=fsort(r.flags),hf=(r.why||fl.length>=2)?1:0,tp=fl.slice(0,3),sx=m.sigMax||15;
+/* =====================================================================
+   RACE CARD 2.0 (3 Dec 2026, Gavin: "Apply all" after the mockups —
+   "Show win price and place on gem line. Also W,P,L under top. Do exact for top and gem."
+   + "Colour code when score is high or low")
+   One card per race. TOP and GEM are drawn by the SAME function (pick2) so they look
+   exactly alike: silk | number + name, jockey line | win price, place price, price move,
+   then a score badge and their own W / P / L + $ stake row.
+   - Classic layout is untouched (slat body below); the theme menu's 📐 LAYOUT switch
+     picks one, saved on the phone as "dwLayout" (default "new").
+   - Every hook the rest of the app listens to is kept: .res[data-id][data-price]
+     buttons (W/P/L taps, Home tally), input.stk (stakes), .gbt (GEM bet switch),
+     .gwon[data-gid] (🏆 WON badge), .flagbtn + #fp-<id> (Why panel), mapbox() (🗺 MAP).
+   SCORE COLOURS (display only — never changes a pick):
+     TOP GD (pace-adjusted, same number Classic shows): 8.50+ BANKER and 8.20+ HIGH = green
+       (the app's existing bands), 7.00–8.19 MID = amber, under 7.00 LOW = red.
+     GEM points out of 12 (from its why text): 8+ HIGH green, 6–7 MID amber, 5 or less LOW red.
+     Colours come from the theme: --neon good, --bulb middle, --red low.
+   ===================================================================== */
+var LAYOUT="new";try{LAYOUT=localStorage.getItem("dwLayout")||"new"}catch(e){}
+document.documentElement.classList.toggle("lay2",LAYOUT=="new");
+/* score band -> [label, css var for text, rgb var for the tint] */
+function band2(kind,v){
+  if(kind=="top")return v>=8.5?["BANKER","--neon","--neonr"]:v>=8.2?["HIGH","--neon","--neonr"]:v>=7?["MID","--bulb","--bulbr"]:["LOW","--red","--redr"];
+  return v>=8?["HIGH","--neon","--neonr"]:v>=6?["MID","--bulb","--bulbr"]:["LOW","--red","--redr"]}
+function badge2(txt,b){return'<span class="sc2" style="color:var('+b[1]+');background:rgba(var('+b[2]+'),.14);border:1px solid rgba(var('+b[2]+'),.45)">'+txt+' · '+b[0]+'</span>'}
+/* silk box: the Ladbrokes silk, or a saddle-cloth number square if there's no silk or it fails */
+function silk2(p){var no=parseInt(p.horse,10)||"",box='<span class="nb2"'+(p.silk?' style="display:none"':'')+'>'+no+'</span>';
+  if(!p.silk||String(p.silk).indexOf(SILK_HOST)!==0)return'<div class="sk2">'+box+'</div>';
+  var k=p._sk="sk"+(++SKN);
+  return'<div class="sk2"><img src="'+E(p.silk)+'" alt="'+E(p.silkc||'silk')+'" referrerpolicy="no-referrer" onerror="this.nextElementSibling.style.display=\'flex\';var s=document.querySelectorAll(\'.'+k+'\');for(var i=0;i<s.length;i++)s[i].style.display=\'inline\';this.remove()">'+box+'</div>'}
+/* price move under the price: "backed from $19" green / "drifted from $3.10" red / nothing if steady */
+function mv2(p){var f=p.fl;if(!f||!f[0]||!f[1])return"";var ch=(f[1]-f[0])/f[0];if(Math.abs(ch)<.05)return"";
+  return'<div class="mv2" style="color:var('+(ch<0?'--neon':'--red')+')">'+(ch<0?'backed':'drifted')+' from $'+(+f[0]).toFixed(2)+'</div>'}
+/* one pick row — used for BOTH the TOP and the GEM ("do exact for top and gem") */
+function pick2(kind,p,id,price,place,score){var cu=R[id]||"",isG=kind=="gem";
+  return'<div class="pk2 '+(isG?'g2':'t2')+'">'
+  +'<div class="ph2"><span class="lb2">'+(isG?'💎 GEM · place bet':'🎯 TOP · win bet')+'</span>'+(score||'')+'</div>'
+  +'<div class="pr2">'+silk2(p)
+  +'<div class="nm2"><div class="hn2">'+E(p.horse)+'<span class="gwon" data-gid="'+id+'"'+(cu=="W"?'':' hidden')+' style="margin-left:6px;vertical-align:middle;white-space:nowrap;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;color:var(--ink);background:var(--neon);border-radius:20px;padding:3px 7px">🏆 WON</span></div>'
+  +'<div class="jk2">'+(p.jk?E(p.jk):'')+(p.bar?' · B'+p.bar:'')+(p.ff?' · form '+E(p.ff):'')+slw(p)+'</div></div>'
+  +'<div class="px2"><div class="w2">'+E(price||'—')+'</div><div class="p2">'+(place?'pl $'+(+place).toFixed(2):'pl —')+'</div>'+mv2(p)+'</div></div>'
+  +'<div class="res r2" data-id="'+id+'" data-price="'+E(isG?p.price:price)+'"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button>'
+  +'<input class="stk" inputmode="decimal" placeholder="$ stake" data-id="'+id+'" value="'+(S[id]||'')+'"></div>'
+  +(isG?(function(){var t=G[id]||"P";return'<div class="gbt" data-id="'+id+'"><span>BET</span>'+[["P","Place"],["E","E-W"],["W","Win"]].map(function(o){return'<button data-t="'+o[0]+'" aria-pressed="'+(t==o[0])+'">'+o[1]+'</button>'}).join("")+(t=="E"?'<span class="gnote">stake each way</span>':'')+'</div>'})():'')
+  +'</div>'}
+function slat2(r,m,lbl){var a=adj(r,m),id=m.id+"-"+r.no+(r.alt?"-a":""),g=r.gem,fl=fsort(r.flags),hf=(r.why||(g&&g.why)||fl.length)?1:0,sx=m.sigMax||15;
+  var tb=badge2('GD '+a.g.toFixed(2),band2("top",a.g)),gp=g?/(\d+)\/12 points/.exec(g.why||""):null;
+  var gw=g?(/\$([\d.]+)/.exec(g.price||"")||[])[1]:null,gpl=g?(/pl \$([\d.]+)/.exec(g.price||"")||[])[1]:null;
+  return'<article class="card c2"><div class="rh2"><span class="rn2">'+(lbl?E(m.track)+' · ':'')+'Race '+r.no+'</span><span class="rt2">'+E(r.time||'')+'</span></div>'
+  +pick2("top",r,id,r.price,r.pl,tb)
+  +(g?pick2("gem",g,id+"-g",gw?'$'+(+gw).toFixed(2):g.price,gpl,gp?badge2(gp[1]+'/12 pts',band2("gem",+gp[1])):''):'')
+  +'<div class="ch2">'+(hf?'<button class="flagbtn" data-t="'+id+'">🚩 WHY ▾</button>':'')
+  +'<span class="tg2">'+E((r.pace||"mid").toUpperCase())+' PACE</span>'+((r.stake||r.value)?'<span class="tg2" data-emo>🧠 EDGE</span>':'')+'<span class="tg2">SIG '+(r.fc||0)+'/'+sx+'</span></div>'
+  +(hf?'<div class="flagpanel" id="fp-'+id+'" hidden style="margin:8px 12px 0;padding:9px 11px;background:rgba(0,0,0,.25);border-top:1px dashed rgba(var(--cyr),.25);font:400 12.5px/1.6 -apple-system,sans-serif;color:var(--txt2)">'
+    +(fl.length?'<div style="margin-bottom:6px">'+fl.slice(0,4).map(function(f){return'<span data-emo style="display:inline-block;margin:0 4px 4px 0;font:600 10px/1.4 ui-monospace,monospace;color:var(--cy);border:1px solid rgba(var(--cyr),.3);border-radius:20px;padding:2px 8px">'+E(f)+'</span>'}).join("")+'</div>':'')
+    +(r.why?'<div><b style="color:var(--top)">TOP</b> — '+E(String(r.why).replace(/^TOP:\s*/,''))+'</div>':'')+(g&&g.why?'<div style="margin-top:6px"><b style="color:var(--gem)">GEM</b> — '+E(String(g.why).replace(/^GEM \(PLACE\)\s*/,''))+'</div>':'')   /* drop the repeated TOP: / GEM (PLACE) label */
+    +'<div style="margin-top:6px;font:500 9.5px/1.45 ui-monospace,monospace;color:var(--dim)">Why these, in our words — not a promise they win.</div></div>':'')
+  +outl(r)+mapbox(r,m)+'</article>'}
+/* one-line meeting strip for the new layout: going chip (green Good / amber Soft / red Heavy), rail, direction, pace */
+function strip2(){var m=D.racing.meetings[mi],el=document.getElementById("mstrip");if(!el||!m)return;var c=(m.condition||""),lc=c.toLowerCase(),
+  b=lc.indexOf("heavy")>-1?["--red","--redr"]:lc.indexOf("soft")>-1?["--bulb","--bulbr"]:["--neon","--neonr"],gd=/^(\w+\s*\d*)/.exec(c);
+  el.innerHTML='<span class="sc2" style="color:var('+b[0]+');background:rgba(var('+b[1]+'),.14);border:1px solid rgba(var('+b[1]+'),.45)">'+E(gd?gd[1]:c||'—')+'</span>'
+  +(m.rail&&!/not fetched/i.test(m.rail)?'<span>Rail '+E(m.rail)+'</span>':'')
+  +'<span>'+((m.direction||"clockwise")=="clockwise"?"Clockwise":"Anticlockwise")+'</span>'
+  +'<span>'+(wet(m)?'Wet pace shift ON':'Dry · raw scores')+'</span>'}
+function slat(r,m,lbl){if(LAYOUT=="new")return slat2(r,m,lbl);var a=adj(r,m),v=rate(a.g,rough(r)?"ROUGHIE":r.bet,r),c=v.c,id=m.id+"-"+r.no+(r.alt?"-a":""),cu=R[id]||"",fl=fsort(r.flags),hf=(r.why||fl.length>=2)?1:0,tp=fl.slice(0,3),sx=m.sigMax||15;
 return'<article class="card '+c+'"><div class="row"><div class="no" style="color:var(--ink);background:var(--top);text-shadow:none;font-weight:800;box-shadow:0 0 10px rgba(var(--topr),.55);border-color:transparent">R'+r.no+'</div><div>'
 +(lbl?'<div class="meet">'+E(m.track)+'</div>':'')
 +'<div class="hn">'+sbig(r,34)+E(r.horse)+'<span class="gwon" data-gid="'+id+'"'+(cu=="W"?'':' hidden')+' style="margin-left:6px;vertical-align:middle;white-space:nowrap;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;color:var(--ink);background:var(--neon);border-radius:20px;padding:3px 7px">\uD83C\uDFC6 WON</span></div><div class="sub"><span class="pr">'+E(r.price)+'</span>'+(r.time?'<span class="tag">'+E(r.time)+'</span>':'')+'<span class="tag">TAB</span>'+((r.stake||r.value)?'<span class="tag" data-emo style="color:var(--bulb);border-color:rgba(var(--bulbr),.5)">\uD83E\uDDE0 EDGE</span>':'')+'<span class="tag">'+E((r.pace||"mid").toUpperCase())+'-PACE</span></div>'
@@ -192,7 +257,7 @@ $("#rb").onclick=function(e){
 var fb=e.target.closest(".flagbtn");
 var mpb=e.target.closest(".mapbtn");   /* 🗺 MAP open / close */
 if(mpb){var mpp=document.getElementById(mpb.getAttribute("data-t"));if(mpp){var mpo=mpp.hidden;mpp.hidden=!mpo;mpb.innerHTML=mpo?"\uD83D\uDDFA MAP \u25B4":"\uD83D\uDDFA MAP \u25BE"}return}
-if(fb){var pnl=document.getElementById("fp-"+fb.getAttribute("data-t"));if(pnl){var was=pnl.hidden;pnl.hidden=!was;fb.innerHTML=was?"\uD83D\uDEA9 FLAGS \u25B4":"\uD83D\uDEA9 FLAGS \u25BE"}return}
+if(fb){var pnl=document.getElementById("fp-"+fb.getAttribute("data-t"));if(pnl){var was=pnl.hidden;pnl.hidden=!was;fb.innerHTML=fb.innerHTML.replace(was?"\u25BE":"\u25B4",was?"\u25B4":"\u25BE")   /* flip the arrow only, so WHY (new card) and FLAGS (classic) keep their own words */}return}
 var b=e.target.closest(".res button");if(!b)return;var wrap=b.parentNode,id=wrap.dataset.id,v=b.dataset.v;
 if(R[id]==v){delete R[id];b.classList.remove("on")}else{R[id]=v;wrap.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
 var pr=num(wrap.dataset.price);
@@ -204,6 +269,9 @@ $("#rst").onclick=function(){R={};sv();racing();strike()};
 [["#mR",1],["#mN",0]].forEach(function(p){$(p[0]).onclick=function(){$("#mR").setAttribute("aria-selected",!!p[1]);$("#mN").setAttribute("aria-selected",!p[1]);$("#pR").hidden=!p[1];$("#pN").hidden=!!p[1];$("#sb").hidden=!p[1];scrollTo(0,0)}});
 fetch("data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d}).catch(function(){$("#bn").hidden=false;$("#bn").textContent="data.json didn\u2019t load."}).then(function(){
 $("#stamp").innerHTML=E(D.meta.engine||"TIGER v12")+"<br>"+E(D.meta.generated||"");
+/* Race card 2.0 header line (3 Dec): "Thu 3 Dec · card 8:13am" under the logo, replaces the long stamp */
+(function(){var g=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(D.meta.generated||""),el=document.getElementById("sub2");if(!el||!g)return;
+  var dt=new Date(+g[1],+g[2]-1,+g[3]),h=+g[4];el.textContent=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()]+" "+(+g[3])+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+g[2]-1]+" \u00b7 card "+((h%12)||12)+":"+g[5]+(h<12?"am":"pm")})();
 if(D.meta.sample){$("#bn").hidden=false;$("#bn").textContent=D.meta.label||"Sample card"}
 fold();ld();chips();cond();racing();nrl();strike();if(window.homeInit)homeInit()});  /* homeInit: Home tab (home.js) */
 /* ---- FOLD ----
@@ -344,9 +412,10 @@ if(vw=="top5"){top5()}else{racing()}};
    Choice is remembered on this phone ("dwTheme"); an old "dwMode"=day choice carries
    over; a first visit follows the phone's own light/dark setting. */
 (function(){
+  /* 3 Dec defect fix: Day's invert also flipped the jockey silk pictures (img[src*=pricekinetics]) — they are in the flip-back list now */
   var css=document.createElement("style");
   css.textContent="html.day{filter:invert(1) hue-rotate(180deg);background:#fff}"
-    +"html.day .em,html.day #dwBar,html.day #dnBtn,html.day #thPick,html.day [data-emo],html.day #silkBg{filter:invert(1) hue-rotate(180deg)}";
+    +"html.day .em,html.day #dwBar,html.day #dnBtn,html.day #thPick,html.day [data-emo],html.day #silkBg,html.day img[src*=pricekinetics]{filter:invert(1) hue-rotate(180deg)}";
   document.head.appendChild(css);
   var T=[["night","\uD83C\uDF19","Night"],["day","\u2600\uFE0F","Day"],["fluro","\u26A1","Fluro"],["turf","\uD83C\uDFC7","Turf"],["maroon","\uD83C\uDFC9","Maroon"]];
   var BG={night:"#04120E",day:"#FFFFFF",fluro:"#000000",turf:"#05180B",maroon:"#170409"};
@@ -440,3 +509,14 @@ if(vw=="top5"){top5()}else{racing()}};
   op(so||SILK_OP*100);
   sl.addEventListener("input",function(){op(sl.value)});
 })();
+/* ---- 📐 LAYOUT SWITCH (3 Dec, Race card 2.0) ----
+   New = Race card 2.0 (default), Classic = the card as it was. Saved as "dwLayout".
+   Switching redraws the Racing tab straight away; nothing else changes. */
+(function(){var pk=document.getElementById("thPick");if(!pk)return;
+  pk.insertAdjacentHTML("beforeend",'<div style="margin:6px 2px 0;font:700 10px/1.6 ui-monospace,monospace;letter-spacing:.12em;color:var(--dim)">\uD83D\uDCD0 LAYOUT</div>'
+    +'<button data-lay="new"><span>\u2728</span>New card</button><button data-lay="classic"><span>\uD83D\uDCDC</span>Classic</button>');
+  function mark(){pk.querySelectorAll("[data-lay]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lay==LAYOUT)})}
+  mark();
+  pk.addEventListener("click",function(e){var b=e.target.closest("[data-lay]");if(!b)return;LAYOUT=b.dataset.lay;
+    try{localStorage.setItem("dwLayout",LAYOUT)}catch(x){}document.documentElement.classList.toggle("lay2",LAYOUT=="new");
+    mark();pk.hidden=true;if(D.racing.meetings.length){cond();racing()}})})();

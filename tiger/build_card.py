@@ -157,7 +157,11 @@ for m in card:
         races_json.append({'no': R['no'], 'time': time, 'horse': '%d. %s' % (top['no'], top['name']),
                            'price': money(top['sr']['win']), 'gd': round(6 + 5 * top['p'], 2),
                            'pace': 'on' if (top['aes_rank'] or 9) <= max(1, nrun // 3) else ('back' if (top['aes_rank'] or 0) > nrun - nrun // 3 else 'mid'),
-                           'fc': len(sig), 'flags': [], 'value': edge, 'stake': edge, 'why': why, 'gem': gem})
+                           'fc': len(sig), 'flags': [], 'value': edge, 'stake': edge, 'why': why, 'gem': gem,
+                           # race.pl = the TOP's Sportsbet fixed PLACE price (3 Dec, Gavin "Apply all" on
+                           # Race card 2.0: show win AND place for TOP like the GEM). Display only; None
+                           # when Sportsbet has no place market (4 or fewer runners).
+                           'pl': top['sr'].get('place')})
         tops.append((top['blend'], R['no'], top))
         we = R.get('wet_edge')
         summary.append('%s R%d %s %s%s · GEM %s %s (%d/12)%s · pulled %s' % (

@@ -39,6 +39,7 @@ for m in d['racing']['meetings']:
         r['flags'] = [f for f in r.get('flags', []) if not (re.match(r'^(📉|📈|🔴|🟢)', f) and ('FIRMED' in f or 'DRIFTED' in f))]  # drop old price-move tags only
         if emo: r['flags'].insert(0, f'{emo} {tag} ${old:.2f}→${new:.2f}')
         r['price'] = f'${new:.2f}'
+        r['pl'] = x.get('place')   # TOP place price too (3 Dec, Race card 2.0); None = no place market
         r['why'] = re.sub(r' Price update [^.]*\.$', '', r['why']) + f' Price update {STAMP}: card ${old:.2f} → ${new:.2f} ({tag.lower()}).'
         report.append(f"{m['id']} R{r['no']} TOP {r['horse']} ${old:.2f}→${new:.2f} {tag}")
         # GEM (place bet: track the win price move, show both)

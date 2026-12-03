@@ -219,6 +219,7 @@ function newDay(){var day=String(D.meta.generated||"").slice(0,10),was="";try{wa
   (D.racing.meetings||[]).forEach(function(m){(m.races||[]).forEach(function(r){[m.id+"-"+r.no,m.id+"-"+r.no+"-g"].forEach(function(id){
     if(R[id]){R[tag+id]=R[id];delete R[id];n++}if(S[id])delete S[id];if(G[id])delete G[id];if(A[id])delete A[id]})})});
   try{localStorage.setItem("dwDay",day);localStorage.setItem("dwS",JSON.stringify(S));localStorage.setItem("dwG",JSON.stringify(G))}catch(e){}sv();svA();return n}
+window.homeRedraw=function(){home()};   /* 3 Dec: lets plan.js (Bet plan) refresh the Home tally after Fill stakes */
 window.homeInit=function(){var moved=newDay();if(autofill()||moved){racing();strike()}mode("H");
   setInterval(function(){var cb=$("#cpBox");if(!$("#pH").hidden&&!(cb&&!cb.hidden))home()},30000)};   // countdowns tick every 30 s — paused while the copied-results box is open (Tester 2 Dec: the redraw hid it)
 window.homeRender=home;
@@ -236,7 +237,7 @@ window.homeRender=home;
    It won't reload while you're typing a stake. Reload goes to a NEW address (?v=…), which
    forces iOS to fetch fresh files.
    RULE: bump APP_V here, "v" in version.json and the ?v= tags in index.html together. */
-var APP_V="20261203e",DTAG=null;
+var APP_V="20261203f",DTAG=null;
 function tag(){return fetch("data.json?t="+Date.now(),{method:"HEAD",cache:"no-store"}).then(function(r){
   return r.ok?(r.headers.get("ETag")||r.headers.get("Last-Modified")||""):null}).catch(function(){return null})}
 tag().then(function(t){DTAG=t});                                 // baseline = the data.json this page loaded

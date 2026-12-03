@@ -131,3 +131,62 @@ html[data-theme=maroon]{--neon2:#D9A63A;--void:#170409;--deep:#22060D;--panel:#3
 .qp .pr{font-size:12px}
 .qi{display:inline-block;width:20px}
 .qw{font:600 11px/1.5 ui-monospace,monospace;color:var(--soft)}
+/* =====================================================================
+   RACE CARD 2.0 (3 Dec 2026) — html.lay2 is set when the 📐 LAYOUT switch is on "New".
+   Classic styles above are untouched. All colours come from the theme variables, so every
+   theme (Night/Day/Fluro/Turf/Maroon) and the champion silks keep working.
+   ===================================================================== */
+#mstrip,#sub2{display:none}
+html.lay2 #mstrip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 12px;font:500 12px/1.4 Inter,sans-serif;color:var(--soft)}
+html.lay2 .cond,html.lay2 .pace,html.lay2 #stamp{display:none}
+html.lay2 #sub2{display:block;font:500 11px/1.3 Inter,sans-serif;color:var(--dim);letter-spacing:.02em;margin-top:2px}
+.c2{padding:0 0 12px}
+.c2 .rh2{display:flex;justify-content:space-between;align-items:center;padding:11px 12px 4px}
+.c2 .rn2{font:700 15px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--chalk)}
+.c2 .rt2{font:600 12px ui-monospace,monospace;color:var(--soft)}
+.pk2{margin:8px 12px 0;padding:2px 0 2px 10px;border-left:3px solid var(--top)}
+.pk2.g2{border-left-color:var(--gem);margin-top:14px}
+.ph2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.lb2{font:800 10.5px/1 ui-monospace,monospace;letter-spacing:.06em;color:var(--top)}
+.g2 .lb2{color:var(--gem)}
+.sc2{display:inline-block;font:700 11px/1 ui-monospace,monospace;letter-spacing:.04em;padding:5px 8px;border-radius:9px;white-space:nowrap}
+.pr2{display:flex;gap:10px;align-items:center}
+.sk2{width:46px;height:46px;flex:none}
+.sk2 img{width:46px;height:46px;border-radius:6px;display:block}
+.nb2{display:flex;width:46px;height:46px;border-radius:8px;align-items:center;justify-content:center;font:800 20px "Barlow Condensed",sans-serif;color:var(--chalk);border:1px solid var(--line);background:rgba(var(--cyr),.06)}
+.nm2{flex:1;min-width:0}
+.hn2{font:700 18px/1.15 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--chalk)}
+.g2 .hn2{font-size:17px}
+.jk2{font:500 11.5px/1.35 Inter,sans-serif;color:var(--soft);margin-top:2px}
+.px2{text-align:right;flex:none}
+.w2{font:700 19px/1.1 "Barlow Condensed",sans-serif;color:var(--chalk)}
+.p2{font:600 12px/1.3 ui-monospace,monospace;color:var(--soft)}
+.mv2{font:600 10.5px/1.3 ui-monospace,monospace}
+.res.r2{padding:0;margin-top:9px;gap:6px}
+.res.r2 button{flex:1;padding:9px 0;font-size:13px}
+.res.r2 .stk{flex:1.5;min-width:0;background:transparent;border:1px solid var(--line);border-radius:7px;color:var(--chalk);font:600 13px ui-monospace,monospace;padding:6px 8px}
+.pk2 .gbt{margin-top:6px}
+.ch2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 12px 0}
+.ch2 .flagbtn{background:var(--cy);border:0;color:var(--ink);font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;border-radius:20px;padding:7px 11px;cursor:pointer}
+.tg2{font:600 10px/1 ui-monospace,monospace;letter-spacing:.05em;color:var(--soft);border:1px solid var(--line);border-radius:20px;padding:6px 9px}
+.c2 .mapbtn{margin-top:8px}
+/* ---- BET PLAN (plan.js, 3 Dec) — Home tab box ---- */
+.plan{padding:12px 13px}
+.plan .ph{font:800 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:var(--bulb);margin-bottom:10px}
+.plan .pin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.plan .pin label{font:600 11px ui-monospace,monospace;color:var(--soft)}
+.plan .pin input{width:58px;margin-left:4px;background:transparent;border:1px solid var(--line);border-radius:7px;color:var(--chalk);font:700 14px ui-monospace,monospace;padding:6px 7px}
+.plan .pgrp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.plan .pgrp>span{width:100%;font:700 9.5px/1 ui-monospace,monospace;letter-spacing:.12em;color:var(--dim)}
+.plan .pgrp button{background:var(--void);border:1px solid var(--line);border-radius:18px;padding:7px 11px;color:var(--txt2);font:700 11.5px "Barlow Condensed",sans-serif;letter-spacing:.06em}
+.plan .pgrp button[aria-pressed=true]{background:var(--bulb);color:var(--void);border-color:var(--bulb)}
+.plan .pn{font:500 11.5px/1.45 Inter,sans-serif;color:var(--soft);margin:6px 0}
+.plan .prow{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:7px 0;border-top:1px dashed var(--line);font:500 12.5px/1.35 Inter,sans-serif;color:var(--txt2)}
+.plan .prow .pw{width:100%;font:600 10.5px ui-monospace,monospace;color:var(--dim)}
+.plan .prow b{color:var(--chalk)}
+.plan .prow .pa{margin-left:auto;font:700 12px ui-monospace,monospace;color:var(--neon)}
+.plan .prow.tot{border-top:1px solid var(--line);justify-content:space-between}
+.plan .pfill{width:100%;margin-top:8px;background:var(--neon);color:var(--void);border:0;border-radius:10px;padding:11px;font:800 13px "Barlow Condensed",sans-serif;letter-spacing:.12em}
+/* 3 Dec test fix: the short card line gets its own row under the logo, clear of the round theme button */
+html.lay2 .br{flex-wrap:wrap}
+html.lay2 #sub2{flex-basis:100%;order:3;padding-right:52px}
