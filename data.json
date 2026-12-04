@@ -1,11 +1,11 @@
 {
  "meta": {
   "engine": "TIGER v14 locked (metro set at metro tracks, country set elsewhere) + GEM rev 26 Nov + MULTI",
-  "generated": "2026-12-04 07:27 AEST",
-  "k_full": 1.3391169219055334,
-  "label": "Fri 4 Dec 2026 — Randwick Kensington, Mornington, Mudgee, Canberra",
-  "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at Randwick Kensington; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Mornington, Mudgee, Canberra. K set so top-rated averages 30% (K 1.34). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.",
-  "map_pulled": "2026-12-04 07:30 AEST (R&S speed map)"
+  "generated": "2026-12-04 18:01 AEST",
+  "k_full": 1.319434306214354,
+  "label": "Fri 4 Dec 2026 — Randwick Kensington, Mornington, Mudgee, Canberra, Cranbourne, Sunshine Coast",
+  "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at Randwick Kensington; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Mornington, Mudgee, Canberra. K set so top-rated averages 30% (K 1.34). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet. Added Cranbourne, Sunshine Coast (18:01 AEST): K 1.32 on these meetings only; COMBINED multi left as shipped. Soft 7+ meetings carry a 🌧️ Wet Edge shadow (no stake) in the TOP why.",
+  "map_pulled": "2026-12-04 18:03 AEST (R&S speed map)"
  },
  "racing": {
   "meetings": [
@@ -54,7 +54,38 @@
        2.8,
        "7:30"
       ],
-      "map": [[6,"Esteemed",16.0,17.0],[7,"Jungle Green",16.0,18.0],[1,"Bella Tatiana",null,null],[3,"Lady Grey",null,null],[5,"Sierra Echo",null,null]],
+      "map": [
+       [
+        6,
+        "Esteemed",
+        16.0,
+        17.0
+       ],
+       [
+        7,
+        "Jungle Green",
+        16.0,
+        18.0
+       ],
+       [
+        1,
+        "Bella Tatiana",
+        null,
+        null
+       ],
+       [
+        3,
+        "Lady Grey",
+        null,
+        null
+       ],
+       [
+        5,
+        "Sierra Echo",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4Nzc4/bella-tatiana_64x64.png",
       "silkc": "WHITE, ORANGE DIAMOND, BLACK SLEEVES, ORANGE CAP"
      },
@@ -95,7 +126,62 @@
        2.5,
        "7:30"
       ],
-      "map": [[6,"Miss Emma",17.4,17.9],[5,"Prince Harrison",17.0,18.0],[7,"Rach",16.8,17.6],[4,"November Air",16.7,17.3],[2,"Chemtrail",16.6,18.1],[3,"Ascot Green",16.5,17.9],[1,"Atmospheric Rock",16.3,18.2],[8,"Manwari",16.2,17.7],[9,"Can Expect Greater",15.8,18.3]],
+      "map": [
+       [
+        6,
+        "Miss Emma",
+        17.4,
+        17.9
+       ],
+       [
+        5,
+        "Prince Harrison",
+        17.0,
+        18.0
+       ],
+       [
+        7,
+        "Rach",
+        16.8,
+        17.6
+       ],
+       [
+        4,
+        "November Air",
+        16.7,
+        17.3
+       ],
+       [
+        2,
+        "Chemtrail",
+        16.6,
+        18.1
+       ],
+       [
+        3,
+        "Ascot Green",
+        16.5,
+        17.9
+       ],
+       [
+        1,
+        "Atmospheric Rock",
+        16.3,
+        18.2
+       ],
+       [
+        8,
+        "Manwari",
+        16.2,
+        17.7
+       ],
+       [
+        9,
+        "Can Expect Greater",
+        15.8,
+        18.3
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4Nzc5/chemtrail_64x64.png",
       "silkc": "NAVY BLUE, MAROON SPOTS, PURPLE SLEEVES, MAROON CAP"
      },
@@ -136,7 +222,62 @@
        3.5,
        "7:29"
       ],
-      "map": [[6,"Okami Star",16.6,17.5],[1,"Humanity",16.3,17.5],[4,"Cash Me",16.1,16.9],[5,"Marsabit",16.0,17.6],[7,"Prince Is Game",15.9,17.2],[2,"Pride Of Jezza",15.6,16.9],[3,"Rose Water",15.5,17.0],[9,"Ulysses Blue",15.4,17.1],[8,"Moana Gold",15.0,16.9]],
+      "map": [
+       [
+        6,
+        "Okami Star",
+        16.6,
+        17.5
+       ],
+       [
+        1,
+        "Humanity",
+        16.3,
+        17.5
+       ],
+       [
+        4,
+        "Cash Me",
+        16.1,
+        16.9
+       ],
+       [
+        5,
+        "Marsabit",
+        16.0,
+        17.6
+       ],
+       [
+        7,
+        "Prince Is Game",
+        15.9,
+        17.2
+       ],
+       [
+        2,
+        "Pride Of Jezza",
+        15.6,
+        16.9
+       ],
+       [
+        3,
+        "Rose Water",
+        15.5,
+        17.0
+       ],
+       [
+        9,
+        "Ulysses Blue",
+        15.4,
+        17.1
+       ],
+       [
+        8,
+        "Moana Gold",
+        15.0,
+        16.9
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4Nzc0/rose-water_64x64.png",
       "silkc": "WHITE, DYNAMIC SYNDICATIONS LOGO, RED CAP"
      },
@@ -177,7 +318,44 @@
        3.2,
        "7:30"
       ],
-      "map": [[10,"Luna Angel",17.3,17.2],[4,"Crimson Wings",16.6,17.7],[1,"Erin Jo",16.4,17.9],[7,"Up To Mischief",16.1,18.1],[9,"Jabal Shada",16.0,17.0],[8,"Stunning Future",15.7,17.9]],
+      "map": [
+       [
+        10,
+        "Luna Angel",
+        17.3,
+        17.2
+       ],
+       [
+        4,
+        "Crimson Wings",
+        16.6,
+        17.7
+       ],
+       [
+        1,
+        "Erin Jo",
+        16.4,
+        17.9
+       ],
+       [
+        7,
+        "Up To Mischief",
+        16.1,
+        18.1
+       ],
+       [
+        9,
+        "Jabal Shada",
+        16.0,
+        17.0
+       ],
+       [
+        8,
+        "Stunning Future",
+        15.7,
+        17.9
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4Nzc1/jabal-shada_64x64.png",
       "silkc": "ROYAL BLUE"
      },
@@ -218,7 +396,56 @@
        2.5,
        "7:29"
       ],
-      "map": [[8,"Big Tiger",17.0,17.0],[1,"Cashout",16.7,17.8],[6,"Earl Of Bantry",16.7,17.6],[3,"Seven's",16.5,17.2],[5,"Bryant",16.4,17.7],[4,"Hellbent On You",16.2,17.9],[10,"Menthon",15.5,17.2],[7,"Pasadena",15.3,17.8]],
+      "map": [
+       [
+        8,
+        "Big Tiger",
+        17.0,
+        17.0
+       ],
+       [
+        1,
+        "Cashout",
+        16.7,
+        17.8
+       ],
+       [
+        6,
+        "Earl Of Bantry",
+        16.7,
+        17.6
+       ],
+       [
+        3,
+        "Seven's",
+        16.5,
+        17.2
+       ],
+       [
+        5,
+        "Bryant",
+        16.4,
+        17.7
+       ],
+       [
+        4,
+        "Hellbent On You",
+        16.2,
+        17.9
+       ],
+       [
+        10,
+        "Menthon",
+        15.5,
+        17.2
+       ],
+       [
+        7,
+        "Pasadena",
+        15.3,
+        17.8
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4Nzc2/cashout_64x64.png",
       "silkc": "NAVY AND WHITE HALVES, NAVY CAP"
      },
@@ -259,7 +486,65 @@
        4.5,
        "7:30"
       ],
-      "map": [[3,"Airworthy",17.3,17.5],[1,"Peace Bird",17.0,17.6],[6,"Events",16.8,17.8],[11,"Royal Corporal",16.6,18.0,"em"],[13,"Divine Secrets",16.4,18.0,"em"],[7,"Diacon",16.2,18.1],[14,"Merini",16.2,17.8,"em"],[5,"She's My Ex",16.0,17.7],[8,"Hidden Star",15.8,18.3]],
+      "map": [
+       [
+        3,
+        "Airworthy",
+        17.3,
+        17.5
+       ],
+       [
+        1,
+        "Peace Bird",
+        17.0,
+        17.6
+       ],
+       [
+        6,
+        "Events",
+        16.8,
+        17.8
+       ],
+       [
+        11,
+        "Royal Corporal",
+        16.6,
+        18.0,
+        "em"
+       ],
+       [
+        13,
+        "Divine Secrets",
+        16.4,
+        18.0,
+        "em"
+       ],
+       [
+        7,
+        "Diacon",
+        16.2,
+        18.1
+       ],
+       [
+        14,
+        "Merini",
+        16.2,
+        17.8,
+        "em"
+       ],
+       [
+        5,
+        "She's My Ex",
+        16.0,
+        17.7
+       ],
+       [
+        8,
+        "Hidden Star",
+        15.8,
+        18.3
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4Nzc3/events_64x64.png",
       "silkc": "ROYAL BLUE"
      }
@@ -330,7 +615,62 @@
        1.85,
        "7:30"
       ],
-      "map": [[2,"Dancell",16.0,17.0],[4,"Idmiston",16.0,17.0],[7,"Queen's English",16.0,17.7],[9,"Wolfmaama",16.0,18.0],[1,"Albina",null,null],[3,"Hanna's List",null,null],[5,"Kirkabetta",null,null],[6,"Pointy",null,null],[8,"Thunder Dragon",null,null]],
+      "map": [
+       [
+        2,
+        "Dancell",
+        16.0,
+        17.0
+       ],
+       [
+        4,
+        "Idmiston",
+        16.0,
+        17.0
+       ],
+       [
+        7,
+        "Queen's English",
+        16.0,
+        17.7
+       ],
+       [
+        9,
+        "Wolfmaama",
+        16.0,
+        18.0
+       ],
+       [
+        1,
+        "Albina",
+        null,
+        null
+       ],
+       [
+        3,
+        "Hanna's List",
+        null,
+        null
+       ],
+       [
+        5,
+        "Kirkabetta",
+        null,
+        null
+       ],
+       [
+        6,
+        "Pointy",
+        null,
+        null
+       ],
+       [
+        8,
+        "Thunder Dragon",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODcw/idmiston_64x64.png",
       "silkc": "ROYAL BLUE, LIGHT BLUE HALVES, HALVED SLEEVES, LIGHT BLUE CAP"
      },
@@ -370,7 +710,56 @@
        3.1,
        "7:30"
       ],
-      "map": [[7,"Baltic",16.4,17.0],[10,"Haruhi",15.2,17.5],[1,"Time Poor",null,null],[3,"Excelamidas",null,null],[5,"Wewillsee",null,null],[6,"Winner Dragon",null,null],[8,"Leelamon",null,null],[9,"Aerial Icon",null,null]],
+      "map": [
+       [
+        7,
+        "Baltic",
+        16.4,
+        17.0
+       ],
+       [
+        10,
+        "Haruhi",
+        15.2,
+        17.5
+       ],
+       [
+        1,
+        "Time Poor",
+        null,
+        null
+       ],
+       [
+        3,
+        "Excelamidas",
+        null,
+        null
+       ],
+       [
+        5,
+        "Wewillsee",
+        null,
+        null
+       ],
+       [
+        6,
+        "Winner Dragon",
+        null,
+        null
+       ],
+       [
+        8,
+        "Leelamon",
+        null,
+        null
+       ],
+       [
+        9,
+        "Aerial Icon",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODcx/wewillsee_64x64.png",
       "silkc": "GREEN, WHITE SASH AND CAP"
      },
@@ -411,7 +800,68 @@
        1.3,
        "7:30"
       ],
-      "map": [[1,"Barossa Bourbon",16.0,16.0],[3,"Golden Mask",16.0,16.0],[5,"Propellant",16.0,15.0],[6,"Thommo",16.0,17.0],[8,"Crush Puppy",15.7,16.8],[2,"French Gift",15.6,16.6],[4,"Dissident Woods",15.2,16.1],[7,"Weeping Wonder",null,null],[9,"Diamond Dawn",null,null],[10,"Runaway Rose",null,null]],
+      "map": [
+       [
+        1,
+        "Barossa Bourbon",
+        16.0,
+        16.0
+       ],
+       [
+        3,
+        "Golden Mask",
+        16.0,
+        16.0
+       ],
+       [
+        5,
+        "Propellant",
+        16.0,
+        15.0
+       ],
+       [
+        6,
+        "Thommo",
+        16.0,
+        17.0
+       ],
+       [
+        8,
+        "Crush Puppy",
+        15.7,
+        16.8
+       ],
+       [
+        2,
+        "French Gift",
+        15.6,
+        16.6
+       ],
+       [
+        4,
+        "Dissident Woods",
+        15.2,
+        16.1
+       ],
+       [
+        7,
+        "Weeping Wonder",
+        null,
+        null
+       ],
+       [
+        9,
+        "Diamond Dawn",
+        null,
+        null
+       ],
+       [
+        10,
+        "Runaway Rose",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODcy/weeping-wonder_64x64.png",
       "silkc": "LIME AND ROYAL BLUE CHECKS, LIME SLEEVES AND CAP"
      },
@@ -452,7 +902,50 @@
        2.45,
        "7:30"
       ],
-      "map": [[12,"Velocite Belle",16.6,17.2],[2,"Fanfire",16.4,16.5],[4,"Mumbai Maharani",16.2,17.3],[7,"Marbles",15.8,16.9],[1,"Atlantic Dancer",null,null],[6,"Hattitude",null,null],[8,"Native Grace",null,null]],
+      "map": [
+       [
+        12,
+        "Velocite Belle",
+        16.6,
+        17.2
+       ],
+       [
+        2,
+        "Fanfire",
+        16.4,
+        16.5
+       ],
+       [
+        4,
+        "Mumbai Maharani",
+        16.2,
+        17.3
+       ],
+       [
+        7,
+        "Marbles",
+        15.8,
+        16.9
+       ],
+       [
+        1,
+        "Atlantic Dancer",
+        null,
+        null
+       ],
+       [
+        6,
+        "Hattitude",
+        null,
+        null
+       ],
+       [
+        8,
+        "Native Grace",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODcz/mumbai-maharani_64x64.png",
       "silkc": "BROWN, WHITE CROSSED SASHES, STRIPED SLEEVES AND CAP"
      },
@@ -493,7 +986,56 @@
        2.1,
        "7:30"
       ],
-      "map": [[10,"Idling Behind",15.8,17.4],[9,"Soul Mistress",15.4,17.4],[4,"Wolves' Den",15.2,15.6],[1,"Cushioned",15.1,16.9],[6,"Parera",15.0,16.0],[2,"Helioson",14.5,17.3],[8,"Hexed",14.0,17.0],[7,"Snakeinthegrass",null,null]],
+      "map": [
+       [
+        10,
+        "Idling Behind",
+        15.8,
+        17.4
+       ],
+       [
+        9,
+        "Soul Mistress",
+        15.4,
+        17.4
+       ],
+       [
+        4,
+        "Wolves' Den",
+        15.2,
+        15.6
+       ],
+       [
+        1,
+        "Cushioned",
+        15.1,
+        16.9
+       ],
+       [
+        6,
+        "Parera",
+        15.0,
+        16.0
+       ],
+       [
+        2,
+        "Helioson",
+        14.5,
+        17.3
+       ],
+       [
+        8,
+        "Hexed",
+        14.0,
+        17.0
+       ],
+       [
+        7,
+        "Snakeinthegrass",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODc0/cushioned_64x64.png",
       "silkc": "ROYAL BLUE"
      },
@@ -534,7 +1076,68 @@
        3.2,
        "7:30"
       ],
-      "map": [[2,"Aubaine",17.0,17.4],[3,"Diamanda",16.7,16.9],[1,"Surperb Frost",16.2,17.5],[7,"Sheanadh",16.0,16.9],[9,"Shrewsbury Road",15.8,17.4],[10,"Lottaroc",15.8,16.3],[12,"Mrs Gossip",15.6,16.6],[11,"Sabeeria",15.3,17.4],[4,"Korobeiniki",15.2,17.3],[8,"Fullproof",null,null]],
+      "map": [
+       [
+        2,
+        "Aubaine",
+        17.0,
+        17.4
+       ],
+       [
+        3,
+        "Diamanda",
+        16.7,
+        16.9
+       ],
+       [
+        1,
+        "Surperb Frost",
+        16.2,
+        17.5
+       ],
+       [
+        7,
+        "Sheanadh",
+        16.0,
+        16.9
+       ],
+       [
+        9,
+        "Shrewsbury Road",
+        15.8,
+        17.4
+       ],
+       [
+        10,
+        "Lottaroc",
+        15.8,
+        16.3
+       ],
+       [
+        12,
+        "Mrs Gossip",
+        15.6,
+        16.6
+       ],
+       [
+        11,
+        "Sabeeria",
+        15.3,
+        17.4
+       ],
+       [
+        4,
+        "Korobeiniki",
+        15.2,
+        17.3
+       ],
+       [
+        8,
+        "Fullproof",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODc1/surperb-frost_64x64.png",
       "silkc": "RED, ROYAL BLUE SPOT, HALVED SLEEVES, WHITE POM POM"
      },
@@ -575,7 +1178,58 @@
        3.2,
        "7:30"
       ],
-      "map": [[5,"Stolen Art",17.1,17.8],[1,"Marilyn's Edge",16.9,16.8],[11,"Salarae",16.5,17.4],[9,"The Birthday Party",16.4,17.0],[17,"Ravens Bay",16.4,17.4,"em"],[8,"Pinot For Mike",16.3,17.9],[13,"Every Little Thing",16.1,17.2],[15,"Pure Silk",16.1,17.0,"em"]],
+      "map": [
+       [
+        5,
+        "Stolen Art",
+        17.1,
+        17.8
+       ],
+       [
+        1,
+        "Marilyn's Edge",
+        16.9,
+        16.8
+       ],
+       [
+        11,
+        "Salarae",
+        16.5,
+        17.4
+       ],
+       [
+        9,
+        "The Birthday Party",
+        16.4,
+        17.0
+       ],
+       [
+        17,
+        "Ravens Bay",
+        16.4,
+        17.4,
+        "em"
+       ],
+       [
+        8,
+        "Pinot For Mike",
+        16.3,
+        17.9
+       ],
+       [
+        13,
+        "Every Little Thing",
+        16.1,
+        17.2
+       ],
+       [
+        15,
+        "Pure Silk",
+        16.1,
+        17.0,
+        "em"
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODc2/pinot-for-mike_64x64.png",
       "silkc": "BLACK, GREY WOLF MOTIF AND SLEEVES, BLACK CAP"
      },
@@ -616,7 +1270,62 @@
        4.6,
        "7:30"
       ],
-      "map": [[8,"Simply Luscious",17.3,17.8],[12,"Neotropical",16.9,17.5],[3,"Ilovediamonds",16.8,17.7],[5,"Tower Bridge",16.6,18.1],[11,"Mystic River Queen",16.6,17.2],[4,"Mad About Magnus",16.5,18.0],[6,"Eternal Darkness",16.5,17.9],[9,"Stahnado",16.3,18.1],[7,"Quickaz",null,null]],
+      "map": [
+       [
+        8,
+        "Simply Luscious",
+        17.3,
+        17.8
+       ],
+       [
+        12,
+        "Neotropical",
+        16.9,
+        17.5
+       ],
+       [
+        3,
+        "Ilovediamonds",
+        16.8,
+        17.7
+       ],
+       [
+        5,
+        "Tower Bridge",
+        16.6,
+        18.1
+       ],
+       [
+        11,
+        "Mystic River Queen",
+        16.6,
+        17.2
+       ],
+       [
+        4,
+        "Mad About Magnus",
+        16.5,
+        18.0
+       ],
+       [
+        6,
+        "Eternal Darkness",
+        16.5,
+        17.9
+       ],
+       [
+        9,
+        "Stahnado",
+        16.3,
+        18.1
+       ],
+       [
+        7,
+        "Quickaz",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODc3/mystic-river-queen_64x64.png",
       "silkc": "NAVY BLUE, GOLD MAP OF KING ISLAND, COLLAR AND CAP"
      }
@@ -687,7 +1396,50 @@
        1.55,
        "7:30"
       ],
-      "map": [[6,"Honniball Drive",17.0,17.0],[5,"Syzygy Earthlight",16.5,17.0],[7,"Ravaged",16.0,18.0],[4,"Show Us Ya Texts",15.0,17.0],[1,"Gidgea Tree",null,null],[2,"Morning Call",null,null],[8,"Revi",null,null]],
+      "map": [
+       [
+        6,
+        "Honniball Drive",
+        17.0,
+        17.0
+       ],
+       [
+        5,
+        "Syzygy Earthlight",
+        16.5,
+        17.0
+       ],
+       [
+        7,
+        "Ravaged",
+        16.0,
+        18.0
+       ],
+       [
+        4,
+        "Show Us Ya Texts",
+        15.0,
+        17.0
+       ],
+       [
+        1,
+        "Gidgea Tree",
+        null,
+        null
+       ],
+       [
+        2,
+        "Morning Call",
+        null,
+        null
+       ],
+       [
+        8,
+        "Revi",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODY5/honniball-drive_64x64.png",
       "silkc": "BLACK, PINK HORSESHOES, QUARTERED CAP"
      },
@@ -728,7 +1480,50 @@
        4.0,
        "7:30"
       ],
-      "map": [[1,"Lady Tino",16.0,16.5],[8,"Gloryess",16.0,16.0],[6,"Dual Award",15.3,15.7],[4,"Sinatra",15.2,15.5],[5,"Zinotar",15.2,16.5],[2,"Will To Excel",15.0,17.5],[7,"Ichika",15.0,16.0]],
+      "map": [
+       [
+        1,
+        "Lady Tino",
+        16.0,
+        16.5
+       ],
+       [
+        8,
+        "Gloryess",
+        16.0,
+        16.0
+       ],
+       [
+        6,
+        "Dual Award",
+        15.3,
+        15.7
+       ],
+       [
+        4,
+        "Sinatra",
+        15.2,
+        15.5
+       ],
+       [
+        5,
+        "Zinotar",
+        15.2,
+        16.5
+       ],
+       [
+        2,
+        "Will To Excel",
+        15.0,
+        17.5
+       ],
+       [
+        7,
+        "Ichika",
+        15.0,
+        16.0
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODYy/lady-tino_64x64.png",
       "silkc": "WHITE, RED VEE AND DRAGON, CHEVRONS SLEEVES, RED CAP"
      },
@@ -769,7 +1564,62 @@
        2.2,
        "7:30"
       ],
-      "map": [[7,"Nanotaq",16.9,16.8],[8,"Real Magical",16.7,17.4],[2,"The Beast",16.3,17.0],[6,"Miss Maverick",16.2,17.5],[4,"Brighton Pier",16.0,17.0],[3,"Silent Uprising",15.8,16.9],[5,"Comby",15.8,17.3],[9,"Woollen",15.8,17.4],[1,"Segreto",15.0,16.0]],
+      "map": [
+       [
+        7,
+        "Nanotaq",
+        16.9,
+        16.8
+       ],
+       [
+        8,
+        "Real Magical",
+        16.7,
+        17.4
+       ],
+       [
+        2,
+        "The Beast",
+        16.3,
+        17.0
+       ],
+       [
+        6,
+        "Miss Maverick",
+        16.2,
+        17.5
+       ],
+       [
+        4,
+        "Brighton Pier",
+        16.0,
+        17.0
+       ],
+       [
+        3,
+        "Silent Uprising",
+        15.8,
+        16.9
+       ],
+       [
+        5,
+        "Comby",
+        15.8,
+        17.3
+       ],
+       [
+        9,
+        "Woollen",
+        15.8,
+        17.4
+       ],
+       [
+        1,
+        "Segreto",
+        15.0,
+        16.0
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODYz/real-magical_64x64.png",
       "silkc": "PURPLE, WHITE STARS AND SLEEVES, GOLD ARMBANDS AND CAP"
      },
@@ -810,7 +1660,62 @@
        2.35,
        "7:30"
       ],
-      "map": [[6,"Overshoot",16.8,17.2],[3,"Paper Doll",16.7,17.8],[2,"Heta",16.4,16.9],[5,"Orchid Boy",16.3,17.1],[7,"Above Board",16.3,16.5],[8,"Reine De Cristal",16.1,17.4],[9,"Dark Thinker",16.1,17.5],[1,"Audit",16.0,18.1],[4,"Kennedy Compound",15.0,18.0]],
+      "map": [
+       [
+        6,
+        "Overshoot",
+        16.8,
+        17.2
+       ],
+       [
+        3,
+        "Paper Doll",
+        16.7,
+        17.8
+       ],
+       [
+        2,
+        "Heta",
+        16.4,
+        16.9
+       ],
+       [
+        5,
+        "Orchid Boy",
+        16.3,
+        17.1
+       ],
+       [
+        7,
+        "Above Board",
+        16.3,
+        16.5
+       ],
+       [
+        8,
+        "Reine De Cristal",
+        16.1,
+        17.4
+       ],
+       [
+        9,
+        "Dark Thinker",
+        16.1,
+        17.5
+       ],
+       [
+        1,
+        "Audit",
+        16.0,
+        18.1
+       ],
+       [
+        4,
+        "Kennedy Compound",
+        15.0,
+        18.0
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODY0/kennedy-compound_64x64.png",
       "silkc": "PURPLE, YELLOW BAND, LIME SLEEVES, YELLOW CAP"
      },
@@ -851,7 +1756,50 @@
        1.8,
        "7:30"
       ],
-      "map": [[1,"Castlebar Road",18.1,17.5],[6,"Keadool",17.7,17.4],[8,"Smart And Dapper",17.5,17.5],[7,"Halo Phenomena",17.1,17.4],[4,"Shelstein",16.8,17.9],[5,"Hulu",16.3,17.2],[3,"Saratoga Power",null,null]],
+      "map": [
+       [
+        1,
+        "Castlebar Road",
+        18.1,
+        17.5
+       ],
+       [
+        6,
+        "Keadool",
+        17.7,
+        17.4
+       ],
+       [
+        8,
+        "Smart And Dapper",
+        17.5,
+        17.5
+       ],
+       [
+        7,
+        "Halo Phenomena",
+        17.1,
+        17.4
+       ],
+       [
+        4,
+        "Shelstein",
+        16.8,
+        17.9
+       ],
+       [
+        5,
+        "Hulu",
+        16.3,
+        17.2
+       ],
+       [
+        3,
+        "Saratoga Power",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODY1/shelstein_64x64.png",
       "silkc": "WHITE, DYNAMIC SYNDICATIONS LOGO, RED CAP"
      },
@@ -892,7 +1840,62 @@
        2.3,
        "7:30"
       ],
-      "map": [[6,"Big Lon",17.4,18.2],[9,"Hanuman",17.4,17.8],[8,"Fearn Trick",17.2,18.0],[7,"Yiasou",17.0,17.0],[10,"Onyspeed",17.0,18.4],[2,"Deep Snow",16.5,17.4],[5,"Lamassu",16.0,18.0],[4,"Dear My Friend",15.8,17.7],[1,"Bamboula",null,null]],
+      "map": [
+       [
+        6,
+        "Big Lon",
+        17.4,
+        18.2
+       ],
+       [
+        9,
+        "Hanuman",
+        17.4,
+        17.8
+       ],
+       [
+        8,
+        "Fearn Trick",
+        17.2,
+        18.0
+       ],
+       [
+        7,
+        "Yiasou",
+        17.0,
+        17.0
+       ],
+       [
+        10,
+        "Onyspeed",
+        17.0,
+        18.4
+       ],
+       [
+        2,
+        "Deep Snow",
+        16.5,
+        17.4
+       ],
+       [
+        5,
+        "Lamassu",
+        16.0,
+        18.0
+       ],
+       [
+        4,
+        "Dear My Friend",
+        15.8,
+        17.7
+       ],
+       [
+        1,
+        "Bamboula",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODY2/lamassu_64x64.png",
       "silkc": "RED WITH BLACK DIAMOND, BLACK STRIPED SLEEVES AND BLACK CAP"
      },
@@ -933,7 +1936,74 @@
        4.4,
        "7:30"
       ],
-      "map": [[7,"Taipan Legend",17.1,16.7],[8,"Egyptologist",16.9,17.2],[10,"Talakai",16.8,16.8],[2,"Flying Trapeze",16.7,17.2],[11,"Lockdown Gamble",16.7,16.9],[6,"Showmara",16.3,17.4],[1,"Fortune",16.2,17.6],[5,"Super Helpful",16.2,17.6],[4,"New Pharoah",16.0,17.5],[9,"Alabama Blitz",15.7,17.9],[3,"All In The Mind",null,null]],
+      "map": [
+       [
+        7,
+        "Taipan Legend",
+        17.1,
+        16.7
+       ],
+       [
+        8,
+        "Egyptologist",
+        16.9,
+        17.2
+       ],
+       [
+        10,
+        "Talakai",
+        16.8,
+        16.8
+       ],
+       [
+        2,
+        "Flying Trapeze",
+        16.7,
+        17.2
+       ],
+       [
+        11,
+        "Lockdown Gamble",
+        16.7,
+        16.9
+       ],
+       [
+        6,
+        "Showmara",
+        16.3,
+        17.4
+       ],
+       [
+        1,
+        "Fortune",
+        16.2,
+        17.6
+       ],
+       [
+        5,
+        "Super Helpful",
+        16.2,
+        17.6
+       ],
+       [
+        4,
+        "New Pharoah",
+        16.0,
+        17.5
+       ],
+       [
+        9,
+        "Alabama Blitz",
+        15.7,
+        17.9
+       ],
+       [
+        3,
+        "All In The Mind",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODY3/showmara_64x64.png",
       "silkc": "BROWN, PINK EPAULETTES AND CAP"
      },
@@ -974,7 +2044,74 @@
        2.8,
        "7:30"
       ],
-      "map": [[4,"Mega Pixel",17.2,18.4],[13,"Brogans Creek",17.2,17.0],[6,"Navajo Code",17.1,16.8],[5,"Divine Sinner",17.0,17.0],[14,"Fortians",16.8,17.3],[3,"De Joker",16.7,17.2],[7,"Call Me Terry",16.0,16.6],[8,"Irrefutably",15.5,17.7],[2,"Beyond Perfection",15.0,15.0],[10,"Magic Storm",null,null],[11,"Zealands Princess",null,null]],
+      "map": [
+       [
+        4,
+        "Mega Pixel",
+        17.2,
+        18.4
+       ],
+       [
+        13,
+        "Brogans Creek",
+        17.2,
+        17.0
+       ],
+       [
+        6,
+        "Navajo Code",
+        17.1,
+        16.8
+       ],
+       [
+        5,
+        "Divine Sinner",
+        17.0,
+        17.0
+       ],
+       [
+        14,
+        "Fortians",
+        16.8,
+        17.3
+       ],
+       [
+        3,
+        "De Joker",
+        16.7,
+        17.2
+       ],
+       [
+        7,
+        "Call Me Terry",
+        16.0,
+        16.6
+       ],
+       [
+        8,
+        "Irrefutably",
+        15.5,
+        17.7
+       ],
+       [
+        2,
+        "Beyond Perfection",
+        15.0,
+        15.0
+       ],
+       [
+        10,
+        "Magic Storm",
+        null,
+        null
+       ],
+       [
+        11,
+        "Zealands Princess",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODY4/beyond-perfection_64x64.png",
       "silkc": "RED, BLACK STRIPES"
      }
@@ -1045,7 +2182,38 @@
        3.0,
        "7:30"
       ],
-      "map": [[6,"Bulla Vinaka",16.2,16.7],[4,"Miss Defy",15.8,17.5],[3,"Dunwithya",15.5,15.8],[2,"Hard Grunt",15.3,16.9],[5,"Zippy Lion",14.7,16.6]],
+      "map": [
+       [
+        6,
+        "Bulla Vinaka",
+        16.2,
+        16.7
+       ],
+       [
+        4,
+        "Miss Defy",
+        15.8,
+        17.5
+       ],
+       [
+        3,
+        "Dunwithya",
+        15.5,
+        15.8
+       ],
+       [
+        2,
+        "Hard Grunt",
+        15.3,
+        16.9
+       ],
+       [
+        5,
+        "Zippy Lion",
+        14.7,
+        16.6
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4NzY5/dunwithya_64x64.png",
       "silkc": "BOTTLE GREEN, LIME GREEN THOROTEK RACING LOGO, WHITE SLEEVES, LIME GREEN CAP"
      },
@@ -1086,7 +2254,74 @@
        3.8,
        "7:30"
       ],
-      "map": [[9,"Vainstream",18.1,18.8],[1,"Travelon Dory",17.4,17.9],[6,"Prince Of Love",17.2,17.8],[7,"Media Coverage",17.2,17.9],[10,"Jacob Joe",16.9,18.4],[3,"Shoreman",16.7,18.0],[5,"Soho Sushi",16.7,18.0],[12,"I Iz Brilliant",16.6,17.2],[2,"Bedda Mia",16.4,18.0],[11,"Beau Rock",16.1,17.9],[8,"Mystic Air",15.2,17.7]],
+      "map": [
+       [
+        9,
+        "Vainstream",
+        18.1,
+        18.8
+       ],
+       [
+        1,
+        "Travelon Dory",
+        17.4,
+        17.9
+       ],
+       [
+        6,
+        "Prince Of Love",
+        17.2,
+        17.8
+       ],
+       [
+        7,
+        "Media Coverage",
+        17.2,
+        17.9
+       ],
+       [
+        10,
+        "Jacob Joe",
+        16.9,
+        18.4
+       ],
+       [
+        3,
+        "Shoreman",
+        16.7,
+        18.0
+       ],
+       [
+        5,
+        "Soho Sushi",
+        16.7,
+        18.0
+       ],
+       [
+        12,
+        "I Iz Brilliant",
+        16.6,
+        17.2
+       ],
+       [
+        2,
+        "Bedda Mia",
+        16.4,
+        18.0
+       ],
+       [
+        11,
+        "Beau Rock",
+        16.1,
+        17.9
+       ],
+       [
+        8,
+        "Mystic Air",
+        15.2,
+        17.7
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4Nzcw/vainstream_64x64.png",
       "silkc": "BLACK AND GOLD STRIPES, BLACK CAP, GOLD SPOTS, GOLD POM POM"
      },
@@ -1126,7 +2361,63 @@
        2.3,
        "7:30"
       ],
-      "map": [[12,"Kursaal",16.4,17.5],[13,"Setta Icon",16.0,18.0,"em"],[2,"Lookin' Suave Harv",15.8,17.2],[3,"Power Prophet",null,null],[4,"Take Off",null,null],[6,"King Commander",null,null],[8,"Bivouella",null,null],[9,"Setsail",null,null],[10,"Smiley Miley",null,null]],
+      "map": [
+       [
+        12,
+        "Kursaal",
+        16.4,
+        17.5
+       ],
+       [
+        13,
+        "Setta Icon",
+        16.0,
+        18.0,
+        "em"
+       ],
+       [
+        2,
+        "Lookin' Suave Harv",
+        15.8,
+        17.2
+       ],
+       [
+        3,
+        "Power Prophet",
+        null,
+        null
+       ],
+       [
+        4,
+        "Take Off",
+        null,
+        null
+       ],
+       [
+        6,
+        "King Commander",
+        null,
+        null
+       ],
+       [
+        8,
+        "Bivouella",
+        null,
+        null
+       ],
+       [
+        9,
+        "Setsail",
+        null,
+        null
+       ],
+       [
+        10,
+        "Smiley Miley",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4Nzcx/bivouella_64x64.png",
       "silkc": "ROYAL BLUE, GOLD BRACES, PALE BLUE ARMBANDS, ROYAL BLUE AND GOLD QUARTERED CAP"
      },
@@ -1167,7 +2458,68 @@
        2.0,
        "7:30"
       ],
-      "map": [[2,"Bound To Fire",16.4,17.0],[5,"Dundeel Flyer",16.4,17.6],[6,"Maremoto",16.4,17.9],[7,"Written Story",16.4,17.3],[10,"Solar Orbit",16.1,17.1],[12,"Supido Secret",16.1,17.3],[1,"Abandonment",15.7,17.0],[9,"Roman City",15.7,16.3],[3,"Dezignation",15.0,18.0],[13,"Top Pick",15.0,18.0]],
+      "map": [
+       [
+        2,
+        "Bound To Fire",
+        16.4,
+        17.0
+       ],
+       [
+        5,
+        "Dundeel Flyer",
+        16.4,
+        17.6
+       ],
+       [
+        6,
+        "Maremoto",
+        16.4,
+        17.9
+       ],
+       [
+        7,
+        "Written Story",
+        16.4,
+        17.3
+       ],
+       [
+        10,
+        "Solar Orbit",
+        16.1,
+        17.1
+       ],
+       [
+        12,
+        "Supido Secret",
+        16.1,
+        17.3
+       ],
+       [
+        1,
+        "Abandonment",
+        15.7,
+        17.0
+       ],
+       [
+        9,
+        "Roman City",
+        15.7,
+        16.3
+       ],
+       [
+        3,
+        "Dezignation",
+        15.0,
+        18.0
+       ],
+       [
+        13,
+        "Top Pick",
+        15.0,
+        18.0
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4Nzcy/dezignation_64x64.png",
       "silkc": "WHITE, PALE BLUE STARS, SLEEVES AND CAP"
      },
@@ -1208,7 +2560,68 @@
        2.25,
        "7:30"
       ],
-      "map": [[10,"Ready Made Heir",16.9,17.2],[4,"Risk And Famous",16.0,16.9],[3,"Kisembo",15.8,16.3],[1,"Aerial Response",15.4,17.0],[11,"Circus Queen",15.4,17.1],[2,"Hallowedismyname",15.3,17.0],[5,"Villach",null,null],[7,"The High Flyer",null,null],[9,"Parisian Heiress",null,null],[13,"Shade",null,null]],
+      "map": [
+       [
+        10,
+        "Ready Made Heir",
+        16.9,
+        17.2
+       ],
+       [
+        4,
+        "Risk And Famous",
+        16.0,
+        16.9
+       ],
+       [
+        3,
+        "Kisembo",
+        15.8,
+        16.3
+       ],
+       [
+        1,
+        "Aerial Response",
+        15.4,
+        17.0
+       ],
+       [
+        11,
+        "Circus Queen",
+        15.4,
+        17.1
+       ],
+       [
+        2,
+        "Hallowedismyname",
+        15.3,
+        17.0
+       ],
+       [
+        5,
+        "Villach",
+        null,
+        null
+       ],
+       [
+        7,
+        "The High Flyer",
+        null,
+        null
+       ],
+       [
+        9,
+        "Parisian Heiress",
+        null,
+        null
+       ],
+       [
+        13,
+        "Shade",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4Nzcz/ready-made-heir_64x64.png",
       "silkc": "WHITE, LIME GREEN AND AQUA VARDY THOROUGHBREDS LOGO, STRIPED SLEEVES, LIME GREEN CAP"
      },
@@ -1249,7 +2662,86 @@
        2.9,
        "7:30"
       ],
-      "map": [[1,"Fangela",17.4,17.8],[5,"Stupendo",17.3,17.6],[11,"Cougars",17.0,17.5],[12,"Brutal Eyes",16.9,17.8],[8,"Bengal",16.8,17.8],[10,"Brutal Belle",16.7,18.1],[4,"Vella Fox",16.6,17.5],[7,"Mountain Chatter",16.5,16.3],[3,"Urafiki",16.1,18.2],[6,"Hell Of A Fox",16.0,18.0],[9,"Gundy Guy",16.0,17.0],[13,"Pink Lamborghini",16.0,17.0],[2,"Hot Bandit",15.0,17.0]],
+      "map": [
+       [
+        1,
+        "Fangela",
+        17.4,
+        17.8
+       ],
+       [
+        5,
+        "Stupendo",
+        17.3,
+        17.6
+       ],
+       [
+        11,
+        "Cougars",
+        17.0,
+        17.5
+       ],
+       [
+        12,
+        "Brutal Eyes",
+        16.9,
+        17.8
+       ],
+       [
+        8,
+        "Bengal",
+        16.8,
+        17.8
+       ],
+       [
+        10,
+        "Brutal Belle",
+        16.7,
+        18.1
+       ],
+       [
+        4,
+        "Vella Fox",
+        16.6,
+        17.5
+       ],
+       [
+        7,
+        "Mountain Chatter",
+        16.5,
+        16.3
+       ],
+       [
+        3,
+        "Urafiki",
+        16.1,
+        18.2
+       ],
+       [
+        6,
+        "Hell Of A Fox",
+        16.0,
+        18.0
+       ],
+       [
+        9,
+        "Gundy Guy",
+        16.0,
+        17.0
+       ],
+       [
+        13,
+        "Pink Lamborghini",
+        16.0,
+        17.0
+       ],
+       [
+        2,
+        "Hot Bandit",
+        15.0,
+        17.0
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4NzY3/bengal_64x64.png",
       "silkc": "AQUA, WHITE STAR, YELLOW SLEEVES"
      },
@@ -1290,7 +2782,62 @@
        3.6,
        "7:30"
       ],
-      "map": [[3,"Will The Thinker",16.8,17.4],[4,"Central Otago",16.8,17.3],[6,"Rule Of Faith",16.8,17.8],[8,"Ole Miss",16.7,17.2],[9,"Sonnig",16.7,17.3],[2,"Hammett",16.0,16.8],[11,"Seaton Moon",16.0,18.0],[12,"Petomai",15.3,17.0],[5,"O'hellyeah",null,null]],
+      "map": [
+       [
+        3,
+        "Will The Thinker",
+        16.8,
+        17.4
+       ],
+       [
+        4,
+        "Central Otago",
+        16.8,
+        17.3
+       ],
+       [
+        6,
+        "Rule Of Faith",
+        16.8,
+        17.8
+       ],
+       [
+        8,
+        "Ole Miss",
+        16.7,
+        17.2
+       ],
+       [
+        9,
+        "Sonnig",
+        16.7,
+        17.3
+       ],
+       [
+        2,
+        "Hammett",
+        16.0,
+        16.8
+       ],
+       [
+        11,
+        "Seaton Moon",
+        16.0,
+        18.0
+       ],
+       [
+        12,
+        "Petomai",
+        15.3,
+        17.0
+       ],
+       [
+        5,
+        "O'hellyeah",
+        null,
+        null
+       ]
+      ],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4NzY4/central-otago_64x64.png",
       "silkc": "GOLD, BLUE CAP"
      }
@@ -1314,6 +2861,1226 @@
       }
      ],
      "odds": "$10.58"
+    }
+   },
+   {
+    "id": "cra",
+    "track": "Cranbourne",
+    "condition": "Good 4 (Sportsbet live race-day rating 17:58 AEST)",
+    "rail": "True entire circuit",
+    "direction": "anticlockwise",
+    "sigMax": 5,
+    "races": [
+     {
+      "no": 3,
+      "time": "6:15pm",
+      "horse": "2. Highland Harley",
+      "price": "$2.35",
+      "gd": 7.78,
+      "pace": "on",
+      "fc": 3,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "TOP: highest 70/30 price-weighted blend (36%). Model 36% (rank 1), Sportsbet 35%. Strongest inputs: opening market 10.0/10, trainer-jockey 9.0/10. Last starts 2-2-9-2-2 (latest first); 5 wins from 36 starts, 4 from 26 on Good. Price $2.35 pulled 17:58 AEST (Sportsbet).",
+      "gem": {
+       "horse": "4. Bardia's Dream",
+       "price": "$7.00 / pl $3.00",
+       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 4 of last 5 (+2); finishing speed AFS rank 1 (+2); early speed rank 2 — settles top 4 on the map (+1); fit: last run 21d ago (+1); bad luck last start (\"Began awkwardly\") (+1); won one of its last 3 starts (+2). 2 places paid (7-runner field). Place $3.00 fixed (Sportsbet 17:58 AEST). Old-rule shadow (no stake): 4. Bardia's Dream $7.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3).",
+       "fc": 9,
+       "jk": "Jye Mcneil",
+       "bar": 5,
+       "ff": "120213",
+       "fl": [
+        7.5,
+        7.0,
+        "18:03"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODQ5/bardia-s-dream_64x64.png",
+       "silkc": "ORANGE, NAVY BLUE AND WHITE HOOPS"
+      },
+      "pl": 1.4,
+      "jk": "Craig Williams",
+      "bar": 1,
+      "ff": "229x22",
+      "fl": [
+       2.8,
+       2.3,
+       "18:03"
+      ],
+      "map": [
+       [
+        1,
+        "Regal Might",
+        17.0,
+        16.6
+       ],
+       [
+        2,
+        "Highland Harley",
+        16.6,
+        17.7
+       ],
+       [
+        4,
+        "Bardia's Dream",
+        16.6,
+        17.8
+       ],
+       [
+        7,
+        "Chasing Rainbows",
+        16.3,
+        17.4
+       ],
+       [
+        3,
+        "Heiwana Tamashi",
+        16.2,
+        17.3
+       ],
+       [
+        8,
+        "King Maywin",
+        16.2,
+        17.4
+       ],
+       [
+        5,
+        "Queensbury",
+        15.7,
+        17.5
+       ]
+      ],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODQ5/highland-harley_64x64.png",
+      "silkc": "WHITE, RED SASH, WHITE, RED AND BLACK HOOPED SLEEVES, WHITE, RED AND BLACK SPOTS CAP"
+     },
+     {
+      "no": 4,
+      "time": "6:45pm",
+      "horse": "5. Certainly Quiet",
+      "price": "$3.70",
+      "gd": 6.7,
+      "pace": "back",
+      "fc": 2,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "TOP: highest 70/30 price-weighted blend (20%). Model 14% (rank 4), Sportsbet 22%. Strongest inputs: opening market 8.5/10, class 8.4/10. Last starts 5-9-1-2-2 (latest first); 1 win from 10 starts, 0 from 4 on Good. Price $3.70 pulled 17:58 AEST (Sportsbet).",
+      "gem": {
+       "horse": "6. Amawasha",
+       "price": "$9.50 / pl $4.00",
+       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 3 of last 5 (+2); placed 1/2 at this track (+1); finishing speed AFS rank 1 (+2); early speed rank 2 — settles top 4 on the map (+1); fit: last run 21d ago (+1); won one of its last 3 starts (+2). 2 places paid (7-runner field). Place $4.00 fixed (Sportsbet 17:58 AEST). Old-rule shadow (no stake): 4. Foix $5.00 (Soft/Heavy winner, beaten <=2L last start, course winner).",
+       "fc": 9,
+       "jk": "Luke Cartwright",
+       "bar": 7,
+       "ff": "222401",
+       "fl": [
+        9.0,
+        9.5,
+        "18:03"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODQy/amawasha_64x64.png",
+       "silkc": "GREEN AND WHITE HOOPS, RED CAP"
+      },
+      "pl": 1.95,
+      "jk": "Daniel Stackhouse",
+      "bar": 3,
+      "ff": "22x195",
+      "fl": [
+       4.8,
+       3.7,
+       "18:03"
+      ],
+      "map": [
+       [
+        3,
+        "Slane",
+        15.6,
+        16.1
+       ],
+       [
+        4,
+        "Foix",
+        15.4,
+        16.2
+       ],
+       [
+        6,
+        "Amawasha",
+        15.4,
+        17.8
+       ],
+       [
+        1,
+        "Yahoo Bar",
+        15.0,
+        17.0
+       ],
+       [
+        2,
+        "Avenues",
+        15.0,
+        17.0
+       ],
+       [
+        7,
+        "Navy Heart",
+        15.0,
+        17.6
+       ],
+       [
+        5,
+        "Certainly Quiet",
+        14.6,
+        16.6
+       ]
+      ],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODQy/certainly-quiet_64x64.png",
+      "silkc": "LIME AND ROYAL BLUE CHECKS, LIME SLEEVES AND CAP"
+     },
+     {
+      "no": 5,
+      "time": "7:15pm",
+      "horse": "4. Chandler",
+      "price": "$1.75",
+      "gd": 7.87,
+      "pace": "back",
+      "fc": 3,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "TOP: highest 70/30 price-weighted blend (45%). Model 37% (rank 2), Sportsbet 45%. Strongest inputs: distance record 10.0/10, opening market 10.0/10. Last starts 1-1-2 (latest first); 2 wins from 3 starts, 1 from 2 on Good. Price $1.75 pulled 17:58 AEST (Sportsbet).",
+      "gem": {
+       "horse": "3. Headbanger",
+       "price": "$4.80 / pl $1.40",
+       "why": "GEM (PLACE) 📍 10/12 points: placed top 3 in 2 of last 5 (+1); placed 3/4 at this track (+1); finishing speed AFS rank 3 (+2); early speed rank 1 — settles top 4 on the map (+1); class drop (last start $60k race) (+1); bad luck last start (\"Began awkwardly and shifted inward shortly after the start,\") (+1); trainer-jockey strike 20% (951 rides) (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.40 fixed (Sportsbet 17:58 AEST). Old-rule shadow (no stake): 3. Headbanger $4.80 (won in last 3, course winner, distance winner).",
+       "fc": 10,
+       "jk": "Jordan Childs",
+       "bar": 3,
+       "ff": "51x514",
+       "fl": [
+        5.0,
+        4.8,
+        "18:03"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODQz/headbanger_64x64.png",
+       "silkc": "RED, WHITE CHECKS"
+      },
+      "pl": 1.1,
+      "jk": "Billy Egan",
+      "bar": 1,
+      "ff": "211",
+      "fl": [
+       2.6,
+       1.75,
+       "18:03"
+      ],
+      "map": [
+       [
+        3,
+        "Headbanger",
+        17.2,
+        18.1
+       ],
+       [
+        5,
+        "Viasain",
+        17.0,
+        17.7
+       ],
+       [
+        6,
+        "Tookay Pete",
+        16.9,
+        17.8
+       ],
+       [
+        2,
+        "Farcited",
+        16.8,
+        18.2
+       ],
+       [
+        1,
+        "Blethyn",
+        16.4,
+        18.2
+       ],
+       [
+        8,
+        "Aquilion Girl",
+        16.4,
+        17.0
+       ],
+       [
+        9,
+        "Free To Play",
+        16.4,
+        17.6
+       ],
+       [
+        4,
+        "Chandler",
+        16.1,
+        17.9
+       ]
+      ],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODQz/chandler_64x64.png",
+      "silkc": "GREEN, YELLOW CROSSED SASHES, DOUBLE ARMBANDS, BLACK CAP, YELLOW STAR"
+     },
+     {
+      "no": 6,
+      "time": "7:45pm",
+      "horse": "7. Lucky Single",
+      "price": "$1.85",
+      "gd": 7.24,
+      "pace": "back",
+      "fc": 2,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "TOP: highest 70/30 price-weighted blend (37%). Model 25% (rank 1), Sportsbet 43%. Strongest inputs: opening market 10.0/10, fitness 9.0/10. Last starts 3-5-1-2 (latest first); 1 win from 4 starts, 0 from 1 on Good. Price $1.85 pulled 17:58 AEST (Sportsbet).",
+      "gem": {
+       "horse": "4. Antalian",
+       "price": "$17.00 / pl $3.60",
+       "why": "GEM (PLACE) 📍 7/12 points: placed top 3 in 3 of last 5 (+2); placed 2/3 at this distance (+1); early speed rank 2 — settles top 4 on the map (+1); 3.0kg weight drop since last start (+1); fit: last run 22d ago (+1); bad luck last start (\"Began awkwardly. Raced keenly during the middle stages\") (+1). 3 places paid. Place $3.60 fixed (Sportsbet 17:58 AEST). Old-rule shadow (no stake): 1. She's Pretty Rich $8.00 (Soft/Heavy winner, won in last 3, course winner, distance winner).",
+       "fc": 7,
+       "jk": "Brad Rawiller",
+       "bar": 6,
+       "ff": "1x1837",
+       "fl": [
+        14.0,
+        17.0,
+        "18:03"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODQ0/antalian_64x64.png",
+       "silkc": "APPLE GREEN AND WHITE CHECKS, FUCHSIA CAP, APPLE GREEN POM POM"
+      },
+      "pl": 1.17,
+      "jk": "Lachlan Neindorf",
+      "bar": 9,
+      "ff": "215x3",
+      "fl": [
+       2.35,
+       1.85,
+       "18:03"
+      ],
+      "map": [
+       [
+        1,
+        "She's Pretty Rich",
+        16.4,
+        17.6
+       ],
+       [
+        4,
+        "Antalian",
+        16.3,
+        17.7
+       ],
+       [
+        8,
+        "Claymore Mine",
+        16.3,
+        18.0
+       ],
+       [
+        5,
+        "La Belle Grande",
+        16.1,
+        17.4
+       ],
+       [
+        9,
+        "Power Cable",
+        16.1,
+        17.7
+       ],
+       [
+        10,
+        "Our Yonglee",
+        16.0,
+        17.6
+       ],
+       [
+        7,
+        "Lucky Single",
+        15.8,
+        17.7
+       ],
+       [
+        6,
+        "Lots Of Time",
+        15.4,
+        17.5
+       ],
+       [
+        3,
+        "Winter Grace",
+        14.4,
+        17.2
+       ]
+      ],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODQ0/lucky-single_64x64.png",
+      "silkc": "LIME AND ROYAL BLUE CHECKS, LIME SLEEVES AND CAP"
+     },
+     {
+      "no": 7,
+      "time": "8:15pm",
+      "horse": "4. Rainsun",
+      "price": "$2.60",
+      "gd": 7.56,
+      "pace": "mid",
+      "fc": 4,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "TOP: highest 70/30 price-weighted blend (31%). Model 31% (rank 1), Sportsbet 30%. Strongest inputs: track record 10.0/10, opening market 10.0/10. Last starts 2-5-1-1-2 (latest first); 2 wins from 5 starts, 0 from 2 on Good. Price $2.60 pulled 17:58 AEST (Sportsbet).",
+      "gem": {
+       "horse": "6. Sumo Sandy",
+       "price": "$4.50 / pl $1.62",
+       "why": "GEM (PLACE) 📍 6/12 points: placed top 3 in 2 of last 5 (+1); placed 4/6 at this track (+1); finishing speed AFS rank 3 (+2); early speed rank 3 — settles top 4 on the map (+1); fit: 3U (+1). 3 places paid. Place $1.62 fixed (Sportsbet 17:58 AEST). Old-rule shadow (no stake): 1. Dubai Watch $7.50 (Soft/Heavy winner, won in last 3, distance winner).",
+       "fc": 6,
+       "jk": "Jett Stanley",
+       "bar": 8,
+       "ff": "240x35",
+       "fl": [
+        5.5,
+        4.5,
+        "18:03"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODQ1/sumo-sandy_64x64.png",
+       "silkc": "PINK, BLACK ARISTIA PARK LOGO, BLACK SLEEVES AND CAP"
+      },
+      "pl": 1.3,
+      "jk": "Lachlan Neindorf",
+      "bar": 6,
+      "ff": "2115x2",
+      "fl": [
+       2.7,
+       2.6,
+       "18:03"
+      ],
+      "map": [
+       [
+        5,
+        "Alexander Thegreat",
+        17.0,
+        16.0
+       ],
+       [
+        2,
+        "Fridge Monster",
+        16.5,
+        16.6
+       ],
+       [
+        6,
+        "Sumo Sandy",
+        16.4,
+        17.5
+       ],
+       [
+        4,
+        "Rainsun",
+        16.2,
+        16.5
+       ],
+       [
+        1,
+        "Dubai Watch",
+        15.7,
+        17.6
+       ],
+       [
+        9,
+        "Madesian",
+        15.7,
+        16.7
+       ],
+       [
+        3,
+        "Ruakaka Raider",
+        14.8,
+        17.2
+       ],
+       [
+        7,
+        "Rogan",
+        14.8,
+        18.0
+       ]
+      ],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODQ1/rainsun_64x64.png",
+      "silkc": "RED, YELLOW STARS AND SLEEVES, LILAC CHEVRONS, YELLOW AND LILAC CHECKED CAP"
+     },
+     {
+      "no": 8,
+      "time": "8:45pm",
+      "horse": "6. In A Tizzy",
+      "price": "$3.60",
+      "gd": 7.34,
+      "pace": "on",
+      "fc": 3,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "TOP: highest 70/30 price-weighted blend (25%). Model 27% (rank 2), Sportsbet 23%. Strongest inputs: track record 10.0/10, trainer-jockey 9.0/10. Last starts 5-3-1-4-2 (latest first); 1 win from 7 starts, 1 from 4 on Good. Price $3.60 pulled 17:58 AEST (Sportsbet).",
+      "gem": {
+       "horse": "11. Lady Of Pompeii",
+       "price": "$7.00 / pl $3.10",
+       "why": "GEM (PLACE) 📍 9/12 points: placed 1/2 at this distance (+1); finishing speed AFS rank 1 (+2); 2.0kg weight drop since last start (+1); fit: 2U (+1); bad luck last start (\"Held up from the 400m. Contacted Pretty Panther near the 300\") (+1); trainer-jockey strike 20% (407 rides) (+1); won one of its last 3 starts (+2). 2 places paid (6-runner field). Place $3.10 fixed (Sportsbet 17:58 AEST). Old-rule shadow (no stake): 11. Lady Of Pompeii $7.00 (Soft/Heavy winner, won in last 3, distance winner).",
+       "fc": 9,
+       "jk": "Michael Dee",
+       "bar": 2,
+       "ff": "41x4",
+       "fl": [
+        12.0,
+        7.0,
+        "18:03"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODQ2/lady-of-pompeii_64x64.png",
+       "silkc": "DARK BLUE TARTAN, YELLOW SEAMS, DARK BLUE TARTAN CAP, YELLOW POM POM"
+      },
+      "pl": 1.91,
+      "jk": "Craig Williams",
+      "bar": 6,
+      "ff": "24x135",
+      "fl": [
+       8.5,
+       3.6,
+       "18:03"
+      ],
+      "map": [
+       [
+        6,
+        "In A Tizzy",
+        16.8,
+        17.6
+       ],
+       [
+        1,
+        "Onavuitton",
+        16.5,
+        17.6
+       ],
+       [
+        4,
+        "Can't Be Reel",
+        16.2,
+        17.1
+       ],
+       [
+        5,
+        "Astiquer",
+        16.1,
+        17.4
+       ],
+       [
+        9,
+        "Lady Lola",
+        16.0,
+        17.0
+       ],
+       [
+        11,
+        "Lady Of Pompeii",
+        15.8,
+        17.9
+       ]
+      ],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODQ2/in-a-tizzy_64x64.png",
+      "silkc": "RED, WHITE CHECKS"
+     }
+    ],
+    "multi": {
+     "legs": [
+      {
+       "no": 3,
+       "horse": "2. Highland Harley",
+       "price": "$2.35"
+      },
+      {
+       "no": 5,
+       "horse": "4. Chandler",
+       "price": "$1.75"
+      },
+      {
+       "no": 6,
+       "horse": "7. Lucky Single",
+       "price": "$1.85"
+      }
+     ],
+     "odds": "$7.61"
+    }
+   },
+   {
+    "id": "sc",
+    "track": "Sunshine Coast",
+    "condition": "Good 4 (Sportsbet live race-day rating 17:58 AEST)",
+    "rail": "+9m entire",
+    "direction": "clockwise",
+    "sigMax": 5,
+    "races": [
+     {
+      "no": 3,
+      "time": "7:00pm",
+      "horse": "2. Cabaletto",
+      "price": "$1.60",
+      "gd": 7.82,
+      "pace": "mid",
+      "fc": 4,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "TOP: highest 70/30 price-weighted blend (48%). Model 36% (rank 2), Sportsbet 50%. Strongest inputs: trainer-jockey 10.0/10, opening market 10.0/10. Last starts 2-1-2-3-0 (latest first); 4 wins from 13 starts, 2 from 7 on Good. Price $1.60 pulled 17:58 AEST (Sportsbet).",
+      "gem": {
+       "horse": "8. Unfaithful",
+       "price": "$6.00 / pl $2.38",
+       "why": "GEM (PLACE) 📍 8/12 points: finishing speed AFS rank 1 (+2); 8.5kg weight drop since last start (+1); fit: 3U (+1); bad luck last start (\"Began awkwardly\") (+1); trainer-jockey strike 29% (14 rides) (+1); won one of its last 3 starts (+2). 2 places paid (7-runner field). Place $2.38 fixed (Sportsbet 17:58 AEST). Old-rule shadow (no stake): 8. Unfaithful $6.00 (Soft/Heavy winner, won in last 3, course winner, distance winner).",
+       "fc": 8,
+       "jk": "Maddie Mankelow (a3)",
+       "bar": 2,
+       "ff": "746x14",
+       "fl": [
+        8.0,
+        6.0,
+        "18:03"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODk4/unfaithful_64x64.png",
+       "silkc": "BLACK, LIGHT GREY PLATINUM BLOODSTOCK LOGO, TESSELLATED TRIANGLES SLEEVES, LIGHT GREY CAP"
+      },
+      "pl": 1.2,
+      "jk": "Ben E Thompson",
+      "bar": 1,
+      "ff": "x03212",
+      "fl": [
+       2.45,
+       1.6,
+       "18:03"
+      ],
+      "map": [
+       [
+        11,
+        "Bad Forest",
+        17.8,
+        17.8
+       ],
+       [
+        5,
+        "King Of The Jungle",
+        17.5,
+        17.9
+       ],
+       [
+        2,
+        "Cabaletto",
+        17.2,
+        18.1
+       ],
+       [
+        3,
+        "Sea Admiral",
+        16.7,
+        18.3
+       ],
+       [
+        8,
+        "Unfaithful",
+        16.4,
+        18.3
+       ],
+       [
+        4,
+        "Luva Flutta",
+        16.1,
+        18.3
+       ],
+       [
+        10,
+        "Gagnante Enchere",
+        15.7,
+        17.6
+       ]
+      ],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODk4/cabaletto_64x64.png",
+      "silkc": "ROYAL BLUE, WHITE HORSESHOE, BLACK AND WHITE CHECK SLEEVES AND CAP"
+     },
+     {
+      "no": 4,
+      "time": "7:30pm",
+      "horse": "9. Creativity Miss",
+      "price": "$2.60",
+      "gd": 7.41,
+      "pace": "mid",
+      "fc": 1,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "TOP: highest 70/30 price-weighted blend (31%). Model 28% (rank 1), Sportsbet 30%. Strongest inputs: trainer-jockey 10.0/10, opening market 9.3/10. Last starts 5-2-2-5-3 (latest first); 1 win from 15 starts, 0 from 7 on Good. Price $2.60 pulled 17:58 AEST (Sportsbet).",
+      "gem": {
+       "horse": "10. It's Kaos",
+       "price": "$81.00 / pl $14.00",
+       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 3 of last 5 (+2); placed 2/3 at this track (+1); finishing speed AFS rank 4 (+1); fit: last run 26d ago (+1); bad luck last start (\"Severely tightened for room at the start and checked\") (+1); family pairing (+1); won one of its last 3 starts (+2). 3 places paid. Place $14.00 fixed (Sportsbet 17:58 AEST). Old-rule shadow (no stake): 10. It's Kaos $81.00 (beaten <=2L last start, won in last 3, course winner, distance winner).",
+       "fc": 9,
+       "jk": "Kayla Johnston (a3)",
+       "bar": 2,
+       "ff": "9x3183",
+       "fl": [
+        41.0,
+        81.0,
+        "18:03"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODk5/it-s-kaos_64x64.png",
+       "silkc": "WHITE, RED STARS, SLEEVES AND CAP"
+      },
+      "pl": 1.25,
+      "jk": "Ben E Thompson",
+      "bar": 1,
+      "ff": "35225x",
+      "fl": [
+       4.0,
+       2.6,
+       "18:03"
+      ],
+      "map": [
+       [
+        1,
+        "Da Snoop Dog",
+        17.5,
+        17.8
+       ],
+       [
+        7,
+        "On The Clock",
+        17.2,
+        17.8
+       ],
+       [
+        4,
+        "Areprice",
+        17.0,
+        17.4
+       ],
+       [
+        6,
+        "Make Me Great",
+        16.9,
+        16.6
+       ],
+       [
+        11,
+        "Vein Girl",
+        16.9,
+        17.4
+       ],
+       [
+        5,
+        "Holy Terror",
+        16.6,
+        17.2
+       ],
+       [
+        10,
+        "It's Kaos",
+        16.4,
+        17.7
+       ],
+       [
+        15,
+        "Hannabana",
+        16.4,
+        17.7,
+        "em"
+       ],
+       [
+        3,
+        "Trumper",
+        16.1,
+        18.3
+       ],
+       [
+        2,
+        "Pontevico",
+        15.0,
+        17.0
+       ],
+       [
+        9,
+        "Creativity Miss",
+        null,
+        null
+       ]
+      ],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODk5/creativity-miss_64x64.png",
+      "silkc": "RED, ORANGE HOOPS, DIAMOND SLEEVES AND RED CAP"
+     },
+     {
+      "no": 5,
+      "time": "8:00pm",
+      "horse": "1. Debello",
+      "price": "$5.50",
+      "gd": 7.5,
+      "pace": "mid",
+      "fc": 1,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "TOP: highest 70/30 price-weighted blend (20%). Model 30% (rank 1), Sportsbet 15%. Strongest inputs: trainer-jockey 10.0/10, class 9.6/10. Last starts 5-0-9-0 (latest first); 6 wins from 40 starts, 4 from 19 on Good. Model/market edge 1.98, so it carries the 🧠 EDGE tag. Price $5.50 pulled 17:58 AEST (Sportsbet).",
+      "gem": {
+       "horse": "6. Bent Bridge",
+       "price": "$6.00 / pl $2.00",
+       "why": "GEM (PLACE) 📍 11/12 points: placed top 3 in 4 of last 5 (+2); placed 2/4 at this track (+1); finishing speed AFS rank 2 (+2); early speed rank 2 — settles top 4 on the map (+1); class drop (last start $40k race) (+1); fit: last run 21d ago (+1); trainer-jockey strike 43% (7 rides) (+1); won one of its last 3 starts (+2). 3 places paid. Place $2.00 fixed (Sportsbet 17:58 AEST). Old-rule shadow (no stake): 6. Bent Bridge $6.00 (won in last 3, course winner, distance winner).",
+       "fc": 11,
+       "jk": "Rob Thorburn (a2)",
+       "bar": 8,
+       "ff": "523731",
+       "fl": [
+        7.5,
+        6.0,
+        "18:03"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4OTAw/bent-bridge_64x64.png",
+       "silkc": "RED, WHITE AND BLUE STRIPES, BLACK SLEEVES AND CAP"
+      },
+      "pl": 1.95,
+      "jk": "Maddie Mankelow (a3)",
+      "bar": 1,
+      "ff": "0x905x",
+      "fl": [
+       7.0,
+       5.5,
+       "18:03"
+      ],
+      "map": [
+       [
+        4,
+        "Speed Map",
+        17.3,
+        16.4
+       ],
+       [
+        6,
+        "Bent Bridge",
+        17.1,
+        17.7
+       ],
+       [
+        8,
+        "Meet George",
+        16.9,
+        17.6
+       ],
+       [
+        1,
+        "Debello",
+        16.8,
+        17.7
+       ],
+       [
+        5,
+        "Limero",
+        16.8,
+        18.0
+       ],
+       [
+        9,
+        "Toroness",
+        16.6,
+        17.3
+       ],
+       [
+        11,
+        "Hell Of A High",
+        16.4,
+        17.3
+       ],
+       [
+        17,
+        "Rickythesteamboat",
+        16.4,
+        18.0,
+        "em"
+       ],
+       [
+        18,
+        "That's All Good",
+        16.1,
+        17.5,
+        "em"
+       ],
+       [
+        12,
+        "Momoka",
+        16.0,
+        16.0
+       ],
+       [
+        14,
+        "Brooklyn Daisy",
+        15.0,
+        16.0,
+        "em"
+       ]
+      ],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4OTAw/debello_64x64.png",
+      "silkc": "DEEP NAVY BLUE, WHITE DIAGONAL HALF, STRIPED SLEEVES, QUARTERED CAP"
+     },
+     {
+      "no": 6,
+      "time": "8:30pm",
+      "horse": "11. Acapulco Girl",
+      "price": "$3.90",
+      "gd": 7.2,
+      "pace": "on",
+      "fc": 4,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "TOP: highest 70/30 price-weighted blend (23%). Model 24% (rank 1), Sportsbet 21%. Strongest inputs: going record 10.0/10, distance record 10.0/10. Last starts 1-4-1-5-0 (latest first); 5 wins from 13 starts, 3 from 8 on Good. Price $3.90 pulled 17:58 AEST (Sportsbet).",
+      "gem": {
+       "horse": "5. Shako",
+       "price": "$5.50 / pl $1.80",
+       "why": "GEM (PLACE) 📍 7/12 points: placed top 3 in 4 of last 5 (+2); placed 10/12 at this track (+1); class drop (last start $85k race) (+1); fit: last run 13d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.80 fixed (Sportsbet 17:58 AEST). Old-rule shadow (no stake): 2. Heartoni $12.00 (Soft/Heavy winner, course winner, distance winner).",
+       "fc": 7,
+       "jk": "Cejay Graham",
+       "bar": 5,
+       "ff": "483313",
+       "fl": [
+        6.5,
+        5.5,
+        "18:03"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4OTAx/shako_64x64.png",
+       "silkc": "MAROON, NAVY SEAMS AND CAP"
+      },
+      "pl": 1.53,
+      "jk": "Jett Newman (a1.5)",
+      "bar": 4,
+      "ff": "0514x1",
+      "fl": [
+       6.0,
+       3.9,
+       "18:03"
+      ],
+      "map": [
+       [
+        13,
+        "Joy A Plenty",
+        17.2,
+        18.2
+       ],
+       [
+        11,
+        "Acapulco Girl",
+        16.9,
+        17.3
+       ],
+       [
+        2,
+        "Heartoni",
+        16.8,
+        18.4
+       ],
+       [
+        4,
+        "Pocket Full",
+        16.7,
+        18.3
+       ],
+       [
+        10,
+        "Wondereach",
+        16.6,
+        17.3
+       ],
+       [
+        15,
+        "Belthil",
+        16.3,
+        17.7,
+        "em"
+       ],
+       [
+        1,
+        "I Am Artie",
+        16.0,
+        17.8
+       ],
+       [
+        5,
+        "Shako",
+        16.0,
+        17.0
+       ],
+       [
+        12,
+        "Prince Of Parwan",
+        15.6,
+        17.9
+       ]
+      ],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4OTAx/acapulco-girl_64x64.png",
+      "silkc": "WHITE, OLD GOLD DIAGONAL HEARTS, SLEEVES AND CAP"
+     },
+     {
+      "no": 7,
+      "time": "9:00pm",
+      "horse": "3. Certify",
+      "price": "$3.90",
+      "gd": 6.87,
+      "pace": "on",
+      "fc": 2,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "TOP: highest 70/30 price-weighted blend (22%). Model 17% (rank 2), Sportsbet 22%. Strongest inputs: opening market 10.0/10, class 8.3/10. Last starts 4-3-0-7-1 (latest first); 2 wins from 9 starts, 1 from 4 on Good. Price $3.90 pulled 17:58 AEST (Sportsbet).",
+      "gem": {
+       "horse": "9. Misting",
+       "price": "$12.00 / pl $3.30",
+       "why": "GEM (PLACE) 📍 5/12 points: placed top 3 in 2 of last 5 (+1); placed 3/5 at this track (+1); class drop (last start $38k race) (+1); fit: last run 16d ago (+1); bad luck last start (\"Raced keenly in the early stages. Raced in restricted room n\") (+1). 3 places paid. Place $3.30 fixed (Sportsbet 17:58 AEST). Old-rule shadow (no stake): 9. Misting $12.00 (Soft/Heavy winner, course winner, distance winner).",
+       "fc": 5,
+       "jk": "Corey Sutherland (a1.5)",
+       "bar": 6,
+       "ff": "x83257",
+       "fl": [
+        11.0,
+        13.0,
+        "18:03"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4OTAy/misting_64x64.png",
+       "silkc": "BLACK, DARK BLUE DIAMOND, WHITE AND DARK BLUE STRIPED SLEEVES, WHITE CAP"
+      },
+      "pl": 1.57,
+      "jk": "Kyle Wilson-Taylor",
+      "bar": 9,
+      "ff": "170x34",
+      "fl": [
+       5.5,
+       3.9,
+       "18:03"
+      ],
+      "map": [
+       [
+        12,
+        "Blitzgal",
+        16.3,
+        16.7
+       ],
+       [
+        2,
+        "Buckenara",
+        16.2,
+        17.1
+       ],
+       [
+        17,
+        "Purposely",
+        16.1,
+        17.2,
+        "em"
+       ],
+       [
+        14,
+        "King Jakkal",
+        15.9,
+        17.5,
+        "em"
+       ],
+       [
+        1,
+        "Benzino",
+        15.8,
+        17.2
+       ],
+       [
+        3,
+        "Certify",
+        15.8,
+        17.5
+       ],
+       [
+        6,
+        "Mr Worthington",
+        15.7,
+        17.8
+       ],
+       [
+        9,
+        "Misting",
+        15.7,
+        17.7
+       ],
+       [
+        8,
+        "In Society",
+        15.6,
+        17.6
+       ],
+       [
+        18,
+        "Planned Encounter",
+        15.6,
+        17.3,
+        "em"
+       ],
+       [
+        11,
+        "Via Flaminia",
+        15.3,
+        17.3
+       ],
+       [
+        13,
+        "Star Of Paris",
+        null,
+        null
+       ]
+      ],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4OTAy/certify_64x64.png",
+      "silkc": "CERISE, FRENCH GREY MALTESE CROSS"
+     },
+     {
+      "no": 8,
+      "time": "9:30pm",
+      "horse": "5. Amelioration",
+      "price": "$5.00",
+      "gd": 7.17,
+      "pace": "mid",
+      "fc": 3,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "TOP: highest 70/30 price-weighted blend (19%). Model 23% (rank 1), Sportsbet 15%. Strongest inputs: trainer-jockey 10.0/10, distance record 8.5/10. Last starts 6-4-6-1-1 (latest first); 3 wins from 23 starts, 1 from 10 on Good. Model/market edge 1.52, so it carries the 🧠 EDGE tag. Price $5.00 pulled 17:58 AEST (Sportsbet).",
+      "gem": {
+       "horse": "9. Taradale",
+       "price": "$16.00 / pl $4.00",
+       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 3 of last 5 (+2); placed 2/4 at this distance (+1); early speed rank 1 — settles top 4 on the map (+1); class drop (last start $38k race) (+1); fit: last run 9d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $4.00 fixed (Sportsbet 17:58 AEST). Old-rule shadow (no stake): 12. Miss Dynamo $7.50 (Soft/Heavy winner, beaten <=2L last start, won in last 3, course winner, distance winner).",
+       "fc": 8,
+       "jk": "Rob Thorburn (a2)",
+       "bar": 12,
+       "ff": "642611",
+       "fl": [
+        11.0,
+        16.0,
+        "18:03"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4OTAz/taradale_64x64.png",
+       "silkc": "GREEN, PURPLE SLEEVES, QUARTERED CAP"
+      },
+      "pl": 1.91,
+      "jk": "Ben E Thompson",
+      "bar": 4,
+      "ff": "311646",
+      "fl": [
+       7.5,
+       5.0,
+       "18:03"
+      ],
+      "map": [
+       [
+        9,
+        "Taradale",
+        15.9,
+        16.8
+       ],
+       [
+        14,
+        "Lord Protector",
+        15.9,
+        17.4
+       ],
+       [
+        16,
+        "Papal Miss",
+        15.9,
+        17.5
+       ],
+       [
+        6,
+        "Makamae",
+        15.8,
+        17.0
+       ],
+       [
+        8,
+        "Chance De Lune",
+        15.6,
+        17.0
+       ],
+       [
+        4,
+        "Ring Bearer",
+        15.5,
+        17.4
+       ],
+       [
+        15,
+        "Giddy Gan's Joy",
+        15.4,
+        17.1
+       ],
+       [
+        5,
+        "Amelioration",
+        15.3,
+        17.3
+       ],
+       [
+        7,
+        "Don Stefano",
+        15.3,
+        17.1
+       ],
+       [
+        12,
+        "Miss Dynamo",
+        15.3,
+        16.9
+       ],
+       [
+        13,
+        "Rafa",
+        15.2,
+        16.4
+       ],
+       [
+        1,
+        "Innovates",
+        15.0,
+        17.0
+       ],
+       [
+        2,
+        "Ionaceltic",
+        null,
+        null
+       ]
+      ],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4OTAz/amelioration_64x64.png",
+      "silkc": "DEEP NAVY BLUE, WHITE DIAGONAL HALF, STRIPED SLEEVES, QUARTERED CAP"
+     }
+    ],
+    "multi": {
+     "legs": [
+      {
+       "no": 3,
+       "horse": "2. Cabaletto",
+       "price": "$1.60"
+      },
+      {
+       "no": 4,
+       "horse": "9. Creativity Miss",
+       "price": "$2.60"
+      },
+      {
+       "no": 6,
+       "horse": "11. Acapulco Girl",
+       "price": "$3.90"
+      }
+     ],
+     "odds": "$16.22"
     }
    }
   ],

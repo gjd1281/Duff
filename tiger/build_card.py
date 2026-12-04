@@ -20,19 +20,13 @@ import tiger_engine as E
 ALL_MEETINGS = [  # id, R&S slug, Sportsbet slug (sb), display name, going band (None = read from the live
                   # Sportsbet header), tz = hours local time is AHEAD of AEST (halves allowed: SA = 0.5),
                   # metro = locked v14 metro weights + jockey-only COMBO, rail, direction
-    # ---- Fri 4 Dec 2026 (Gavin "Run Tiger" + screenshot of Randwick Kensington, Mornington, Mudgee, Canberra).
-    #      Randwick Kensington = Sydney metro midweek -> metro weights; the other three country set.
-    #      Going: Sportsbet race headers 7:17-7:18 AEST (R&S race headers agree). All four tracks on AEDT (tz=1).
-    #      Direction = R&S past-run lines at that track (Kensington 2 clockwise, Mornington 32 anti,
-    #      Mudgee 3 clockwise, Canberra 67 clockwise). Rails: R&S meeting pages not fetched this run.
-    dict(id='rk', slug='randwick-kensington', sb='randwick-kensington', track='Randwick Kensington', band=None,
-         tz=1, metro=True, rail='not fetched', direction='clockwise'),
-    dict(id='mor', slug='mornington', sb='mornington', track='Mornington', band=None, tz=1, metro=False,
-         rail='not fetched', direction='anticlockwise'),
-    dict(id='mud', slug='mudgee', sb='mudgee', track='Mudgee', band=None, tz=1, metro=False,
-         rail='not fetched', direction='clockwise'),
-    dict(id='can', slug='canberra', sb='canberra', track='Canberra', band=None, tz=1, metro=False,
-         rail='not fetched', direction='clockwise'),
+    # ---- Fri 4 Dec 2026 NIGHT (Gavin "Tiger Cranbourne and sunny coast", 17:55 AEST). Both provincial -> country set.
+    #      Merged onto the 07:27 morning card (build_card.py cra sc --merge). Races already run at build time drop off.
+    #      Going: Sportsbet race headers 17:58 AEST. Rail + direction: R&S meeting pages 17:59 AEST.
+    dict(id='cra', slug='cranbourne', sb='cranbourne', track='Cranbourne', band=None, tz=1, metro=False,
+         rail='True entire circuit', direction='anticlockwise'),
+    dict(id='sc', slug='sunshine-coast', sb='sunshine-coast', track='Sunshine Coast', band=None, tz=0, metro=False,
+         rail='+9m entire', direction='clockwise'),
 ]
 # ---- run selection ----
 #   python3 build_card.py                      -> every meeting above
