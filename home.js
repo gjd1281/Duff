@@ -237,7 +237,7 @@ window.homeRender=home;
    It won't reload while you're typing a stake. Reload goes to a NEW address (?v=…), which
    forces iOS to fetch fresh files.
    RULE: bump APP_V here, "v" in version.json and the ?v= tags in index.html together. */
-var APP_V="20261205f",DTAG=null;
+var APP_V="20261205g",DTAG=null;
 function tag(){return fetch("data.json?t="+Date.now(),{method:"HEAD",cache:"no-store"}).then(function(r){
   return r.ok?(r.headers.get("ETag")||r.headers.get("Last-Modified")||""):null}).catch(function(){return null})}
 tag().then(function(t){DTAG=t});                                 // baseline = the data.json this page loaded

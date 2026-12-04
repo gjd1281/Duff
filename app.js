@@ -104,7 +104,7 @@ function silk2(p){var no=parseInt(p.horse,10)||"",box='<span class="nb2"'+(p.sil
 function mv2(p){var f=p.fl;if(!f||!f[0]||!f[1])return"";var ch=(f[1]-f[0])/f[0];if(Math.abs(ch)<.05)return"";
   return'<div class="mv2" style="color:var('+(ch<0?'--neon':'--red')+')">'+(ch<0?'backed':'drifted')+' from $'+(+f[0]).toFixed(2)+'</div>'}
 /* one pick row — used for BOTH the TOP and the GEM ("do exact for top and gem") */
-function pick2(kind,p,id,price,place,score){var cu=R[id]||"",isG=kind=="gem";
+function pick2(kind,p,id,price,place,score,cx){   /* cx = {m,r}: meeting + race, for the ⭐ Bet in <my app> button (bookies.js, 5 Dec 2026) */var cu=R[id]||"",isG=kind=="gem";
   return'<div class="pk2 '+(isG?'g2':'t2')+'">'
   +'<div class="ph2"><span class="lb2">'+(isG?'\uD83D\uDC8E GEM \u00b7 '+({W:'win bet',E:'each-way'}[G[id]]||'place bet'):'\uD83C\uDFAF TOP \u00b7 win bet')+'</span>'+(score||'')+'</div>'
   +'<div class="pr2">'+silk2(p)
@@ -114,13 +114,14 @@ function pick2(kind,p,id,price,place,score){var cu=R[id]||"",isG=kind=="gem";
   +'<div class="res r2" data-id="'+id+'" data-price="'+E(isG?p.price:price)+'"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button>'
   +'<input class="stk" inputmode="decimal" placeholder="$ stake" data-id="'+id+'" value="'+(S[id]||'')+'"></div>'
   +(isG?(function(){var t=G[id]||"P";return'<div class="gbt" data-id="'+id+'"><span>BET</span>'+[["P","Place"],["E","E-W"],["W","Win"]].map(function(o){return'<button data-t="'+o[0]+'" aria-pressed="'+(t==o[0])+'">'+o[1]+'</button>'}).join("")+(t=="E"?'<span class="gnote">stake each way</span>':'')+'</div>'})():'')
+  +(cx&&window.betBtn?window.betBtn(cx.m,cx.r,id,kind,p.horse,price):'')   /* ⭐ Bet in <my app>: copy the bet + open the app (bookies.js) */
   +'</div>'}
 function slat2(r,m,lbl){var a=adj(r,m),id=m.id+"-"+r.no+(r.alt?"-a":""),g=r.gem,fl=fsort(r.flags),hf=(r.why||(g&&g.why)||fl.length)?1:0,sx=m.sigMax||15;
   var tb=badge2('GD '+a.g.toFixed(2),band2("top",a.g)),gp=g?/(\d+)\/12 points/.exec(g.why||""):null;
   var gw=g?(/\$([\d.]+)/.exec(g.price||"")||[])[1]:null,gpl=g?(/pl \$([\d.]+)/.exec(g.price||"")||[])[1]:null;
   return'<article class="card c2"><div class="rh2"><span class="rn2">'+(lbl?E(m.track)+' · ':'')+'Race <b>'+r.no+'</b></span><span class="rt2">'+E(r.time||'')+'</span></div>'
-  +pick2("top",r,id,r.price,r.pl,tb)
-  +(g?pick2("gem",g,id+"-g",gw?'$'+(+gw).toFixed(2):g.price,gpl,gp?badge2(gp[1]+'/12 pts',band2("gem",+gp[1])):''):'')
+  +pick2("top",r,id,r.price,r.pl,tb,{m:m,r:r})
+  +(g?pick2("gem",g,id+"-g",gw?'$'+(+gw).toFixed(2):g.price,gpl,gp?badge2(gp[1]+'/12 pts',band2("gem",+gp[1])):'',{m:m,r:r}):'')
   +'<div class="ch2">'+(hf?'<button class="flagbtn" data-t="'+id+'">🚩 WHY ▾</button>':'')
   +'<span class="tg2">'+E((r.pace||"mid").toUpperCase())+' PACE</span>'+((r.stake||r.value)?'<span class="tg2" data-emo>🧠 EDGE</span>':'')+'<span class="tg2">SIG '+(r.fc||0)+'/'+sx+'</span></div>'
   +(hf?'<div class="flagpanel" id="fp-'+id+'" hidden style="margin:8px 12px 0;padding:9px 11px;background:rgba(0,0,0,.25);border-top:1px dashed rgba(var(--cyr),.25);font:400 12.5px/1.6 -apple-system,sans-serif;color:var(--txt2)">'
