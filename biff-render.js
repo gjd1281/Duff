@@ -142,9 +142,25 @@ function tigerSVG(){
   +'<circle cx="154" cy="170" r="2.5" fill="#1A1A1A"/><circle cx="144" cy="178" r="2.5" fill="#1A1A1A"/><circle cx="160" cy="182" r="2.5" fill="#1A1A1A"/>'
   +'</svg>';
 }
-function tigerScreen(){
+/* ---- PREMIERSHIP PRICES above the tiger (5 Dec 2026, Gavin 06:37: "Can you put prices for
+   premiership in NRL tab over the tiger?"). Reads data.json nrl.premiership =
+   {title, source, pulled, teams:[["Penrith Panthers",6.0], ...]} (shortest first). Nothing shows
+   if the key is missing. Prices are a snapshot: they only change when Claude re-pulls them. */
+function premBoard(n){
+  var P=n&&n.premiership; if(!P||!P.teams||!P.teams.length) return '';
+  var rows=P.teams.map(function(t,i){
+    return '<div class="tgp'+(i===0?' fav':'')+'"><span>'+esc(t[0])+'</span><b>$'+Number(t[1]).toFixed(2)+'</b></div>';
+  }).join('');
+  return '<div class="tg27prem">'
+    +'<div class="tg27pt">'+esc(P.title||'PREMIERSHIP')+'</div>'
+    +'<div class="tg27grid">'+rows+'</div>'
+    +'<div class="tg27src">'+esc(P.source||'')+(P.pulled?' &middot; '+esc(P.pulled):'')+'</div>'
+    +'</div>';
+}
+function tigerScreen(n){
   return '<div class="tg27" data-emo="1">'
     +'<div class="tg27eye">NRL OFF-SEASON</div>'
+    +premBoard(n)
     +tigerSVG()
     +'<div class="tg27big">LOOK OUT '+nextSeason()+'</div>'
     +'</div>';
@@ -157,6 +173,16 @@ TS.textContent=
 /* "massive": the tiger fills the phone width (up to 420px), with a slow breathe */
 +"#nb .tg27svg{width:92%;max-width:420px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 10px 30px rgba(242,140,40,.45));animation:tg27b 3.2s ease-in-out infinite}"
 +"#nb .tg27big{font:900 clamp(44px,15vw,76px)/.95 'Barlow Condensed',sans-serif;letter-spacing:1px;color:#F28C28;text-shadow:0 0 22px rgba(242,140,40,.55),0 4px 0 #1A1A1A;margin-top:14px}"
+/* premiership board: two columns of team + price, favourite in gold */
++"#nb .tg27prem{margin:6px 0 14px;padding:12px 12px 10px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:rgba(35,38,45,.85);text-align:left}"
++"#nb .tg27pt{font:800 15px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;color:#F28C28;margin-bottom:8px;text-align:center}"
+/* minmax(0,1fr): plain 1fr won't shrink below the longest name, which pushed the right column's prices off-screen (caught in test 5 Dec) */
++"#nb .tg27grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px}"
++"#nb .tgp{display:flex;justify-content:space-between;gap:6px;min-width:0;padding:4px 2px;border-bottom:1px solid rgba(255,255,255,.07);font:600 11.5px sans-serif;color:#D8D3C9}"
++"#nb .tgp span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
++"#nb .tgp b{flex:none;font:800 11.5px ui-monospace,monospace;color:#fff}"
++"#nb .tgp.fav span,#nb .tgp.fav b{color:#E0B354}"
++"#nb .tg27src{font:600 9.5px ui-monospace,monospace;color:#C7CBD3;margin-top:8px;text-align:center}"
 +"@keyframes tg27b{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}"
 +"@media (prefers-reduced-motion:reduce){#nb .tg27svg{animation:none}}";
 document.head.appendChild(TS);
@@ -170,7 +196,7 @@ window.nrl=function(){
   var R=loadR();
   if(!games.length){
     /* Off-season (Nov-Feb, or data.json nrl.offseason:true) -> the big tiger; otherwise the old message */
-    host.innerHTML=offSeason(n)?tigerScreen():'<div class="nempty">No NRL data loaded.</div>';
+    host.innerHTML=offSeason(n)?tigerScreen(n):'<div class="nempty">No NRL data loaded.</div>';
     return;
   }
   host.innerHTML =

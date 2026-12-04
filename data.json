@@ -4114,10 +4114,5 @@
    "odds": "$11.33"
   }
  },
- "nrl": {
-  "games": [],
-  "multis": [],
-  "engine": "GD ALGO V1",
-  "round": ""
- }
+ "nrl": {"games": [], "multis": [], "engine": "GD ALGO V1", "round": "", "premiership": {"title": "2027 PREMIERSHIP", "source": "Sportsbet Grand Final Winner 2027", "pulled": "6:37am 5 Dec", "teams": [["Panthers", 6.0], ["Roosters", 7.0], ["Dolphins", 8.5], ["Storm", 9.0], ["Rabbitohs", 9.5], ["Warriors", 11.0], ["Knights", 13.0], ["Broncos", 15.0], ["Sharks", 23.0], ["Bulldogs", 26.0], ["Raiders", 34.0], ["Dragons", 34.0], ["Sea Eagles", 36.0], ["Eels", 36.0], ["Cowboys", 41.0], ["Wests Tigers", 51.0], ["Titans", 56.0], ["Bears", 201.0]]}}
 }
