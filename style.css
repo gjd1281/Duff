@@ -8,11 +8,6 @@ header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,var(--v
 .mark{position:relative;display:flex;align-items:baseline;gap:9px}
 .mark::before{content:"\1F405";position:absolute;left:-14px;top:50%;transform:translateY(-50%);font-size:62px;opacity:.13;filter:grayscale(1) brightness(1.7);pointer-events:none;z-index:0}
 .mark h1,.mark em{position:relative;z-index:1}
-/* 5 Dec 2026: tiger logo (tiger.svg, same drawing as the NRL off-season tiger) beside DUFFS WAY.
-   data-emo on the <img> keeps its real colours in Day mode (app.js flip-back list).
-   The old faint grey 🐅 behind the title (.mark::before) is switched off so there aren't two tigers. */
-.mark .mlogo{width:40px;height:40px;align-self:center;flex:none;filter:drop-shadow(0 2px 8px rgba(242,140,40,.45));position:relative;z-index:1}
-.mark::before{content:none}
 .mark h1{font-size:30px;font-weight:800;line-height:1;letter-spacing:.01em}
 .mark h1 span{color:var(--bulb);text-shadow:0 0 20px rgba(var(--bulbr),.5)}
 .mark em{font:800 15px "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.2em;color:var(--neon);border:1px solid var(--line);border-radius:5px;padding:2px 7px;text-shadow:0 0 14px rgba(var(--neonr),.5)}
