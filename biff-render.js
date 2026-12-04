@@ -82,6 +82,86 @@ function multiBlock(m){
     +'<div class="nmo">'+esc(m.odds||"")+'</div></div>';
 }
 
+/* =====================================================================
+   OFF-SEASON TIGER (5 Dec 2026)
+   WHAT: when the NRL tab is opened in the off-season and there are no games
+         in data.json, the tab shows one massive tiger and "LOOK OUT 2027".
+   WHY:  Gavin 5 Dec 06:32: "In off season when NRL tab is picked put a massive
+         tiger on the page and say 'Look out 2027'".
+   RULES:
+   - Off-season = November to February (the NRL runs March to early October),
+     or data.json nrl.offseason === true to force it. In season with no games
+     loaded, the old "No NRL data loaded." line still shows.
+   - The year is the NEXT season: Nov-Dec 2026 -> 2027, Jan-Feb 2027 -> 2027.
+   - The tiger is an original drawing (plain shapes, no club logo).
+   - Day mode inverts the whole page; the wrapper carries data-emo, which is on
+     the Day flip-back list in app.js, so the tiger keeps its real colours.
+   ===================================================================== */
+function offSeason(n){
+  if(n&&n.offseason===true) return true;
+  var m=new Date().getMonth();                 /* 0 = Jan ... 10 = Nov, 11 = Dec */
+  return m>=10||m<=1;
+}
+function nextSeason(){
+  var d=new Date(); return d.getMonth()>=10?d.getFullYear()+1:d.getFullYear();
+}
+function tigerSVG(){
+  /* 240x240 tiger head: ears, orange face, white cheeks/muzzle, black stripes,
+     green eyes, pink nose. Colours are fixed hex (it's a picture, not theme UI). */
+  return ''
+  +'<svg class="tg27svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-label="Tiger">'
+  /* ears */
+  +'<circle cx="52" cy="58" r="30" fill="#F28C28"/><circle cx="188" cy="58" r="30" fill="#F28C28"/>'
+  +'<circle cx="52" cy="58" r="16" fill="#1A1A1A"/><circle cx="188" cy="58" r="16" fill="#1A1A1A"/>'
+  +'<circle cx="54" cy="61" r="9" fill="#FFF3E0"/><circle cx="186" cy="61" r="9" fill="#FFF3E0"/>'
+  /* head */
+  +'<ellipse cx="120" cy="128" rx="96" ry="90" fill="#F28C28"/>'
+  /* forehead stripes */
+  +'<path d="M120 40 l-9 30 l9 12 l9 -12 z" fill="#1A1A1A"/>'
+  +'<path d="M92 46 q6 18 -2 34" stroke="#1A1A1A" stroke-width="7" fill="none" stroke-linecap="round"/>'
+  +'<path d="M148 46 q-6 18 2 34" stroke="#1A1A1A" stroke-width="7" fill="none" stroke-linecap="round"/>'
+  /* side stripes */
+  +'<path d="M26 112 q22 2 34 12" stroke="#1A1A1A" stroke-width="8" fill="none" stroke-linecap="round"/>'
+  +'<path d="M28 140 q20 -2 32 4" stroke="#1A1A1A" stroke-width="7" fill="none" stroke-linecap="round"/>'
+  +'<path d="M214 112 q-22 2 -34 12" stroke="#1A1A1A" stroke-width="8" fill="none" stroke-linecap="round"/>'
+  +'<path d="M212 140 q-20 -2 -32 4" stroke="#1A1A1A" stroke-width="7" fill="none" stroke-linecap="round"/>'
+  /* white cheeks + muzzle */
+  +'<ellipse cx="88" cy="168" rx="40" ry="32" fill="#FFF3E0"/><ellipse cx="152" cy="168" rx="40" ry="32" fill="#FFF3E0"/>'
+  +'<ellipse cx="120" cy="190" rx="30" ry="24" fill="#FFF3E0"/>'
+  /* eyes: white, green iris, slit pupil, black brow */
+  +'<ellipse cx="86" cy="116" rx="17" ry="13" fill="#fff"/><ellipse cx="154" cy="116" rx="17" ry="13" fill="#fff"/>'
+  +'<circle cx="88" cy="117" r="9" fill="#3FBF5F"/><circle cx="152" cy="117" r="9" fill="#3FBF5F"/>'
+  +'<ellipse cx="88" cy="117" rx="2.6" ry="8" fill="#111"/><ellipse cx="152" cy="117" rx="2.6" ry="8" fill="#111"/>'
+  +'<path d="M64 102 q22 -12 42 2" stroke="#1A1A1A" stroke-width="6" fill="none" stroke-linecap="round"/>'
+  +'<path d="M176 102 q-22 -12 -42 2" stroke="#1A1A1A" stroke-width="6" fill="none" stroke-linecap="round"/>'
+  /* nose + mouth */
+  +'<path d="M104 150 h32 l-16 18 z" fill="#E86A7A"/>'
+  +'<path d="M120 168 v10 M120 178 q-12 12 -24 4 M120 178 q12 12 24 4" stroke="#1A1A1A" stroke-width="4" fill="none" stroke-linecap="round"/>'
+  /* whisker dots */
+  +'<circle cx="86" cy="170" r="2.5" fill="#1A1A1A"/><circle cx="96" cy="178" r="2.5" fill="#1A1A1A"/><circle cx="80" cy="182" r="2.5" fill="#1A1A1A"/>'
+  +'<circle cx="154" cy="170" r="2.5" fill="#1A1A1A"/><circle cx="144" cy="178" r="2.5" fill="#1A1A1A"/><circle cx="160" cy="182" r="2.5" fill="#1A1A1A"/>'
+  +'</svg>';
+}
+function tigerScreen(){
+  return '<div class="tg27" data-emo="1">'
+    +'<div class="tg27eye">NRL OFF-SEASON</div>'
+    +tigerSVG()
+    +'<div class="tg27big">LOOK OUT '+nextSeason()+'</div>'
+    +'</div>';
+}
+(function(){   /* styles for the off-season tiger (own block, #nb-scoped like the rest of The Biff) */
+var TS=document.createElement('style');
+TS.textContent=
+ "#nb .tg27{text-align:center;padding:18px 0 26px}"
++"#nb .tg27eye{font:700 11px ui-monospace,monospace;letter-spacing:3px;color:#E0B354;margin-bottom:6px}"
+/* "massive": the tiger fills the phone width (up to 420px), with a slow breathe */
++"#nb .tg27svg{width:92%;max-width:420px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 10px 30px rgba(242,140,40,.45));animation:tg27b 3.2s ease-in-out infinite}"
++"#nb .tg27big{font:900 clamp(44px,15vw,76px)/.95 'Barlow Condensed',sans-serif;letter-spacing:1px;color:#F28C28;text-shadow:0 0 22px rgba(242,140,40,.55),0 4px 0 #1A1A1A;margin-top:14px}"
++"@keyframes tg27b{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}"
++"@media (prefers-reduced-motion:reduce){#nb .tg27svg{animation:none}}";
+document.head.appendChild(TS);
+})();
+
 window.nrl=function(){
   var host=document.getElementById('nb');
   if(!host) return;
@@ -89,7 +169,8 @@ window.nrl=function(){
   var games=n.games||[];
   var R=loadR();
   if(!games.length){
-    host.innerHTML='<div class="nempty">No NRL data loaded.</div>';
+    /* Off-season (Nov-Feb, or data.json nrl.offseason:true) -> the big tiger; otherwise the old message */
+    host.innerHTML=offSeason(n)?tigerScreen():'<div class="nempty">No NRL data loaded.</div>';
     return;
   }
   host.innerHTML =
