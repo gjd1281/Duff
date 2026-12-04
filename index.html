@@ -2,10 +2,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#04120E"><title>Duffs Way</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261205c">
-<script src="app.js?v=20261205c" defer></script>
-<script src="home.js?v=20261205c" defer></script>
-<script src="plan.js?v=20261205c" defer></script><!-- 💵 Bet plan (3 Dec) -->
+<link rel="stylesheet" href="style.css?v=20261205d">
+<script src="app.js?v=20261205d" defer></script>
+<script src="home.js?v=20261205d" defer></script>
+<script src="plan.js?v=20261205d" defer></script><!-- 💵 Bet plan (3 Dec) -->
 </head><body>
 <div id="toast"><span id="toastText"></span></div>
 <header><div class="w">
@@ -85,18 +85,28 @@
 <p><b>Home</b> &mdash; next to jump across every meeting, your multis leg by leg, and the day's tally. Put a stake in the $ box on any pick to count it in the profit. Results fill in by themselves once the card is settled; your own tap always wins.</p></div>
 
 <div class="sec">Bookmakers</div>
+<!-- BOOKMAKER LINKS -> open the APP when it's installed (5 Dec 2026, Gavin: "Can you put link to sports bet
+     app as well as other betting agencies? Current takes to site").
+     HOW: iPhone hands a normal https link to the bookie's app ("universal link") only if that exact
+     path is listed in the bookie's apple-app-site-association file (fetched 5 Dec 06:45 AEST):
+       Sportsbet  lists /racing-schedule, /betting ... but NOT "/"  -> the old root link always opened the site
+       Ladbrokes  lists "/" and "/next-to-go"     Neds  lists "/" and "/next-to-go"
+       Bet365     lists "*" (everything)          TAB   lists "*" (everything)
+     No app installed -> the same link simply opens the website, so nothing breaks. -->
 <div class="bk">
-<a href="https://www.sportsbet.com.au" target="_blank" rel="noopener">Sportsbet</a>
-<a href="https://www.bet365.com.au" target="_blank" rel="noopener">Bet365</a>
-<a href="https://www.ladbrokes.com.au" target="_blank" rel="noopener">Ladbrokes</a>
+<a href="https://www.sportsbet.com.au/racing-schedule" target="_blank" rel="noopener">Sportsbet</a>
+<a href="https://www.tab.com.au/" target="_blank" rel="noopener">TAB</a>
+<a href="https://www.ladbrokes.com.au/next-to-go" target="_blank" rel="noopener">Ladbrokes</a>
+<a href="https://www.neds.com.au/next-to-go" target="_blank" rel="noopener">Neds</a>
+<a href="https://www.bet365.com.au/" target="_blank" rel="noopener">Bet365</a>
 </div>
 
 <p class="ft">DUFFS WAY &middot; TIGER v12 RACING ENGINE &middot; GD ALGO V1 LEAGUE ENGINE<br>Model output, not advice. Gamble responsibly &mdash; 1800 858 858.</p>
 
 <div class="strike" id="sb"><b id="sr">&mdash;</b><small>STRIKE RATE<br><span id="sc">No races marked</span></small><button id="rst">Clear</button></div>
-</main><script src="biff-render.js?v=20261205c" defer></script>
+</main><script src="biff-render.js?v=20261205d" defer></script>
 
-<script src="biff.js?v=20261205c" defer></script>
-<script src="biff-style.js?v=20261205c" defer></script>
-<script src="biff-logic.js?v=20261205c" defer></script>
+<script src="biff.js?v=20261205d" defer></script>
+<script src="biff-style.js?v=20261205d" defer></script>
+<script src="biff-logic.js?v=20261205d" defer></script>
 </body></html>

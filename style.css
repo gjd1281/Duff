@@ -73,8 +73,8 @@ header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,var(--v
 .tier{display:grid;gap:7px}
 .tier div{display:flex;gap:11px;align-items:center;font:500 12px "IBM Plex Mono",monospace;color:var(--dim)}
 .tier em{font-style:normal;font-size:15px;letter-spacing:1px;min-width:74px}
-.bk{display:flex;gap:8px;margin:16px 0 28px}
-.bk a{flex:1;text-align:center;text-decoration:none;border:1px solid var(--line);background:var(--deep);color:var(--chalk);border-radius:var(--r);padding:12px 4px;font:700 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.16em}
+.bk{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 28px}  /* wrap: 5 bookies since 5 Dec 2026 (3 + 2 rows) */
+.bk a{flex:1 1 30%;text-align:center;text-decoration:none;border:1px solid var(--line);background:var(--deep);color:var(--chalk);border-radius:var(--r);padding:12px 4px;font:700 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.16em}
 .ft{font-size:10.5px;color:var(--dim);text-align:center;padding-bottom:22px;line-height:1.7;letter-spacing:.04em}
 .bn{border:1px solid rgba(var(--bulbr),.4);background:rgba(var(--bulbr),.08);color:var(--bulb);border-radius:var(--r);padding:10px 13px;font-size:12px;margin-bottom:12px}
 .meet{font:700 10px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:var(--neon);text-transform:uppercase}
