@@ -2,16 +2,28 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#04120E"><title>Duffs Way</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261205d">
-<script src="app.js?v=20261205d" defer></script>
-<script src="home.js?v=20261205d" defer></script>
-<script src="plan.js?v=20261205d" defer></script><!-- 💵 Bet plan (3 Dec) -->
+<link rel="stylesheet" href="style.css?v=20261205f">
+<script src="app.js?v=20261205f" defer></script>
+<script src="home.js?v=20261205f" defer></script>
+<script src="plan.js?v=20261205f" defer></script><!-- 💵 Bet plan (3 Dec) -->
 </head><body>
 <div id="toast"><span id="toastText"></span></div>
 <header><div class="w">
 <div class="br">
 <div class="mark"><h1>Duffs<span>Way</span></h1><em>V12</em></div>
 <div id="stamp">TIGER v12</div><div id="sub2"></div><!-- Race card 2.0: short card date/time under the logo -->
+<!-- BOOKIE APP BUTTONS up the top (5 Dec 2026, Gavin: "make like the app pic and put it up the top next to
+     duffs way" -> "No not the tiger. The apps for betting"). One small app-style tile per bookie.
+     Picture = the bookie's own site icon via Google's favicon service (same host for all five); if it
+     won't load, the tile shows short letters instead (onerror). Links are the same app-opening links
+     as the Bookmakers row at the bottom of Racing (see the note there). -->
+<nav class="bkt" aria-label="Betting apps">
+<a href="https://www.sportsbet.com.au/racing-schedule" target="_blank" rel="noopener"><i data-emo="1"><img src="https://www.google.com/s2/favicons?domain=sportsbet.com.au&amp;sz=64" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='SB'"></i><b>Sportsbet</b></a>
+<a href="https://www.tab.com.au/" target="_blank" rel="noopener"><i data-emo="1"><img src="https://www.google.com/s2/favicons?domain=tab.com.au&amp;sz=64" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='TAB'"></i><b>TAB</b></a>
+<a href="https://www.ladbrokes.com.au/next-to-go" target="_blank" rel="noopener"><i data-emo="1"><img src="https://www.google.com/s2/favicons?domain=ladbrokes.com.au&amp;sz=64" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='LAD'"></i><b>Ladbrokes</b></a>
+<a href="https://www.neds.com.au/next-to-go" target="_blank" rel="noopener"><i data-emo="1"><img src="https://www.google.com/s2/favicons?domain=neds.com.au&amp;sz=64" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='NEDS'"></i><b>Neds</b></a>
+<a href="https://www.bet365.com.au/" target="_blank" rel="noopener"><i data-emo="1"><img src="https://www.google.com/s2/favicons?domain=bet365.com.au&amp;sz=64" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='365'"></i><b>Bet365</b></a>
+</nav>
 </div>
 <div class="seg"><button id="mH" aria-selected="false">Home</button><button id="mR" aria-selected="true">Racing</button><button id="mN" aria-selected="false">NRL</button></div>
 </div></header>
@@ -104,9 +116,9 @@
 <p class="ft">DUFFS WAY &middot; TIGER v12 RACING ENGINE &middot; GD ALGO V1 LEAGUE ENGINE<br>Model output, not advice. Gamble responsibly &mdash; 1800 858 858.</p>
 
 <div class="strike" id="sb"><b id="sr">&mdash;</b><small>STRIKE RATE<br><span id="sc">No races marked</span></small><button id="rst">Clear</button></div>
-</main><script src="biff-render.js?v=20261205d" defer></script>
+</main><script src="biff-render.js?v=20261205f" defer></script>
 
-<script src="biff.js?v=20261205d" defer></script>
-<script src="biff-style.js?v=20261205d" defer></script>
-<script src="biff-logic.js?v=20261205d" defer></script>
+<script src="biff.js?v=20261205f" defer></script>
+<script src="biff-style.js?v=20261205f" defer></script>
+<script src="biff-logic.js?v=20261205f" defer></script>
 </body></html>
