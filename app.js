@@ -262,7 +262,9 @@ var b=e.target.closest(".res button");if(!b)return;var wrap=b.parentNode,id=wrap
 if(R[id]==v){delete R[id];b.classList.remove("on")}else{R[id]=v;wrap.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
 var pr=num(wrap.dataset.price);
 if(v=="W"&&pr>=12)toast("Your shout",0);
-else if(v=="L"&&pr>0&&pr<3)toast("Don\u2019t back against me",1)}
+/* 5 Dec 2026 Gavin: "remove 'don't back against me' when tab is pressed" — the L-tap toast on a
+   sub-$3 pick is gone. "Your shout" on a $12+ winner stays (not asked to remove). */
+}
 var gw=document.querySelector('.gwon[data-gid="'+id+'"]');if(gw)gw.hidden=R[id]!="W";   /* GEM \uD83C\uDFC6 WON badge follows the tap (2 Dec) */
 sv();strike()};
 $("#rst").onclick=function(){R={};sv();racing();strike()};
