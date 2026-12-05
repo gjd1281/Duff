@@ -140,7 +140,10 @@ def score_race(rs, sb, going_band, track_name, handicap, metro=False):
     """rs = parse_race() output, sb = parse_sb() output. Returns runner rows (no probabilities yet).
     metro=True -> locked v14 metro weights + jockey-only COMBO (2 Dec 2026)."""
     dist = rs.get('dist') or sb.get('dist')
-    live = [n for n, v in sb['runners'].items() if not v['scr'] and not v['em'] and 'win' in v]
+    # EMERGENCIES (Gavin 5 Dec 2026 10:09 "Change"): an Em still unscratched and priced on the Sportsbet page after
+    # race-morning scratchings is scored as a runner. 5 Dec: DMB R10 Em Military Tycoon was the $3.90 fav and the
+    # book without Ems was 0.90; Sportsbet + Ladbrokes both list unscratched Ems in the final field.
+    live = [n for n, v in sb['runners'].items() if not v['scr'] and 'win' in v]
     n = len(live)
     rows = []
     wt_key = 'WEIGHT'
