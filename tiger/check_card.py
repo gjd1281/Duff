@@ -276,25 +276,27 @@ for m in meets:
     for rno, h, tag in lines:
         x = runner(m['id'], rno, h)
         if not x: ok = False; ev.append(f'{m["id"]} R{rno} {tag} {h}: number not on page'); continue
-        if x['scr'] or x['em']: ok = False; ev.append(f'{m["id"]} R{rno} {tag} {h} scr={x["scr"]} em={x["em"]}')
-ems = [f'{k[0]}R{k[1]} #{n}' for k, v in SB.items() for n, x in v['runners'].items() if x['em']]
+        # priced Ems are runners (5 Dec rule); an unpriced Em on the card is still a FAIL
+        if x['scr'] or (x['em'] and not x.get('win')): ok = False; ev.append(f'{m["id"]} R{rno} {tag} {h} scr={x["scr"]} em={x["em"]}')
+ems = [f'{k[0]}R{k[1]} #{n}' for k, v in SB.items() for n, x in v['runners'].items() if x['em'] and not x['scr']]
 scr = [f'{k[0]}R{k[1]} #{n}' for k, v in SB.items() for n, x in v['runners'].items() if x['scr']]
-ev.append('emergencies on pages (all must be off the card): ' + (', '.join(ems) or 'none'))
+ev.append('unscratched emergencies on pages (scored as runners when priced, 5 Dec rule): ' + (', '.join(ems) or 'none'))
 ev.append('scratchings on pages (all must be off the card): ' + (', '.join(scr) or 'none'))
 rep('4', ok, ev)
 
 # ================================================================ 4b field size -> GEM place terms
-# Live field = not scratched, not emergency. Builder wording: <=4 "no place betting",
+# Live field = not scratched (priced emergencies count since 5 Dec). Builder wording: <=4 "no place betting",
 # 5-7 "2 places paid", 8+ "3 places paid". A <=4 field must also be WIN-ONLY on the page.
 ev, ok = [], True
 for m in meets:
     row = []
     for r in m['races']:
         v = SB[(m['id'], r['no'])]
-        n = len([x for x in v['runners'].values() if not x['scr'] and not x['em']])
+        n = len([x for x in v['runners'].values() if not x['scr'] and (not x['em'] or x.get('win'))])
         expect = 'no place betting' if n <= 4 else ('2 places paid' if n <= 7 else '3 places paid')
         tag = ''
-        if expect not in r['gem']['why']: ok = False; tag += f' <-- why lacks "{expect}"'
+        if expect not in r['gem']['why'].lower():  # builder capitalises 'No place betting' (5 Dec fix)
+            ok = False; tag += f' <-- why lacks "{expect}"'
         if n <= 4 and v['place_mkt']: ok = False; tag += ' <-- page still has place column'
         row.append(f'R{r["no"]} {n}{tag}')
     ev.append(f'{m["id"]} live starters: ' + ', '.join(row))
@@ -397,7 +399,7 @@ ev, ok = [f'K builder-inputs {K1:.3f} (solved {K1s:.3f}), K my-prices {K2:.3f} (
 for key in CARDED:
     rows = A[key][0]
     r = next(r for m in meets if m['id'] == key[0] for r in m['races'] if r['no'] == key[1])
-    live_pg = [n for n, x in SB[key]['runners'].items() if not x['scr'] and not x['em'] and x.get('win')]
+    live_pg = [n for n, x in SB[key]['runners'].items() if not x['scr'] and x.get('win')]
     miss = sorted(set(live_pg) - {x['no'] for x in rows})
     if miss: ok = False; ev.append(f'{key} live page runners missing from engine rows (no R&S form): {miss}')
     p = {x['no']: x['p'] for x in rows}
