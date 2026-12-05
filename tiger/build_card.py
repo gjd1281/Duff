@@ -110,24 +110,36 @@ for m in card:
         rows = sorted(R['rows'], key=lambda x: -x['blend'])
         pulled = R['sb'].get('pulled', '?')
         nrun = rows[0]['n']
-        # LOW RULE (Gavin 5 Dec 2026 06:22/06:28: "Just leave out Lows, and pick the next best that the engine
-        # produces" / "Don't remove off the card"). App score = gd raw (6 + 5p) + app.js adj() wet pace shift
-        # (+0.30 on pace / -0.30 back, only when the condition text says Soft/Heavy). Under 7.00 = LOW on the app.
-        # If the blend #1 is LOW: TOP = next runner in blend order scoring MID+ (7.00+); if none, the runner with
-        # the highest full-model probability among the rest. No race comes off the card. K is untouched.
-        def pace_of(x):
-            return 'on' if (x['aes_rank'] or 9) <= max(1, nrun // 3) else ('back' if (x['aes_rank'] or 0) > nrun - nrun // 3 else 'mid')
-        def app_score(x):
-            g = round(6 + 5 * x['p'], 2)
-            if M['band'] in ('Soft', 'Heavy'):
-                g += .3 if pace_of(x) == 'on' else -.3 if pace_of(x) == 'back' else 0
-            return round(g, 2)
+        # EDGE TOP (Gavin 5 Dec 2026 11:13-11:19: "things that come in deserve more points", "I don't want the
+        # two shortest all the time", "find an edge to be different from markets", "Yes push"). Replaces the
+        # 06:22 LOW rule. TOP = highest EDGE SCORE:
+        #   base   = model^0.5 x market^0.5  (form weight raised from 0.3 to 0.5, so price matters less)
+        #   x 1.15 came in   (live win price <= 90% of Sportsbet open)   x 0.90 drifted (>= 110% of open)
+        #   x 1.10 bad luck last start (stewards: held up, checked, slow away...)
+        #   x 1.10 finishing speed top 3 in the race (R&S AFS rank)
+        #   x 1.10 strong GEM form score (8+ of 12 points)
+        # A favourite still gets the TOP when its form and signals back it. Multis use edge score order.
+        # Nothing is filtered: every race keeps a TOP. Shadow at settle: the plain 70/30 blend #1.
+        def edge_score(x):
+            sc = (x['p'] ** 0.5) * (x['mkt'] ** 0.5)
+            op, win = x['sr'].get('open'), x['sr'].get('win')
+            sig = []
+            if op and win and win <= 0.9 * op: sc *= 1.15; sig.append('came in $%.2f→$%.2f' % (op, win))
+            elif op and win and win >= 1.1 * op: sc *= 0.90; sig.append('drifted $%.2f→$%.2f' % (op, win))
+            runs = x['rr'].get('runs') or []
+            if runs and E.bad_luck(runs[0]): sc *= 1.10; sig.append('bad luck last start')
+            if x.get('afs_rank') and x['afs_rank'] <= 3: sc *= 1.10; sig.append('finishing speed #%d' % x['afs_rank'])
+            gp = sum(p for _, p in E.gem_points(x, R['rs'], M['band']))
+            if gp >= 8: sc *= 1.10; sig.append('form points %d/12' % gp)
+            return sc, sig
+        for x in R['rows']:
+            x['edge_sc'], x['edge_sig'] = edge_score(x)
+        tot = sum(x['edge_sc'] for x in R['rows'])
+        for x in R['rows']:
+            x['edge_p'] = x['edge_sc'] / tot
+        blend1 = rows[0]
+        top = max(R['rows'], key=lambda x: x['edge_sc'])
         low_swap = None
-        top = rows[0]
-        if app_score(top) < 7.0:
-            mids = [x for x in rows[1:] if app_score(x) >= 7.0]
-            top = mids[0] if mids else max(rows[1:], key=lambda x: x['p'])
-            low_swap = (rows[0], 'next MID+ runner in blend order' if mids else 'no MID+ runner, so highest model score among the rest')
         mrank = 1 + sum(1 for x in R['rows'] if x['p'] > top['p'])
         strong = sorted(top['v'].items(), key=lambda kv: -kv[1])[:2]
         edge = top['edge'] >= 1.25
@@ -137,11 +149,10 @@ for m in card:
             ', '.join('%s %.1f/10' % (NICE[k], v) for k, v in strong), form_line(top),
             (' Model/market edge %.2f, so it carries the 🧠 EDGE tag.' % top['edge']) if edge else '',
             money(top['sr']['win']), pulled)
-        if low_swap:
-            lo = low_swap[0]
-            why = ('LOW RULE: blend #1 %d. %s %s rated LOW on the app (%.2f), so TOP = %s. ' % (
-                lo['no'], lo['name'], money(lo['sr']['win']), app_score(lo), low_swap[1])) + why.replace(
-                'TOP: highest 70/30 price-weighted blend', 'TOP: 70/30 price-weighted blend', 1)
+        why = ('EDGE TOP (%d%% edge score)%s. ' % (round(top['edge_p'] * 100),
+               (': ' + ', '.join(top['edge_sig'])) if top['edge_sig'] else ', no bonus signals')) + \
+              (('Plain 70/30 blend pick would be %d. %s %s (shadow). ' % (blend1['no'], blend1['name'], money(blend1['sr']['win'])))
+               if blend1['no'] != top['no'] else '') + why.replace('TOP: highest 70/30 price-weighted blend', 'TOP: 70/30 price-weighted blend', 1)
         # 🌧️ WET EDGE shadow (15 Oct rule): official Soft 7+ only, unstaked. Model's highest-prob
         # runner priced $6–$21, model rank top 3, prob floor Soft 7 12% / Heavy 8 10% / Heavy 9-10 8%.
         if M.get('rating', 0) >= 7:
@@ -185,9 +196,9 @@ for m in card:
                            # Race card 2.0: show win AND place for TOP like the GEM). Display only; None
                            # when Sportsbet has no place market (4 or fewer runners).
                            'pl': top['sr'].get('place')})
-        tops.append((top['blend'], R['no'], top))
+        tops.append((top['edge_p'], R['no'], top))
         we = R.get('wet_edge')
-        if low_swap: summary.append('   (LOW rule: replaced blend #1 %d. %s %s)' % (low_swap[0]['no'], low_swap[0]['name'], money(low_swap[0]['sr']['win'])))
+        if blend1['no'] != top['no']: summary.append('   (EDGE: blend #1 was %d. %s %s)' % (blend1['no'], blend1['name'], money(blend1['sr']['win'])))
         summary.append('%s R%d %s %s%s · GEM %s %s (%d/12)%s · pulled %s' % (
             M['id'].upper(), R['no'], races_json[-1]['horse'], money(top['sr']['win']), '🧠' if edge else '',
             gem['horse'] if gem else '-', gem['price'] if gem else '', gem['fc'] if gem else 0,
