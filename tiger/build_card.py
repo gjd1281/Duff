@@ -20,13 +20,20 @@ import tiger_engine as E
 ALL_MEETINGS = [  # id, R&S slug, Sportsbet slug (sb), display name, going band (None = read from the live
                   # Sportsbet header), tz = hours local time is AHEAD of AEST (halves allowed: SA = 0.5),
                   # metro = locked v14 metro weights + jockey-only COMBO, rail, direction
-    # ---- Fri 4 Dec 2026 NIGHT (Gavin "Tiger Cranbourne and sunny coast", 17:55 AEST). Both provincial -> country set.
-    #      Merged onto the 07:27 morning card (build_card.py cra sc --merge). Races already run at build time drop off.
-    #      Going: Sportsbet race headers 17:58 AEST. Rail + direction: R&S meeting pages 17:59 AEST.
-    dict(id='cra', slug='cranbourne', sb='cranbourne', track='Cranbourne', band=None, tz=1, metro=False,
-         rail='True entire circuit', direction='anticlockwise'),
-    dict(id='sc', slug='sunshine-coast', sb='sunshine-coast', track='Sunshine Coast', band=None, tz=0, metro=False,
-         rail='+9m entire', direction='clockwise'),
+    # ---- Sat 5 Dec 2026 (scheduled Saturday full run 09:39 AEST). Metro set at ROS/DMB/MOR/ASC; no Melbourne
+    #      metro today -> Ballarat (country stand-in, country set). Going: Sportsbet race headers 09:42 AEST.
+    #      Rails: bets.com.au Saturday Track Reports (Fri 4 Dec) + R&S meeting pages; MOR rail not found.
+    #      Direction: R&S track details (Ballarat anti-clockwise, Rosehill clockwise).
+    dict(id='bal', slug='ballarat', sb='ballarat', track='Ballarat', band=None, tz=1, metro=False,
+         rail='+2m entire circuit', direction='anticlockwise'),
+    dict(id='ros', slug='rosehill', sb='rosehill', track='Rosehill', band=None, tz=1, metro=True,
+         rail='+4m entire', direction='clockwise'),
+    dict(id='dmb', slug='doomben', sb='doomben', track='Doomben', band=None, tz=0, metro=True,
+         rail='+4m entire circuit', direction='clockwise'),
+    dict(id='mor', slug='morphettville-parks', sb='morphettville', track='Morphettville', band=None, tz=0.5, metro=True,
+         rail='not fetched', direction='anticlockwise'),
+    dict(id='asc', slug='ascot', sb='ascot', track='Ascot', band=None, tz=-2, metro=True,
+         rail='True', direction='anticlockwise'),
 ]
 # ---- run selection ----
 #   python3 build_card.py                      -> every meeting above
@@ -68,7 +75,7 @@ for M in MEETINGS:
             continue                                  # race run / about to jump — off the card
         hcp = any(k in sb.get('title', '') for k in ('Hcp', '(Bm', 'Bm', 'Benchmark', 'Rating'))
         rows = E.score_race(rs, sb, M['band'], M['track'], hcp, metro=M.get('metro', False))
-        live = [n for n, v in sb['runners'].items() if not v['scr'] and not v['em'] and 'win' in v]
+        live = [n for n, v in sb['runners'].items() if not v['scr'] and 'win' in v]   # priced Ems count (5 Dec rule)
         if len(rows) < len(live):   # completeness gate: a runner with no form page is never filled with a default
             print('DROPPED %s R%s: form for %d of %d live runners (R&S page incomplete)' % (M['id'], rn, len(rows), len(live)))
             continue
@@ -101,7 +108,26 @@ for m in card:
     M = m['M']; BAND = M['band']; races_json = []; tops = []
     for R in m['races']:
         rows = sorted(R['rows'], key=lambda x: -x['blend'])
-        top = rows[0]; pulled = R['sb'].get('pulled', '?')
+        pulled = R['sb'].get('pulled', '?')
+        nrun = rows[0]['n']
+        # LOW RULE (Gavin 5 Dec 2026 06:22/06:28: "Just leave out Lows, and pick the next best that the engine
+        # produces" / "Don't remove off the card"). App score = gd raw (6 + 5p) + app.js adj() wet pace shift
+        # (+0.30 on pace / -0.30 back, only when the condition text says Soft/Heavy). Under 7.00 = LOW on the app.
+        # If the blend #1 is LOW: TOP = next runner in blend order scoring MID+ (7.00+); if none, the runner with
+        # the highest full-model probability among the rest. No race comes off the card. K is untouched.
+        def pace_of(x):
+            return 'on' if (x['aes_rank'] or 9) <= max(1, nrun // 3) else ('back' if (x['aes_rank'] or 0) > nrun - nrun // 3 else 'mid')
+        def app_score(x):
+            g = round(6 + 5 * x['p'], 2)
+            if M['band'] in ('Soft', 'Heavy'):
+                g += .3 if pace_of(x) == 'on' else -.3 if pace_of(x) == 'back' else 0
+            return round(g, 2)
+        low_swap = None
+        top = rows[0]
+        if app_score(top) < 7.0:
+            mids = [x for x in rows[1:] if app_score(x) >= 7.0]
+            top = mids[0] if mids else max(rows[1:], key=lambda x: x['p'])
+            low_swap = (rows[0], 'next MID+ runner in blend order' if mids else 'no MID+ runner, so highest model score among the rest')
         mrank = 1 + sum(1 for x in R['rows'] if x['p'] > top['p'])
         strong = sorted(top['v'].items(), key=lambda kv: -kv[1])[:2]
         edge = top['edge'] >= 1.25
@@ -111,6 +137,11 @@ for m in card:
             ', '.join('%s %.1f/10' % (NICE[k], v) for k, v in strong), form_line(top),
             (' Model/market edge %.2f, so it carries the 🧠 EDGE tag.' % top['edge']) if edge else '',
             money(top['sr']['win']), pulled)
+        if low_swap:
+            lo = low_swap[0]
+            why = ('LOW RULE: blend #1 %d. %s %s rated LOW on the app (%.2f), so TOP = %s. ' % (
+                lo['no'], lo['name'], money(lo['sr']['win']), app_score(lo), low_swap[1])) + why.replace(
+                'TOP: highest 70/30 price-weighted blend', 'TOP: 70/30 price-weighted blend', 1)
         # 🌧️ WET EDGE shadow (15 Oct rule): official Soft 7+ only, unstaked. Model's highest-prob
         # runner priced $6–$21, model rank top 3, prob floor Soft 7 12% / Heavy 8 10% / Heavy 9-10 8%.
         if M.get('rating', 0) >= 7:
@@ -129,7 +160,6 @@ for m in card:
             cands.append((sum(p for _, p in pts), r['p'], r, pts))
         cands.sort(key=lambda c: (-c[0], -c[1]))
         gem = None
-        nrun = top['n']
         if cands:
             g_pts, _, g, pts = cands[0]
             places = 'no place betting (4 or fewer runners)' if nrun <= 4 else ('2 places paid (%d-runner field)' % nrun if nrun <= 7 else '3 places paid')
@@ -157,6 +187,7 @@ for m in card:
                            'pl': top['sr'].get('place')})
         tops.append((top['blend'], R['no'], top))
         we = R.get('wet_edge')
+        if low_swap: summary.append('   (LOW rule: replaced blend #1 %d. %s %s)' % (low_swap[0]['no'], low_swap[0]['name'], money(low_swap[0]['sr']['win'])))
         summary.append('%s R%d %s %s%s · GEM %s %s (%d/12)%s · pulled %s' % (
             M['id'].upper(), R['no'], races_json[-1]['horse'], money(top['sr']['win']), '🧠' if edge else '',
             gem['horse'] if gem else '-', gem['price'] if gem else '', gem['fc'] if gem else 0,
