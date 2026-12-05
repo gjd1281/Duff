@@ -1,12 +1,12 @@
 {
  "meta": {
   "engine": "TIGER v14 locked (metro set at metro tracks, country set elsewhere) + GEM rev 26 Nov + MULTI",
-  "generated": "2026-12-05 11:20 AEST · prices 14:34 AEST",
+  "generated": "2026-12-05 11:20 AEST · prices 15:10 AEST",
   "k_full": 1.3759258899532005,
   "label": "Sat 5 Dec 2026 — Ballarat, Rosehill, Doomben, Morphettville, Ascot (EDGE TOP from 11:20; LOW rule off)",
   "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at Rosehill, Doomben, Morphettville, Ascot; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Ballarat. K set so top-rated averages 30% (K 1.38). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet. EDGE TOP (Gavin 5 Dec 11:19): TOP = highest edge score = model^0.5 x market^0.5, x1.15 came in 10%+ from open, x0.90 drifted 10%+, x1.10 bad luck last start, x1.10 finishing speed top 3, x1.10 form points 8+/12. LOW rule off. Races run before 11:20 left as shipped.",
   "map_pulled": "2026-12-05 11:20 AEST (R&S speed map)",
-  "res_at": "14:36 AEST"
+  "res_at": "15:12 AEST"
  },
  "racing": {
   "meetings": [
@@ -513,7 +513,8 @@
         "11:19"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4OTE5/tennessee-spirit_64x64.png",
-       "silkc": "RED, WHITE ACE BLOODSTOCK LOGO AND WORDING ON SIDES, WHITE SLEEVES, RED STRIPE, WHITE CAP"
+       "silkc": "RED, WHITE ACE BLOODSTOCK LOGO AND WORDING ON SIDES, WHITE SLEEVES, RED STRIPE, WHITE CAP",
+       "res": "W"
       },
       "pl": 1.2,
       "jk": "Craig Williams",
@@ -527,24 +528,61 @@
       "map": [[1,"Gentle Steel",17.4,17.9],[9,"Unflinching",17.1,17.9],[3,"Holy Racket",16.9,18.2],[10,"Tennessee Spirit",16.9,18.0],[6,"Philosopher",16.8,18.7],[5,"Bred 'em All",16.6,18.2],[7,"Port Albert",16.6,18.3],[8,"Verdoux",16.5,18.6],[2,"Perilous Fighter",16.3,18.7],[4,"Press Down",15.9,18.1]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4OTE5/bred-em-all_64x64.png",
       "silkc": "MAGENTA, CYAN ARROW AND CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ballarat/race-7-11238270"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ballarat/race-7-11238270",
+      "out": {
+       "st": "Final",
+       "t": "2:45pm",
+       "pl": [
+        [
+         1,
+         10,
+         "Tennessee Spirit",
+         8.0,
+         2.1
+        ],
+        [
+         2,
+         5,
+         "Bred 'Em All",
+         null,
+         1.2
+        ],
+        [
+         3,
+         8,
+         "Verdoux",
+         null,
+         1.55
+        ],
+        [
+         4,
+         1,
+         "Gentle Steel",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 8,
       "time": "3:25pm",
       "horse": "10. Yauson",
-      "price": "$3.00",
+      "price": "$2.80",
       "gd": 7.95,
       "pace": "on",
       "fc": 4,
-      "flags": [],
+      "flags": [
+       "🟢 FIRMED $3.00→$2.80"
+      ],
       "value": true,
       "stake": true,
-      "why": "EDGE TOP (37% edge score): bad luck last start, form points 10/12. TOP: 70/30 price-weighted blend (32%). Model 39% (rank 1), Sportsbet 27%. Strongest inputs: going record 10.0/10, opening market 10.0/10. Last starts 1-3-1-1-2 (latest first); 4 wins from 8 starts, 2 from 4 on Good. Model/market edge 1.44, so it carries the 🧠 EDGE tag. Price $3.00 pulled 11:19 AEST (Sportsbet). Price update 14:34 AEST: card $3.00 → $3.00 (steady).",
+      "why": "EDGE TOP (37% edge score): bad luck last start, form points 10/12. TOP: 70/30 price-weighted blend (32%). Model 39% (rank 1), Sportsbet 27%. Strongest inputs: going record 10.0/10, opening market 10.0/10. Last starts 1-3-1-1-2 (latest first); 4 wins from 8 starts, 2 from 4 on Good. Model/market edge 1.44, so it carries the 🧠 EDGE tag. Price $3.00 pulled 11:19 AEST (Sportsbet). Price update 15:10 AEST: card $3.00 → $2.80 (firmed).",
       "gem": {
        "horse": "11. Breathless Spirit",
-       "price": "$23.00 / pl $4.50",
-       "why": "GEM (PLACE) 📍 10/12 points: placed top 3 in 3 of last 5 (+2); placed 2/3 at this track (+1); finishing speed AFS rank 4 (+1); early speed rank 3 — settles top 4 on the map (+1); 4.5kg weight drop since last start (+1); fit: last run 17d ago (+1); bad luck last start (\"Bumped Pure Grunt passing the 400m when attempting to obtain\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $4.33 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 11. Breathless Spirit $21.00 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 14:34 AEST: win $21.00 → $23.00 (drifted).",
+       "price": "$27.00 / pl $5.00",
+       "why": "GEM (PLACE) 📍 10/12 points: placed top 3 in 3 of last 5 (+2); placed 2/3 at this track (+1); finishing speed AFS rank 4 (+1); early speed rank 3 — settles top 4 on the map (+1); 4.5kg weight drop since last start (+1); fit: last run 17d ago (+1); bad luck last start (\"Bumped Pure Grunt passing the 400m when attempting to obtain\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $4.33 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 11. Breathless Spirit $21.00 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 15:10 AEST: win $21.00 → $27.00 (drifted).",
        "fc": 10,
        "jk": "Billy Egan",
        "bar": 4,
@@ -575,18 +613,20 @@
       "no": 9,
       "time": "4:05pm",
       "horse": "6. Revelare",
-      "price": "$4.60",
+      "price": "$4.50",
       "gd": 7.24,
       "pace": "mid",
       "fc": 3,
-      "flags": [],
+      "flags": [
+       "🟢 FIRMED $4.80→$4.50"
+      ],
       "value": true,
       "stake": true,
-      "why": "EDGE TOP (23% edge score): came in $5.50→$4.80. TOP: 70/30 price-weighted blend (20%). Model 25% (rank 1), Sportsbet 17%. Strongest inputs: class 10.0/10, going record 10.0/10. Last starts 3-0-7-1-1 (latest first); 8 wins from 14 starts, 6 from 9 on Good. Model/market edge 1.46, so it carries the 🧠 EDGE tag. Price $4.80 pulled 11:19 AEST (Sportsbet). Price update 14:34 AEST: card $4.80 → $4.60 (steady).",
+      "why": "EDGE TOP (23% edge score): came in $5.50→$4.80. TOP: 70/30 price-weighted blend (20%). Model 25% (rank 1), Sportsbet 17%. Strongest inputs: class 10.0/10, going record 10.0/10. Last starts 3-0-7-1-1 (latest first); 8 wins from 14 starts, 6 from 9 on Good. Model/market edge 1.46, so it carries the 🧠 EDGE tag. Price $4.80 pulled 11:19 AEST (Sportsbet). Price update 15:10 AEST: card $4.80 → $4.50 (firmed).",
       "gem": {
        "horse": "18. Aftermath",
        "price": "$26.00 / pl $5.50",
-       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 4 of last 5 (+2); early speed rank 1 — settles top 4 on the map (+1); 8.0kg weight drop since last start (+1); fit: last run 14d ago (+1); bad luck last start (\"Began awkwardly\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $5.50 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 2. Relentless Voyager $6.50 (Soft/Heavy winner, beaten <=2L last start, won in last 3, distance winner). Price update 14:34 AEST: win $26.00 → $26.00 (steady).",
+       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 4 of last 5 (+2); early speed rank 1 — settles top 4 on the map (+1); 8.0kg weight drop since last start (+1); fit: last run 14d ago (+1); bad luck last start (\"Began awkwardly\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $5.50 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 2. Relentless Voyager $6.50 (Soft/Heavy winner, beaten <=2L last start, won in last 3, distance winner). Price update 15:10 AEST: win $26.00 → $26.00 (steady).",
        "fc": 8,
        "jk": "Linda Meech",
        "bar": 8,
@@ -599,7 +639,7 @@
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4OTE2/aftermath_64x64.png",
        "silkc": "WHITE, RED HOOPED SLEEVES, STRIPED CAP"
       },
-      "pl": 1.91,
+      "pl": 1.88,
       "jk": "Ryan Hurdle",
       "bar": 1,
       "ff": "1170x3",
@@ -624,11 +664,11 @@
       "flags": [],
       "value": true,
       "stake": true,
-      "why": "EDGE TOP (16% edge score): bad luck last start, finishing speed #3, form points 11/12. Plain 70/30 blend pick would be 7. Porter $5.50 (shadow). TOP: 70/30 price-weighted blend (14%). Model 17% (rank 2), Sportsbet 13%. Strongest inputs: trainer-jockey 10.0/10, opening market 10.0/10. Last starts 1-8-6-1-2 (latest first); 4 wins from 13 starts, 2 from 6 on Good. Model/market edge 1.32, so it carries the 🧠 EDGE tag. Price $6.50 pulled 11:19 AEST (Sportsbet). Price update 14:34 AEST: card $6.50 → $6.50 (steady).",
+      "why": "EDGE TOP (16% edge score): bad luck last start, finishing speed #3, form points 11/12. Plain 70/30 blend pick would be 7. Porter $5.50 (shadow). TOP: 70/30 price-weighted blend (14%). Model 17% (rank 2), Sportsbet 13%. Strongest inputs: trainer-jockey 10.0/10, opening market 10.0/10. Last starts 1-8-6-1-2 (latest first); 4 wins from 13 starts, 2 from 6 on Good. Model/market edge 1.32, so it carries the 🧠 EDGE tag. Price $6.50 pulled 11:19 AEST (Sportsbet). Price update 15:10 AEST: card $6.50 → $6.50 (steady).",
       "gem": {
        "horse": "8. He'll Rip",
        "price": "$4.20 / pl $1.67",
-       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 3 of last 5 (+2); placed 10/18 at this distance (+1); finishing speed AFS rank 1 (+2); early speed rank 4 — settles top 4 on the map (+1); class drop (last start $152k race) (+1); fit: last run 28d ago (+1); bad luck last start (\"Raced three-wide without cover throughout\") (+1). 3 places paid. Place $1.70 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 7. Porter $5.50 (won in last 3, course winner, distance winner). Price update 14:34 AEST: win $4.40 → $4.20 (steady).",
+       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 3 of last 5 (+2); placed 10/18 at this distance (+1); finishing speed AFS rank 1 (+2); early speed rank 4 — settles top 4 on the map (+1); class drop (last start $152k race) (+1); fit: last run 28d ago (+1); bad luck last start (\"Raced three-wide without cover throughout\") (+1). 3 places paid. Place $1.70 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 7. Porter $5.50 (won in last 3, course winner, distance winner). Price update 15:10 AEST: win $4.40 → $4.20 (steady).",
        "fc": 9,
        "jk": "Holly Durnan (a3)",
        "bar": 1,
@@ -671,10 +711,10 @@
       {
        "no": 8,
        "horse": "10. Yauson",
-       "price": "$3.00"
+       "price": "$2.80"
       }
      ],
-     "odds": "$10.71"
+     "odds": "$10.00"
     }
    },
    {
@@ -1165,7 +1205,8 @@
         "11:19"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODEz/viva-mauricio_64x64.png",
-       "silkc": "DARK GREEN, RED CHEVRONS, DARK GREEN CHEVRONS SLEEVES, RED STRIPE CAP"
+       "silkc": "DARK GREEN, RED CHEVRONS, DARK GREEN CHEVRONS SLEEVES, RED STRIPE CAP",
+       "res": "L"
       },
       "pl": 2.0,
       "jk": "Tim Clark",
@@ -1179,24 +1220,61 @@
       "map": [[5,"Viva Mauricio",16.4,18.0],[2,"Pierro Lad",16.2,17.6],[3,"Jaguar Paw",16.0,17.0],[6,"Live",16.0,17.5],[8,"Four Inthe Morning",16.0,17.5],[7,"Arantu",15.7,17.5],[9,"Elstead",15.6,17.4],[4,"Hush Hush",15.5,17.6],[1,"Southern Prince",15.2,17.4]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODEz/arantu_64x64.png",
       "silkc": "WHITE, DYNAMIC SYNDICATIONS LOGO, RED CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/rosehill/race-7-11237867"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/rosehill/race-7-11237867",
+      "out": {
+       "st": "Interim",
+       "t": "3:05pm",
+       "pl": [
+        [
+         1,
+         7,
+         "Arantu",
+         4.2,
+         1.62
+        ],
+        [
+         2,
+         4,
+         "Hush Hush",
+         null,
+         2.1
+        ],
+        [
+         3,
+         6,
+         "Live",
+         null,
+         2.38
+        ],
+        [
+         4,
+         5,
+         "Viva Mauricio",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 8,
       "time": "3:45pm",
       "horse": "6. Man Of Worth",
-      "price": "$2.05",
+      "price": "$2.00",
       "gd": 7.5,
       "pace": "mid",
       "fc": 2,
-      "flags": [],
+      "flags": [
+       "🟢 FIRMED $2.10→$2.00"
+      ],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (36% edge score): came in $2.80→$2.10, form points 9/12. TOP: 70/30 price-weighted blend (37%). Model 30% (rank 1), Sportsbet 39%. Strongest inputs: going record 10.0/10, opening market 10.0/10. Last starts 2-1-3-6-6 (latest first); 4 wins from 15 starts, 4 from 10 on Good. Price $2.10 pulled 11:19 AEST (Sportsbet). Price update 14:34 AEST: card $2.10 → $2.05 (steady).",
+      "why": "EDGE TOP (36% edge score): came in $2.80→$2.10, form points 9/12. TOP: 70/30 price-weighted blend (37%). Model 30% (rank 1), Sportsbet 39%. Strongest inputs: going record 10.0/10, opening market 10.0/10. Last starts 2-1-3-6-6 (latest first); 4 wins from 15 starts, 4 from 10 on Good. Price $2.10 pulled 11:19 AEST (Sportsbet). Price update 15:10 AEST: card $2.10 → $2.00 (firmed).",
       "gem": {
        "horse": "8. Emirate",
        "price": "$8.00 / pl $2.05",
-       "why": "GEM (PLACE) 📍 6/12 points: placed top 3 in 2 of last 5 (+1); finishing speed AFS rank 3 (+2); bad luck last start (\"Began only fairly\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $2.10 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 8. Emirate $8.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3, course winner). Price update 14:34 AEST: win $8.00 → $8.00 (steady).",
+       "why": "GEM (PLACE) 📍 6/12 points: placed top 3 in 2 of last 5 (+1); finishing speed AFS rank 3 (+2); bad luck last start (\"Began only fairly\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $2.10 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 8. Emirate $8.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3, course winner). Price update 15:10 AEST: win $8.00 → $8.00 (steady).",
        "fc": 6,
        "jk": "Zac Lloyd",
        "bar": 7,
@@ -1209,7 +1287,7 @@
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4ODA3/emirate_64x64.png",
        "silkc": "RED, LIGHT GREEN LIGHTNING BOLT, STARS SLEEVES"
       },
-      "pl": 1.2,
+      "pl": 1.17,
       "jk": "James Mc Donald",
       "bar": 3,
       "ff": "66x312",
@@ -1234,11 +1312,11 @@
       "flags": [],
       "value": true,
       "stake": true,
-      "why": "EDGE TOP (45% edge score): came in $3.10→$2.50, finishing speed #3, form points 10/12. TOP: 70/30 price-weighted blend (39%). Model 52% (rank 1), Sportsbet 33%. Strongest inputs: going record 10.0/10, track record 10.0/10. Last starts 1-4-1-1-1 (latest first); 4 wins from 6 starts, 2 from 3 on Good. Model/market edge 1.58, so it carries the 🧠 EDGE tag. Price $2.50 pulled 11:19 AEST (Sportsbet). Price update 14:34 AEST: card $2.50 → $2.50 (steady).",
+      "why": "EDGE TOP (45% edge score): came in $3.10→$2.50, finishing speed #3, form points 10/12. TOP: 70/30 price-weighted blend (39%). Model 52% (rank 1), Sportsbet 33%. Strongest inputs: going record 10.0/10, track record 10.0/10. Last starts 1-4-1-1-1 (latest first); 4 wins from 6 starts, 2 from 3 on Good. Model/market edge 1.58, so it carries the 🧠 EDGE tag. Price $2.50 pulled 11:19 AEST (Sportsbet). Price update 15:10 AEST: card $2.50 → $2.50 (steady).",
       "gem": {
        "horse": "7. Benevac",
        "price": "$4.50 / pl $1.53",
-       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 5 of last 5 (+2); placed 3/3 at this track (+1); 5.0kg weight drop since last start (+1); fit: 2U (+1); bad luck last start (\"Began awkwardly. Raced keenly in the middle stages and stead\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.53 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 5. Big Red Tequila $10.00 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 14:34 AEST: win $4.50 → $4.50 (steady).",
+       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 5 of last 5 (+2); placed 3/3 at this track (+1); 5.0kg weight drop since last start (+1); fit: 2U (+1); bad luck last start (\"Began awkwardly. Raced keenly in the middle stages and stead\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.53 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 5. Big Red Tequila $10.00 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 15:10 AEST: win $4.50 → $4.50 (steady).",
        "fc": 8,
        "jk": "Zac Lloyd",
        "bar": 6,
@@ -1276,11 +1354,11 @@
       "flags": [],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (27% edge score): came in $2.80→$2.40, bad luck last start, finishing speed #1. TOP: 70/30 price-weighted blend (28%). Model 15% (rank 4), Sportsbet 35%. Strongest inputs: opening market 10.0/10, trainer-jockey 9.0/10. Last starts 3-2-6-5-4 (latest first); 1 win from 9 starts, 1 from 7 on Good. Price $2.40 pulled 11:19 AEST (Sportsbet). Price update 14:34 AEST: card $2.40 → $2.35 (steady).",
+      "why": "EDGE TOP (27% edge score): came in $2.80→$2.40, bad luck last start, finishing speed #1. TOP: 70/30 price-weighted blend (28%). Model 15% (rank 4), Sportsbet 35%. Strongest inputs: opening market 10.0/10, trainer-jockey 9.0/10. Last starts 3-2-6-5-4 (latest first); 1 win from 9 starts, 1 from 7 on Good. Price $2.40 pulled 11:19 AEST (Sportsbet). Price update 15:10 AEST: card $2.40 → $2.35 (steady).",
       "gem": {
        "horse": "8. Monte Veebee",
        "price": "$7.00 / pl $1.91",
-       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 2 of last 5 (+1); placed 6/6 at this distance (+1); finishing speed AFS rank 3 (+2); early speed rank 1 — settles top 4 on the map (+1); 4.0kg weight drop since last start (+1); fit: last run 22d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.91 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 7. Funshow $4.80 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 14:34 AEST: win $7.00 → $7.00 (steady).",
+       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 2 of last 5 (+1); placed 6/6 at this distance (+1); finishing speed AFS rank 3 (+2); early speed rank 1 — settles top 4 on the map (+1); 4.0kg weight drop since last start (+1); fit: last run 22d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.91 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 7. Funshow $4.80 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 15:10 AEST: win $7.00 → $7.00 (steady).",
        "fc": 9,
        "jk": "Mollie Fitzgerald (a2)",
        "bar": 2,
@@ -1675,7 +1753,8 @@
         "11:19"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk5MDYy/green-shadows_64x64.png",
-       "silkc": "BLACK AND WHITE CHECKS, PURPLE SLEEVES, WHITE CAP"
+       "silkc": "BLACK AND WHITE CHECKS, PURPLE SLEEVES, WHITE CAP",
+       "res": "P"
       },
       "pl": 1.91,
       "jk": "Ben E Thompson",
@@ -1689,24 +1768,61 @@
       "map": [[8,"Villaden",17.8,15.9],[4,"Raetihi",17.3,17.1],[17,"Testator Silens",17.2,17.4,"em"],[9,"Cardiologist",17.0,17.2],[12,"The Extreme Cat",17.0,17.0],[10,"Little Cointreau",16.9,17.6],[13,"Hyde Park",16.9,17.6],[5,"Aces Up",16.8,16.2],[6,"Deciduous",16.7,16.8],[11,"Our Missile",16.6,17.7],[2,"Choir Boy",16.5,17.4],[7,"June",16.4,17.7],[16,"Contemporary",16.4,17.3,"em"],[15,"Koruto",16.3,17.9],[3,"Green Shadows",16.0,17.8]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk5MDYy/little-cointreau_64x64.png",
       "silkc": "NAVY BLUE, SOUTHERN CROSS WITH 4726 IN CENTRE, LIME GREEN AND WHITE STRIPED SLEEVES, RED CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/doomben/race-5-11238495"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/doomben/race-5-11238495",
+      "out": {
+       "st": "Final",
+       "t": "2:38pm",
+       "pl": [
+        [
+         1,
+         16,
+         "Contemporary",
+         13.0,
+         3.7
+        ],
+        [
+         2,
+         6,
+         "Deciduous",
+         null,
+         5.5
+        ],
+        [
+         3,
+         3,
+         "Green Shadows",
+         null,
+         1.8
+        ],
+        [
+         4,
+         7,
+         "June",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 6,
       "time": "3:17pm",
       "horse": "9. La Bella Queen",
-      "price": "$3.00",
+      "price": "$2.50",
       "gd": 8.53,
       "pace": "on",
       "fc": 4,
-      "flags": [],
+      "flags": [
+       "🟢 FIRMED $2.90→$2.50"
+      ],
       "value": true,
       "stake": true,
-      "why": "EDGE TOP (42% edge score): finishing speed #1, form points 9/12. TOP: 70/30 price-weighted blend (35%). Model 51% (rank 1), Sportsbet 27%. Strongest inputs: opening market 10.0/10, going record 9.8/10. Last starts 2-1 (latest first); 1 win from 2 starts, 1 from 2 on Soft. Model/market edge 1.84, so it carries the 🧠 EDGE tag. Price $2.90 pulled 11:19 AEST (Sportsbet). Price update 14:34 AEST: card $2.90 → $3.00 (steady).",
+      "why": "EDGE TOP (42% edge score): finishing speed #1, form points 9/12. TOP: 70/30 price-weighted blend (35%). Model 51% (rank 1), Sportsbet 27%. Strongest inputs: opening market 10.0/10, going record 9.8/10. Last starts 2-1 (latest first); 1 win from 2 starts, 1 from 2 on Soft. Model/market edge 1.84, so it carries the 🧠 EDGE tag. Price $2.90 pulled 11:19 AEST (Sportsbet). Price update 15:10 AEST: card $2.90 → $2.50 (firmed).",
       "gem": {
        "horse": "10. She Had A Plan",
-       "price": "$4.00 / pl $1.40",
-       "why": "GEM (PLACE) 📍 6/12 points: placed top 3 in 2 of last 2 (+1); finishing speed AFS rank 3 (+2); early speed rank 2 — settles top 4 on the map (+1); fit: 3U (+1); bad luck last start (\"Began awkwardly\") (+1). 3 places paid. Place $1.50 fixed (Sportsbet 11:19 AEST). Old-rule shadow: no runner with 2+ signals. Price update 14:34 AEST: win $4.40 → $4.00 (firmed).",
+       "price": "$4.80 / pl $1.53",
+       "why": "GEM (PLACE) 📍 6/12 points: placed top 3 in 2 of last 2 (+1); finishing speed AFS rank 3 (+2); early speed rank 2 — settles top 4 on the map (+1); fit: 3U (+1); bad luck last start (\"Began awkwardly\") (+1). 3 places paid. Place $1.50 fixed (Sportsbet 11:19 AEST). Old-rule shadow: no runner with 2+ signals. Price update 15:10 AEST: win $4.40 → $4.80 (drifted).",
        "fc": 6,
        "jk": "Angela Jones",
        "bar": 1,
@@ -1719,7 +1835,7 @@
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk5MDYz/she-had-a-plan_64x64.png",
        "silkc": "PINK, WHITE GATECRASHER"
       },
-      "pl": 1.3,
+      "pl": 1.2,
       "jk": "Tiffani Brooker",
       "bar": 2,
       "ff": "12",
@@ -1744,11 +1860,11 @@
       "flags": [],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (42% edge score): came in $3.70→$2.20, finishing speed #2, form points 9/12. TOP: 70/30 price-weighted blend (39%). Model 43% (rank 1), Sportsbet 37%. Strongest inputs: trainer-jockey 10.0/10, going record 10.0/10. Last starts 1-1-1-6 (latest first); 3 wins from 4 starts, 2 from 3 on Soft. Price $2.20 pulled 11:19 AEST (Sportsbet). Price update 14:34 AEST: card $2.20 → $2.20 (steady).",
+      "why": "EDGE TOP (42% edge score): came in $3.70→$2.20, finishing speed #2, form points 9/12. TOP: 70/30 price-weighted blend (39%). Model 43% (rank 1), Sportsbet 37%. Strongest inputs: trainer-jockey 10.0/10, going record 10.0/10. Last starts 1-1-1-6 (latest first); 3 wins from 4 starts, 2 from 3 on Soft. Price $2.20 pulled 11:19 AEST (Sportsbet). Price update 15:10 AEST: card $2.20 → $2.20 (steady).",
       "gem": {
        "horse": "1. Vantorix",
        "price": "$2.10 / pl $1.10",
-       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 4 of last 4 (+2); finishing speed AFS rank 5 (+1); early speed rank 2 — settles top 4 on the map (+1); class drop (last start $1000k race) (+1); bad luck last start (\"Raced wide. Laid in under pressure in the straight. Passing\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.10 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 1. Vantorix $2.15 (Soft/Heavy winner, beaten <=2L last start, won in last 3, course winner, distance winner). Price update 14:34 AEST: win $2.15 → $2.10 (steady).",
+       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 4 of last 4 (+2); finishing speed AFS rank 5 (+1); early speed rank 2 — settles top 4 on the map (+1); class drop (last start $1000k race) (+1); bad luck last start (\"Raced wide. Laid in under pressure in the straight. Passing\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.10 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 1. Vantorix $2.15 (Soft/Heavy winner, beaten <=2L last start, won in last 3, course winner, distance winner). Price update 15:10 AEST: win $2.15 → $2.10 (steady).",
        "fc": 8,
        "jk": "Jason Collett",
        "bar": 7,
@@ -1786,11 +1902,11 @@
       "flags": [],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (18% edge score): came in $5.50→$4.80, bad luck last start. Plain 70/30 blend pick would be 13. King Of Minto $4.20 (shadow). TOP: 70/30 price-weighted blend (16%). Model 14% (rank 1), Sportsbet 17%. Strongest inputs: track record 10.0/10, recent form 8.6/10. Last starts 1-1-4-1-5 (latest first); 6 wins from 23 starts, 0 from 3 on Soft. Price $4.80 pulled 11:19 AEST (Sportsbet). Price update 14:34 AEST: card $4.80 → $4.80 (steady).",
+      "why": "EDGE TOP (18% edge score): came in $5.50→$4.80, bad luck last start. Plain 70/30 blend pick would be 13. King Of Minto $4.20 (shadow). TOP: 70/30 price-weighted blend (16%). Model 14% (rank 1), Sportsbet 17%. Strongest inputs: track record 10.0/10, recent form 8.6/10. Last starts 1-1-4-1-5 (latest first); 6 wins from 23 starts, 0 from 3 on Soft. Price $4.80 pulled 11:19 AEST (Sportsbet). Price update 15:10 AEST: card $4.80 → $4.80 (steady).",
       "gem": {
        "horse": "13. King Of Minto",
        "price": "$4.20 / pl $1.88",
-       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 3 of last 5 (+2); placed 2/2 at this track (+1); early speed rank 2 — settles top 4 on the map (+1); fit: last run 21d ago (+1); trainer-jockey strike 31% (13 rides) (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.80 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 13. King Of Minto $4.20 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 14:34 AEST: win $4.20 → $4.20 (steady).",
+       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 3 of last 5 (+2); placed 2/2 at this track (+1); early speed rank 2 — settles top 4 on the map (+1); fit: last run 21d ago (+1); trainer-jockey strike 31% (13 rides) (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.80 fixed (Sportsbet 11:19 AEST). Old-rule shadow (no stake): 13. King Of Minto $4.20 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 15:10 AEST: win $4.20 → $4.20 (steady).",
        "fc": 8,
        "jk": "Taylor Marshall",
        "bar": 14,
@@ -1830,11 +1946,11 @@
       ],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (29% edge score): came in $3.30→$2.35, finishing speed #2. TOP: 70/30 price-weighted blend (31%). Model 17% (rank 1), Sportsbet 34%. Strongest inputs: distance record 10.0/10, track record 10.0/10. Last starts 7-1-1-6 (latest first); 2 wins from 4 starts, 1 from 2 on Soft. Price $2.35 pulled 11:20 AEST (Sportsbet). Price update 14:34 AEST: card $2.35 → $2.50 (drifted).",
+      "why": "EDGE TOP (29% edge score): came in $3.30→$2.35, finishing speed #2. TOP: 70/30 price-weighted blend (31%). Model 17% (rank 1), Sportsbet 34%. Strongest inputs: distance record 10.0/10, track record 10.0/10. Last starts 7-1-1-6 (latest first); 2 wins from 4 starts, 1 from 2 on Soft. Price $2.35 pulled 11:20 AEST (Sportsbet). Price update 15:10 AEST: card $2.35 → $2.50 (drifted).",
       "gem": {
        "horse": "8. Elevating",
-       "price": "$19.00 / pl $4.00",
-       "why": "GEM (PLACE) 📍 10/12 points: placed top 3 in 4 of last 5 (+2); placed 2/2 at this distance (+1); finishing speed AFS rank 4 (+1); early speed rank 2 — settles top 4 on the map (+1); fit: 3U (+1); bad luck last start (\"Began awkwardly\") (+1); trainer-jockey strike 25% (12 rides) (+1); won one of its last 3 starts (+2). 3 places paid. Place $4.50 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 2. Esperanza $10.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3, course winner, distance winner). Price update 14:34 AEST: win $23.00 → $19.00 (firmed).",
+       "price": "$18.00 / pl $3.75",
+       "why": "GEM (PLACE) 📍 10/12 points: placed top 3 in 4 of last 5 (+2); placed 2/2 at this distance (+1); finishing speed AFS rank 4 (+1); early speed rank 2 — settles top 4 on the map (+1); fit: 3U (+1); bad luck last start (\"Began awkwardly\") (+1); trainer-jockey strike 25% (12 rides) (+1); won one of its last 3 starts (+2). 3 places paid. Place $4.50 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 2. Esperanza $10.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3, course winner, distance winner). Price update 15:10 AEST: win $23.00 → $18.00 (firmed).",
        "fc": 10,
        "jk": "Kyle Wilson-Taylor",
        "bar": 1,
@@ -1872,11 +1988,11 @@
       "flags": [],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (21% edge score): came in $7.00→$4.50, bad luck last start, finishing speed #1. TOP: 70/30 price-weighted blend (18%). Model 17% (rank 3), Sportsbet 18%. Strongest inputs: track record 9.7/10, distance record 9.1/10. Last starts 2-6-4-3-3 (latest first); 5 wins from 28 starts, 0 from 9 on Soft. Price $4.50 pulled 11:20 AEST (Sportsbet). Price update 14:34 AEST: card $4.50 → $4.60 (steady).",
+      "why": "EDGE TOP (21% edge score): came in $7.00→$4.50, bad luck last start, finishing speed #1. TOP: 70/30 price-weighted blend (18%). Model 17% (rank 3), Sportsbet 18%. Strongest inputs: track record 9.7/10, distance record 9.1/10. Last starts 2-6-4-3-3 (latest first); 5 wins from 28 starts, 0 from 9 on Soft. Price $4.50 pulled 11:20 AEST (Sportsbet). Price update 15:10 AEST: card $4.50 → $4.60 (steady).",
       "gem": {
        "horse": "16. Straand Beauty",
-       "price": "$10.00 / pl $2.88",
-       "why": "GEM (PLACE) 📍 11/12 points: placed top 3 in 3 of last 5 (+2); placed 2/3 at this distance (+1); finishing speed AFS rank 3 (+2); early speed rank 2 — settles top 4 on the map (+1); 4.0kg weight drop since last start (+1); fit: 3U (+1); bad luck last start (\"Held up for clear running from the 500m until approaching th\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $2.80 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 2. Royal Commodore $9.00 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 14:34 AEST: win $10.00 → $10.00 (steady).",
+       "price": "$10.00 / pl $2.80",
+       "why": "GEM (PLACE) 📍 11/12 points: placed top 3 in 3 of last 5 (+2); placed 2/3 at this distance (+1); finishing speed AFS rank 3 (+2); early speed rank 2 — settles top 4 on the map (+1); 4.0kg weight drop since last start (+1); fit: 3U (+1); bad luck last start (\"Held up for clear running from the 500m until approaching th\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $2.80 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 2. Royal Commodore $9.00 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 15:10 AEST: win $10.00 → $10.00 (steady).",
        "fc": 11,
        "jk": "Martin Harley",
        "bar": 7,
@@ -1914,7 +2030,7 @@
       {
        "no": 6,
        "horse": "9. La Bella Queen",
-       "price": "$3.00"
+       "price": "$2.50"
       },
       {
        "no": 7,
@@ -1922,7 +2038,7 @@
        "price": "$2.20"
       }
      ],
-     "odds": "$19.14"
+     "odds": "$15.95"
     }
    },
    {
@@ -2271,7 +2387,8 @@
         "11:20"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4Nzk3/you-sexy-thing_64x64.png",
-       "silkc": "RED, SILVER EPAULETTES, ISKANDER RACING LOGO, LOGO ON SLEEVES AND CAP"
+       "silkc": "RED, SILVER EPAULETTES, ISKANDER RACING LOGO, LOGO ON SLEEVES AND CAP",
+       "res": "L"
       },
       "pl": 1.5,
       "jk": "Jake Toeroek",
@@ -2285,7 +2402,42 @@
       "map": [[5,"The Stalker",17.3,17.9],[1,"Power Beau",17.0,18.3],[6,"Klabel",16.7,18.1],[11,"You Sexy Thing",16.7,17.7],[2,"Chicago Storm",16.4,17.7],[8,"Mt Niseko",16.4,17.9],[4,"Sir Sway",16.3,17.8],[10,"Nicish",15.5,17.5],[3,"Dashing",15.4,16.7]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk4Nzk3/klabel_64x64.png",
       "silkc": "WHITE, ROYAL BLUE HOOPED SLEEVES, BLUE CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/morphettville/race-5-11237849"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/morphettville/race-5-11237849",
+      "out": {
+       "st": "Final",
+       "t": "2:57pm",
+       "pl": [
+        [
+         1,
+         6,
+         "Klabel",
+         3.4,
+         1.5
+        ],
+        [
+         2,
+         1,
+         "Power Beau",
+         null,
+         1.88
+        ],
+        [
+         3,
+         3,
+         "Dashing",
+         null,
+         4.5
+        ],
+        [
+         4,
+         11,
+         "You Sexy Thing",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 6,
@@ -2298,11 +2450,11 @@
       "flags": [],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (24% edge score): came in $4.80→$3.30, finishing speed #3, form points 9/12. TOP: 70/30 price-weighted blend (21%). Model 13% (rank 2), Sportsbet 24%. Strongest inputs: early speed 9.0/10, finishing speed 8.0/10. Last starts 1-2-3-7-4 (latest first); 5 wins from 24 starts, 1 from 5 on Soft. Price $3.30 pulled 11:20 AEST (Sportsbet). Price update 14:34 AEST: card $3.30 → $3.40 (steady).",
+      "why": "EDGE TOP (24% edge score): came in $4.80→$3.30, finishing speed #3, form points 9/12. TOP: 70/30 price-weighted blend (21%). Model 13% (rank 2), Sportsbet 24%. Strongest inputs: early speed 9.0/10, finishing speed 8.0/10. Last starts 1-2-3-7-4 (latest first); 5 wins from 24 starts, 1 from 5 on Soft. Price $3.30 pulled 11:20 AEST (Sportsbet). Price update 15:10 AEST: card $3.30 → $3.40 (steady).",
       "gem": {
        "horse": "4. Willybeafactor",
        "price": "$31.00 / pl $6.25",
-       "why": "GEM (PLACE) 📍 7/12 points: placed top 3 in 3 of last 5 (+2); placed 10/19 at this track (+1); early speed rank 2 — settles top 4 on the map (+1); fit: 3U (+1); won one of its last 3 starts (+2). 3 places paid. Place $6.25 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 4. Willybeafactor $31.00 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 14:34 AEST: win $31.00 → $31.00 (steady).",
+       "why": "GEM (PLACE) 📍 7/12 points: placed top 3 in 3 of last 5 (+2); placed 10/19 at this track (+1); early speed rank 2 — settles top 4 on the map (+1); fit: 3U (+1); won one of its last 3 starts (+2). 3 places paid. Place $6.25 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 4. Willybeafactor $31.00 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 15:10 AEST: win $31.00 → $31.00 (steady).",
        "fc": 7,
        "jk": "Stacey Metcalfe",
        "bar": 10,
@@ -2340,11 +2492,11 @@
       "flags": [],
       "value": true,
       "stake": true,
-      "why": "EDGE TOP (20% edge score): came in $8.00→$7.00, finishing speed #1, form points 9/12. Plain 70/30 blend pick would be 5. Sensational Secret $4.40 (shadow). TOP: 70/30 price-weighted blend (15%). Model 25% (rank 1), Sportsbet 11%. Strongest inputs: track record 9.8/10, trainer-jockey 9.0/10. Last starts 3-1-5-3-2 (latest first); 1 win from 12 starts, 0 from 3 on Soft. Model/market edge 2.20, so it carries the 🧠 EDGE tag. Price $7.00 pulled 11:20 AEST (Sportsbet). Price update 14:34 AEST: card $7.00 → $7.00 (steady).",
+      "why": "EDGE TOP (20% edge score): came in $8.00→$7.00, finishing speed #1, form points 9/12. Plain 70/30 blend pick would be 5. Sensational Secret $4.40 (shadow). TOP: 70/30 price-weighted blend (15%). Model 25% (rank 1), Sportsbet 11%. Strongest inputs: track record 9.8/10, trainer-jockey 9.0/10. Last starts 3-1-5-3-2 (latest first); 1 win from 12 starts, 0 from 3 on Soft. Model/market edge 2.20, so it carries the 🧠 EDGE tag. Price $7.00 pulled 11:20 AEST (Sportsbet). Price update 15:10 AEST: card $7.00 → $7.00 (steady).",
       "gem": {
        "horse": "4. Meg's Magic",
        "price": "$8.50 / pl $2.75",
-       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 3 of last 5 (+2); placed 3/6 at this track (+1); finishing speed AFS rank 2 (+2); early speed rank 2 — settles top 4 on the map (+1); class drop (last start $105k race) (+1); fit: last run 14d ago (+1). 3 places paid. Place $2.63 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 4. Meg's Magic $8.00 (Soft/Heavy winner, course winner, distance winner). Price update 14:34 AEST: win $8.00 → $8.50 (drifted).",
+       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 3 of last 5 (+2); placed 3/6 at this track (+1); finishing speed AFS rank 2 (+2); early speed rank 2 — settles top 4 on the map (+1); class drop (last start $105k race) (+1); fit: last run 14d ago (+1). 3 places paid. Place $2.63 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 4. Meg's Magic $8.00 (Soft/Heavy winner, course winner, distance winner). Price update 15:10 AEST: win $8.00 → $8.50 (drifted).",
        "fc": 8,
        "jk": "Kayla Crowther",
        "bar": 10,
@@ -2382,11 +2534,11 @@
       "flags": [],
       "value": true,
       "stake": true,
-      "why": "EDGE TOP (25% edge score): came in $6.00→$4.60, bad luck last start, form points 9/12. TOP: 70/30 price-weighted blend (20%). Model 28% (rank 1), Sportsbet 17%. Strongest inputs: distance record 9.6/10, opening market 9.2/10. Last starts 4-1-1-6-4 (latest first); 3 wins from 13 starts, 1 from 4 on Soft. Model/market edge 1.61, so it carries the 🧠 EDGE tag. Price $4.60 pulled 11:20 AEST (Sportsbet). Price update 14:34 AEST: card $4.60 → $4.60 (steady).",
+      "why": "EDGE TOP (25% edge score): came in $6.00→$4.60, bad luck last start, form points 9/12. TOP: 70/30 price-weighted blend (20%). Model 28% (rank 1), Sportsbet 17%. Strongest inputs: distance record 9.6/10, opening market 9.2/10. Last starts 4-1-1-6-4 (latest first); 3 wins from 13 starts, 1 from 4 on Soft. Model/market edge 1.61, so it carries the 🧠 EDGE tag. Price $4.60 pulled 11:20 AEST (Sportsbet). Price update 15:10 AEST: card $4.60 → $4.60 (steady).",
       "gem": {
        "horse": "5. Je City",
        "price": "$10.00 / pl $3.00",
-       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 3 of last 5 (+2); placed 3/4 at this distance (+1); early speed rank 2 — settles top 4 on the map (+1); 5.0kg weight drop since last start (+1); fit: last run 24d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $3.00 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 5. Je City $10.00 (Soft/Heavy winner, won in last 3, distance winner). Price update 14:34 AEST: win $10.00 → $10.00 (steady).",
+       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 3 of last 5 (+2); placed 3/4 at this distance (+1); early speed rank 2 — settles top 4 on the map (+1); 5.0kg weight drop since last start (+1); fit: last run 24d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $3.00 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 5. Je City $10.00 (Soft/Heavy winner, won in last 3, distance winner). Price update 15:10 AEST: win $10.00 → $10.00 (steady).",
        "fc": 8,
        "jk": "Felicity Atkinson (a3)",
        "bar": 8,
@@ -2546,7 +2698,8 @@
         "11:20"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk5MTY0/achy-breaky_64x64.png",
-       "silkc": "SILVER, GOLD SEAMS AND CAP"
+       "silkc": "SILVER, GOLD SEAMS AND CAP",
+       "res": "L"
       },
       "pl": 1.25,
       "jk": "William Pike",
@@ -2560,7 +2713,42 @@
       "map": [[3,"Maria Lucia",16.8,17.6],[7,"Luminous Lil",16.7,17.8],[5,"Anaconda Jones",16.4,17.8],[1,"Boy Crush",16.3,18.1],[8,"Snow Monkey",16.2,18.0],[2,"Levati Dimezzo",15.8,18.3],[4,"Achy Breaky",15.8,18.1],[9,"Secret Session",null,null]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk5MTY0/maria-lucia_64x64.png",
       "silkc": "DARK BLUE, HOT PINK QUARTERS, BLACK SLEEVES, QUARTERED CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ascot/race-2-11238655"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ascot/race-2-11238655",
+      "out": {
+       "st": "Final",
+       "t": "2:34pm",
+       "pl": [
+        [
+         1,
+         2,
+         "Levati Dimezzo",
+         9.0,
+         2.15
+        ],
+        [
+         2,
+         7,
+         "Luminous Lil",
+         null,
+         2.7
+        ],
+        [
+         3,
+         1,
+         "Boy Crush",
+         null,
+         1.6
+        ],
+        [
+         4,
+         4,
+         "Achy Breaky",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 3,
@@ -2573,11 +2761,11 @@
       "flags": [],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (39% edge score): came in $2.50→$2.05. TOP: 70/30 price-weighted blend (39%). Model 34% (rank 1), Sportsbet 39%. Strongest inputs: trainer-jockey 10.0/10, going record 10.0/10. Last starts 1-1-4-4-1 (latest first); 3 wins from 5 starts, 2 from 3 on Good. Price $2.05 pulled 11:20 AEST (Sportsbet). Price update 14:34 AEST: card $2.05 → $2.05 (steady).",
+      "why": "EDGE TOP (39% edge score): came in $2.50→$2.05. TOP: 70/30 price-weighted blend (39%). Model 34% (rank 1), Sportsbet 39%. Strongest inputs: trainer-jockey 10.0/10, going record 10.0/10. Last starts 1-1-4-4-1 (latest first); 3 wins from 5 starts, 2 from 3 on Good. Price $2.05 pulled 11:20 AEST (Sportsbet). Price update 15:10 AEST: card $2.05 → $2.05 (steady).",
       "gem": {
        "horse": "5. Alaskan",
-       "price": "$8.50 / pl $2.30",
-       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 2 of last 5 (+1); placed 5/9 at this distance (+1); finishing speed AFS rank 1 (+2); early speed rank 3 — settles top 4 on the map (+1); fit: last run 14d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $2.38 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 4. Rommeo $11.00 (Soft/Heavy winner, beaten <=2L last start, course winner, distance winner). Price update 14:34 AEST: win $8.50 → $8.50 (steady).",
+       "price": "$11.00 / pl $2.70",
+       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 2 of last 5 (+1); placed 5/9 at this distance (+1); finishing speed AFS rank 1 (+2); early speed rank 3 — settles top 4 on the map (+1); fit: last run 14d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $2.38 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 4. Rommeo $11.00 (Soft/Heavy winner, beaten <=2L last start, course winner, distance winner). Price update 15:10 AEST: win $8.50 → $11.00 (drifted).",
        "fc": 8,
        "jk": "Laqdar Ramoly",
        "bar": 1,
@@ -2617,11 +2805,11 @@
       ],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (19% edge score): came in $7.50→$5.00, bad luck last start, finishing speed #2, form points 8/12. Plain 70/30 blend pick would be 8. Ninetymilestraight $4.50 (shadow). TOP: 70/30 price-weighted blend (15%). Model 11% (rank 4), Sportsbet 16%. Strongest inputs: distance record 10.0/10, barrier 8.5/10. Last starts 3-2-7-1-4 (latest first); 4 wins from 17 starts, 3 from 13 on Good. Price $5.00 pulled 11:20 AEST (Sportsbet). Price update 14:34 AEST: card $5.00 → $5.50 (drifted).",
+      "why": "EDGE TOP (19% edge score): came in $7.50→$5.00, bad luck last start, finishing speed #2, form points 8/12. Plain 70/30 blend pick would be 8. Ninetymilestraight $4.50 (shadow). TOP: 70/30 price-weighted blend (15%). Model 11% (rank 4), Sportsbet 16%. Strongest inputs: distance record 10.0/10, barrier 8.5/10. Last starts 3-2-7-1-4 (latest first); 4 wins from 17 starts, 3 from 13 on Good. Price $5.00 pulled 11:20 AEST (Sportsbet). Price update 15:10 AEST: card $5.00 → $5.50 (drifted).",
       "gem": {
        "horse": "4. Kings Honour",
        "price": "$8.00 / pl $2.50",
-       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 3 of last 5 (+2); placed 9/15 at this distance (+1); class drop (last start $125k race) (+1); fit: last run 20d ago (+1); bad luck last start (\"Held up for clear running from straightening. Shifted outwar\") (+1); trainer-jockey strike 24% (51 rides) (+1); won one of its last 3 starts (+2). 3 places paid. Place $2.63 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 4. Kings Honour $8.50 (Soft/Heavy winner, beaten <=2L last start, won in last 3, course winner, distance winner). Price update 14:34 AEST: win $8.50 → $8.00 (firmed).",
+       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 3 of last 5 (+2); placed 9/15 at this distance (+1); class drop (last start $125k race) (+1); fit: last run 20d ago (+1); bad luck last start (\"Held up for clear running from straightening. Shifted outwar\") (+1); trainer-jockey strike 24% (51 rides) (+1); won one of its last 3 starts (+2). 3 places paid. Place $2.63 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 4. Kings Honour $8.50 (Soft/Heavy winner, beaten <=2L last start, won in last 3, course winner, distance winner). Price update 15:10 AEST: win $8.50 → $8.00 (firmed).",
        "fc": 9,
        "jk": "Holly Nottle (a1.5)",
        "bar": 10,
@@ -2661,11 +2849,11 @@
       ],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (38% edge score): came in $3.80→$2.70, bad luck last start, form points 9/12. TOP: 70/30 price-weighted blend (32%). Model 35% (rank 1), Sportsbet 30%. Strongest inputs: recent form 10.0/10, going record 10.0/10. Last starts 1-1-1-1 (latest first); 4 wins from 4 starts, 4 from 4 on Good. Price $2.70 pulled 11:20 AEST (Sportsbet). Price update 14:34 AEST: card $2.70 → $2.50 (firmed).",
+      "why": "EDGE TOP (38% edge score): came in $3.80→$2.70, bad luck last start, form points 9/12. TOP: 70/30 price-weighted blend (32%). Model 35% (rank 1), Sportsbet 30%. Strongest inputs: recent form 10.0/10, going record 10.0/10. Last starts 1-1-1-1 (latest first); 4 wins from 4 starts, 4 from 4 on Good. Price $2.70 pulled 11:20 AEST (Sportsbet). Price update 15:10 AEST: card $2.70 → $2.50 (firmed).",
       "gem": {
        "horse": "11. Nature's Reckoning",
        "price": "$61.00 / pl $10.25",
-       "why": "GEM (PLACE) 📍 10/12 points: placed top 3 in 3 of last 5 (+2); placed 2/4 at this distance (+1); finishing speed AFS rank 2 (+2); 2.0kg weight drop since last start (+1); fit: last run 13d ago (+1); bad luck last start (\"Raced keenly in the early and middle stages. Laid in under p\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $9.50 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 9. Territory Man $8.00 (Soft/Heavy winner, beaten <=2L last start, course winner, distance winner). Price update 14:34 AEST: win $51.00 → $61.00 (drifted).",
+       "why": "GEM (PLACE) 📍 10/12 points: placed top 3 in 3 of last 5 (+2); placed 2/4 at this distance (+1); finishing speed AFS rank 2 (+2); 2.0kg weight drop since last start (+1); fit: last run 13d ago (+1); bad luck last start (\"Raced keenly in the early and middle stages. Laid in under p\") (+1); won one of its last 3 starts (+2). 3 places paid. Place $9.50 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 9. Territory Man $8.00 (Soft/Heavy winner, beaten <=2L last start, course winner, distance winner). Price update 15:10 AEST: win $51.00 → $61.00 (drifted).",
        "fc": 10,
        "jk": "Victoria Corver",
        "bar": 5,
@@ -2703,11 +2891,11 @@
       "flags": [],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (37% edge score): came in $2.60→$2.20, finishing speed #2, form points 8/12. TOP: 70/30 price-weighted blend (34%). Model 25% (rank 2), Sportsbet 37%. Strongest inputs: going record 10.0/10, distance record 10.0/10. Last starts 1-1-2-1-4 (latest first); 5 wins from 7 starts, 5 from 7 on Good. Price $2.20 pulled 11:20 AEST (Sportsbet). Price update 14:34 AEST: card $2.20 → $2.15 (steady).",
+      "why": "EDGE TOP (37% edge score): came in $2.60→$2.20, finishing speed #2, form points 8/12. TOP: 70/30 price-weighted blend (34%). Model 25% (rank 2), Sportsbet 37%. Strongest inputs: going record 10.0/10, distance record 10.0/10. Last starts 1-1-2-1-4 (latest first); 5 wins from 7 starts, 5 from 7 on Good. Price $2.20 pulled 11:20 AEST (Sportsbet). Price update 15:10 AEST: card $2.20 → $2.15 (steady).",
       "gem": {
        "horse": "1. Bassett Hound",
        "price": "$3.90 / pl $1.40",
-       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 4 of last 5 (+2); placed 6/8 at this track (+1); finishing speed AFS rank 1 (+2); early speed rank 4 — settles top 4 on the map (+1); fit: last run 7d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.33 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 5. Auto Cruise $5.50 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 14:34 AEST: win $3.60 → $3.90 (drifted).",
+       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 4 of last 5 (+2); placed 6/8 at this track (+1); finishing speed AFS rank 1 (+2); early speed rank 4 — settles top 4 on the map (+1); fit: last run 7d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.33 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 5. Auto Cruise $5.50 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 15:10 AEST: win $3.60 → $3.90 (drifted).",
        "fc": 9,
        "jk": "Patrick Carbery",
        "bar": 4,
@@ -2747,11 +2935,11 @@
       ],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (22% edge score): came in $8.00→$4.80, bad luck last start, finishing speed #1, form points 9/12. TOP: 70/30 price-weighted blend (17%). Model 14% (rank 3), Sportsbet 17%. Strongest inputs: finishing speed 9.0/10, distance record 8.8/10. Last starts 5-7-1-3-1 (latest first); 5 wins from 38 starts, 3 from 25 on Good. Price $4.80 pulled 11:20 AEST (Sportsbet). Price update 14:34 AEST: card $4.80 → $4.40 (firmed).",
+      "why": "EDGE TOP (22% edge score): came in $8.00→$4.80, bad luck last start, finishing speed #1, form points 9/12. TOP: 70/30 price-weighted blend (17%). Model 14% (rank 3), Sportsbet 17%. Strongest inputs: finishing speed 9.0/10, distance record 8.8/10. Last starts 5-7-1-3-1 (latest first); 5 wins from 38 starts, 3 from 25 on Good. Price $4.80 pulled 11:20 AEST (Sportsbet). Price update 15:10 AEST: card $4.80 → $4.40 (firmed).",
       "gem": {
        "horse": "2. Helluva Goddess",
        "price": "$7.00 / pl $2.30",
-       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 4 of last 5 (+2); placed 4/8 at this track (+1); early speed rank 4 — settles top 4 on the map (+1); fit: 3U (+1); trainer-jockey strike 40% (5 rides) (+1); won one of its last 3 starts (+2). 3 places paid. Place $2.30 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 2. Helluva Goddess $7.00 (beaten <=2L last start, won in last 3, course winner, distance winner). Price update 14:34 AEST: win $7.00 → $7.00 (steady).",
+       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 4 of last 5 (+2); placed 4/8 at this track (+1); early speed rank 4 — settles top 4 on the map (+1); fit: 3U (+1); trainer-jockey strike 40% (5 rides) (+1); won one of its last 3 starts (+2). 3 places paid. Place $2.30 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 2. Helluva Goddess $7.00 (beaten <=2L last start, won in last 3, course winner, distance winner). Price update 15:10 AEST: win $7.00 → $7.00 (steady).",
        "fc": 8,
        "jk": "Holly Nottle (a1.5)",
        "bar": 8,
@@ -2791,11 +2979,11 @@
       ],
       "value": true,
       "stake": true,
-      "why": "EDGE TOP (37% edge score): came in $3.60→$3.20, form points 9/12. TOP: 70/30 price-weighted blend (31%). Model 43% (rank 1), Sportsbet 26%. Strongest inputs: trainer-jockey 10.0/10, going record 10.0/10. Last starts 1-7-7-1-1 (latest first); 5 wins from 15 starts, 5 from 14 on Good. Model/market edge 1.67, so it carries the 🧠 EDGE tag. Price $3.20 pulled 11:20 AEST (Sportsbet). Price update 14:34 AEST: card $3.20 → $2.90 (firmed).",
+      "why": "EDGE TOP (37% edge score): came in $3.60→$3.20, form points 9/12. TOP: 70/30 price-weighted blend (31%). Model 43% (rank 1), Sportsbet 26%. Strongest inputs: trainer-jockey 10.0/10, going record 10.0/10. Last starts 1-7-7-1-1 (latest first); 5 wins from 15 starts, 5 from 14 on Good. Model/market edge 1.67, so it carries the 🧠 EDGE tag. Price $3.20 pulled 11:20 AEST (Sportsbet). Price update 15:10 AEST: card $3.20 → $2.90 (firmed).",
       "gem": {
        "horse": "6. All Grunt",
-       "price": "$16.00 / pl $3.60",
-       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 2 of last 5 (+1); placed 6/11 at this track (+1); finishing speed AFS rank 2 (+2); early speed rank 4 — settles top 4 on the map (+1); fit: last run 14d ago (+1); family pairing (+1); won one of its last 3 starts (+2). 3 places paid. Place $3.60 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 3. Royal Law $23.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3, course winner, distance winner). Price update 14:34 AEST: win $16.00 → $16.00 (steady).",
+       "price": "$17.00 / pl $3.75",
+       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 2 of last 5 (+1); placed 6/11 at this track (+1); finishing speed AFS rank 2 (+2); early speed rank 4 — settles top 4 on the map (+1); fit: last run 14d ago (+1); family pairing (+1); won one of its last 3 starts (+2). 3 places paid. Place $3.60 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 3. Royal Law $23.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3, course winner, distance winner). Price update 15:10 AEST: win $16.00 → $17.00 (drifted).",
        "fc": 9,
        "jk": "Jarrad Noske",
        "bar": 1,
@@ -2835,11 +3023,11 @@
       ],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (50% edge score): form points 9/12. TOP: 70/30 price-weighted blend (50%). Model 53% (rank 1), Sportsbet 48%. Strongest inputs: trainer-jockey 10.0/10, going record 10.0/10. Last starts 1-2-1-4-1 (latest first); 13 wins from 26 starts, 7 from 19 on Good. Price $1.70 pulled 11:20 AEST (Sportsbet). Price update 14:34 AEST: card $1.70 → $1.60 (firmed).",
+      "why": "EDGE TOP (50% edge score): form points 9/12. TOP: 70/30 price-weighted blend (50%). Model 53% (rank 1), Sportsbet 48%. Strongest inputs: trainer-jockey 10.0/10, going record 10.0/10. Last starts 1-2-1-4-1 (latest first); 13 wins from 26 starts, 7 from 19 on Good. Price $1.70 pulled 11:20 AEST (Sportsbet). Price update 15:10 AEST: card $1.70 → $1.60 (firmed).",
       "gem": {
        "horse": "11. Beatty",
-       "price": "$9.00 / pl $1.95",
-       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 5 of last 5 (+2); placed 8/8 at this track (+1); finishing speed AFS rank 3 (+2); 5.0kg weight drop since last start (+1); fit: last run 14d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.91 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 3. Western Empire $18.00 (Soft/Heavy winner, beaten <=2L last start, course winner, distance winner). Price update 14:34 AEST: win $8.00 → $9.00 (drifted).",
+       "price": "$9.00 / pl $2.00",
+       "why": "GEM (PLACE) 📍 9/12 points: placed top 3 in 5 of last 5 (+2); placed 8/8 at this track (+1); finishing speed AFS rank 3 (+2); 5.0kg weight drop since last start (+1); fit: last run 14d ago (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.91 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 3. Western Empire $18.00 (Soft/Heavy winner, beaten <=2L last start, course winner, distance winner). Price update 15:10 AEST: win $8.00 → $9.00 (drifted).",
        "fc": 9,
        "jk": "Lucy F Fiore",
        "bar": 9,
@@ -2879,11 +3067,11 @@
       ],
       "value": true,
       "stake": true,
-      "why": "EDGE TOP (19% edge score): came in $7.50→$6.00, finishing speed #1. Plain 70/30 blend pick would be 3. Dark Ambition $4.80 (shadow). TOP: 70/30 price-weighted blend (16%). Model 20% (rank 1), Sportsbet 13%. Strongest inputs: going record 9.7/10, finishing speed 9.0/10. Last starts 5-1-3-0-0 (latest first); 2 wins from 8 starts, 2 from 6 on Good. Model/market edge 1.48, so it carries the 🧠 EDGE tag. Price $6.00 pulled 11:20 AEST (Sportsbet). Price update 14:34 AEST: card $6.00 → $6.50 (drifted).",
+      "why": "EDGE TOP (19% edge score): came in $7.50→$6.00, finishing speed #1. Plain 70/30 blend pick would be 3. Dark Ambition $4.80 (shadow). TOP: 70/30 price-weighted blend (16%). Model 20% (rank 1), Sportsbet 13%. Strongest inputs: going record 9.7/10, finishing speed 9.0/10. Last starts 5-1-3-0-0 (latest first); 2 wins from 8 starts, 2 from 6 on Good. Model/market edge 1.48, so it carries the 🧠 EDGE tag. Price $6.00 pulled 11:20 AEST (Sportsbet). Price update 15:10 AEST: card $6.00 → $6.50 (drifted).",
       "gem": {
        "horse": "4. Uxorious",
        "price": "$4.80 / pl $1.80",
-       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 3 of last 4 (+2); finishing speed AFS rank 1 (+2); 2.5kg weight drop since last start (+1); fit: 2U (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.80 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 11. Miss Valmalenco $16.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3, distance winner). Price update 14:34 AEST: win $4.80 → $4.80 (steady).",
+       "why": "GEM (PLACE) 📍 8/12 points: placed top 3 in 3 of last 4 (+2); finishing speed AFS rank 1 (+2); 2.5kg weight drop since last start (+1); fit: 2U (+1); won one of its last 3 starts (+2). 3 places paid. Place $1.80 fixed (Sportsbet 11:20 AEST). Old-rule shadow (no stake): 11. Miss Valmalenco $16.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3, distance winner). Price update 15:10 AEST: win $4.80 → $4.80 (steady).",
        "fc": 8,
        "jk": "Brayden Gaerth",
        "bar": 10,
@@ -2896,7 +3084,7 @@
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMTk5MTYz/uxorious_64x64.png",
        "silkc": "BLACK, PINK QUARTERS, QUARTERED CAP"
       },
-      "pl": 2.25,
+      "pl": 2.3,
       "jk": "Clint Johnston-Porter",
       "bar": 4,
       "ff": "00x315",
@@ -2951,7 +3139,7 @@
      "track": "Doomben",
      "no": 6,
      "horse": "9. La Bella Queen",
-     "price": "$3.00"
+     "price": "$2.50"
     },
     {
      "track": "Morphettville",
@@ -2966,7 +3154,7 @@
      "price": "$1.60"
     }
    ],
-   "odds": "$29.62"
+   "odds": "$24.68"
   }
  },
  "nrl": {
