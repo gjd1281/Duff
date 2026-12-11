@@ -20,20 +20,28 @@ import tiger_engine as E
 ALL_MEETINGS = [  # id, R&S slug, Sportsbet slug (sb), display name, going band (None = read from the live
                   # Sportsbet header), tz = hours local time is AHEAD of AEST (halves allowed: SA = 0.5),
                   # metro = locked v14 metro weights + jockey-only COMBO, rail, direction
-    # ---- Sat 5 Dec 2026 (scheduled Saturday full run 09:39 AEST). Metro set at ROS/DMB/MOR/ASC; no Melbourne
-    #      metro today -> Ballarat (country stand-in, country set). Going: Sportsbet race headers 09:42 AEST.
-    #      Rails: bets.com.au Saturday Track Reports (Fri 4 Dec) + R&S meeting pages; MOR rail not found.
-    #      Direction: R&S track details (Ballarat anti-clockwise, Rosehill clockwise).
-    dict(id='bal', slug='ballarat', sb='ballarat', track='Ballarat', band=None, tz=1, metro=False,
-         rail='+2m entire circuit', direction='anticlockwise'),
-    dict(id='ros', slug='rosehill', sb='rosehill', track='Rosehill', band=None, tz=1, metro=True,
-         rail='+4m entire', direction='clockwise'),
-    dict(id='dmb', slug='doomben', sb='doomben', track='Doomben', band=None, tz=0, metro=True,
-         rail='+4m entire circuit', direction='clockwise'),
-    dict(id='mor', slug='morphettville-parks', sb='morphettville', track='Morphettville', band=None, tz=0.5, metro=True,
+    # ---- Fri 11 Dec 2026 ("Run tiger for all remaining", 12:38 AEST): every TAB thoroughbred meeting still to
+    #      run on the Sportsbet schedule (session 12:39 AEST). Metro set at Doomben/Morphettville/Canterbury,
+    #      country set elsewhere. Going: Sportsbet race headers 12:45 AEST. Direction: R&S track details.
+    #      Rails not fetched this run (display only).
+    dict(id='gee', slug='geelong', sb='geelong', track='Geelong', band=None, tz=1, metro=False,
          rail='not fetched', direction='anticlockwise'),
-    dict(id='asc', slug='ascot', sb='ascot', track='Ascot', band=None, tz=-2, metro=True,
-         rail='True', direction='anticlockwise'),
+    dict(id='cra', slug='cranbourne', sb='cranbourne', track='Cranbourne', band=None, tz=1, metro=False,
+         rail='not fetched', direction='anticlockwise'),
+    dict(id='dmb', slug='doomben', sb='doomben', track='Doomben', band=None, tz=0, metro=True,
+         rail='not fetched', direction='clockwise'),
+    dict(id='mor', slug='morphettville', sb='morphettville', track='Morphettville', band=None, tz=0.5, metro=True,
+         rail='not fetched', direction='anticlockwise'),
+    dict(id='cby', slug='canterbury', sb='canterbury', track='Canterbury', band=None, tz=1, metro=True,
+         rail='not fetched', direction='clockwise'),
+    dict(id='mur', slug='murwillumbah', sb='murwillumbah', track='Murwillumbah', band=None, tz=1, metro=False,
+         rail='not fetched', direction='clockwise'),
+    dict(id='can', slug='canberra', sb='canberra', track='Canberra', band=None, tz=1, metro=False,
+         rail='not fetched', direction='clockwise'),
+    dict(id='war', slug='warren', sb='warren', track='Warren', band=None, tz=1, metro=False,
+         rail='not fetched', direction='clockwise'),
+    dict(id='mtb', slug='mt-barker', sb='mt-barker', track='Mt Barker', band=None, tz=-2, metro=False,
+         rail='not fetched', direction='anticlockwise'),
 ]
 # ---- run selection ----
 #   python3 build_card.py                      -> every meeting above
@@ -63,6 +71,9 @@ for M in MEETINGS:
     races = []
     for f in sorted(glob.glob(f"raw/ef/{M['slug']}_R*.txt")):
         rn = f.split('_R')[1][:2]
+        import os   # 11 Dec defect: a race with no speedmap/Sportsbet page crashed the whole build; now it drops off
+        if not (os.path.exists(f"raw/sm/{M['slug']}_R{rn}.txt") and os.path.exists(f"raw/sbp/{M.get('sb', M['slug'])}_R{rn}.txt")):
+            print('DROPPED %s R%s: speedmap or Sportsbet page missing' % (M['id'], rn)); continue
         rs = parse_race(open(f).read(), open(f"raw/sm/{M['slug']}_R{rn}.txt").read())
         sb = parse_sb(open(f"raw/sbp/{M.get('sb', M['slug'])}_R{rn}.txt").read())
         if M['band'] is None:
