@@ -6,7 +6,7 @@
   "label": "Sat 12 Dec 2026 — Pakenham, Randwick, Eagle Farm, Gawler, Ascot, Stawell, Albury, Coffs Harbour, Newcastle, Gold Coast, Toowoomba, Nanango, Mackay, Esperance, Darwin",
   "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at Randwick, Eagle Farm, Ascot; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Pakenham, Gawler, Stawell, Albury, Coffs Harbour, Newcastle, Gold Coast, Toowoomba, Nanango, Mackay, Esperance, Darwin. K set so top-rated averages 30% (K 1.23). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.",
   "map_pulled": "2026-12-12 10:57 AEST (R&S speed map)",
-  "res_at": "16:53 AEST",
+  "res_at": "19:05 AEST",
   "res_src": "Ladbrokes Affiliate API events (final fixed win/place)"
  },
  "racing": {
@@ -1329,7 +1329,8 @@
         5.5,
         3.8,
         "10:56"
-       ]
+       ],
+       "res": "P"
       },
       "pl": 1.25,
       "jk": "Zac Lloyd",
@@ -1341,7 +1342,42 @@
        "10:56"
       ],
       "map": [[1,"Mawjood",17.2,17.8],[9,"Elson Boy",17.1,17.3],[2,"Bojangles",17.0,17.5],[6,"Alabama Fox",16.7,17.7],[5,"Spione",16.4,18.1],[11,"Pretty Powerful",16.4,17.6],[3,"Enamorada",16.2,18.0],[7,"Bravissima",16.1,17.6],[8,"Iceman",16.0,18.2]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/randwick/race-10-17184159"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/randwick/race-10-17184159",
+      "out": {
+       "st": "Final",
+       "t": "4:55pm",
+       "pl": [
+        [
+         1,
+         3,
+         "Enamorada",
+         3.1,
+         1.4
+        ],
+        [
+         2,
+         6,
+         "Alabama Fox",
+         null,
+         1.55
+        ],
+        [
+         3,
+         9,
+         "Elson Boy",
+         null,
+         6.5
+        ],
+        [
+         4,
+         5,
+         "Spione",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      }
     ],
     "multi": {
@@ -1989,7 +2025,8 @@
         8.5,
         6.0,
         "10:56"
-       ]
+       ],
+       "res": "W"
       },
       "pl": 1.2,
       "jk": "Ben E Thompson",
@@ -2001,7 +2038,42 @@
        "10:56"
       ],
       "map": [[14,"Dominant Darcy",17.1,18.1],[15,"Ratenotice",16.8,17.5],[4,"Hillier",16.7,17.7],[8,"Noble Decree",16.7,17.9],[10,"Tasoraay",16.6,17.9],[6,"Bat Out Of Hell",16.5,17.8],[7,"Lady Lucifer",16.4,17.6],[2,"Xidaki",16.1,18.0],[12,"Eye Of The Eagle",16.1,17.9],[9,"Shihab",15.9,17.9]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/eagle-farm/race-9-17184437"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/eagle-farm/race-9-17184437",
+      "out": {
+       "st": "Final",
+       "t": "5:11pm",
+       "pl": [
+        [
+         1,
+         10,
+         "Tasoraay",
+         6,
+         1.85
+        ],
+        [
+         2,
+         15,
+         "Ratenotice",
+         null,
+         5
+        ],
+        [
+         3,
+         9,
+         "Shihab",
+         null,
+         9.5
+        ],
+        [
+         4,
+         8,
+         "Noble Decree",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 10,
@@ -2027,7 +2099,8 @@
         12.0,
         10.0,
         "10:56"
-       ]
+       ],
+       "res": "L"
       },
       "pl": 1.57,
       "jk": "Ben E Thompson",
@@ -2039,7 +2112,42 @@
        "10:56"
       ],
       "map": [[10,"Last Chance Saloon",16.9,18.0],[12,"Shiny New Deel",16.8,17.1],[17,"Ikasara",16.7,16.9,"em"],[2,"Leg Drive",16.6,17.3],[13,"Sir Beveridge",16.5,17.7],[4,"Nails Murphy",16.2,17.8],[8,"Chief In Charge",16.2,17.6],[3,"Toro Strike",16.1,17.9],[1,"Sun Worshipper",15.0,17.6],[15,"Highgrove Rose",15.0,17.8],[7,"Barrelling",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/eagle-farm/race-10-17184420"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/eagle-farm/race-10-17184420",
+      "out": {
+       "st": "Final",
+       "t": "5:51pm",
+       "pl": [
+        [
+         1,
+         7,
+         "Barrelling",
+         23,
+         4.8
+        ],
+        [
+         2,
+         4,
+         "Nails Murphy",
+         null,
+         3
+        ],
+        [
+         3,
+         8,
+         "Chief In Charge",
+         null,
+         1.85
+        ],
+        [
+         4,
+         3,
+         "Toro Strike",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      }
     ],
     "multi": {
@@ -2717,7 +2825,8 @@
         9.0,
         8.5,
         "10:56"
-       ]
+       ],
+       "res": "P"
       },
       "pl": 2.15,
       "jk": "Jefferson Tsang (a3)",
@@ -2729,7 +2838,42 @@
        "10:56"
       ],
       "map": [[5,"Gi Gi Pops",17.0,17.3],[4,"Pony Up",16.4,16.9],[1,"Snippety Legend",16.2,17.7],[6,"Streamlined",16.2,17.2],[10,"Kamakazi Shooter",16.2,17.1],[11,"Return Of The Mach",16.1,18.1],[9,"Conchetta's Dream",15.9,17.5],[7,"Hoya Destroyer",15.6,18.0],[8,"Prince Of Santos",15.3,17.5],[3,"Astro World",15.2,17.5]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ascot/race-6-17185358"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ascot/race-6-17185358",
+      "out": {
+       "st": "Final",
+       "t": "5:07pm",
+       "pl": [
+        [
+         1,
+         4,
+         "Pony Up",
+         31,
+         5.5
+        ],
+        [
+         2,
+         7,
+         "Hoya Destroyer",
+         null,
+         2.3
+        ],
+        [
+         3,
+         6,
+         "Streamlined",
+         null,
+         1.4
+        ],
+        [
+         4,
+         1,
+         "Snippety Legend",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 7,
@@ -2755,7 +2899,8 @@
         7.5,
         7.5,
         "10:56"
-       ]
+       ],
+       "res": "L"
       },
       "pl": 1.2,
       "jk": "William Pike",
@@ -2767,7 +2912,42 @@
        "10:56"
       ],
       "map": [[9,"Timeless Gem",17.2,17.6],[1,"Norich",16.8,17.1],[4,"Urquharts Bluff",16.7,17.5],[6,"Capper Thirtynine",16.7,17.4],[7,"Nicciana",16.6,17.6],[5,"Xentaro",16.4,17.6],[2,"Snitzalatte",16.2,17.6],[10,"Castle Road",16.2,17.1],[3,"Wubin Gold",16.1,18.1],[11,"Have A Crack",16.1,18.1]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ascot/race-7-17185352"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ascot/race-7-17185352",
+      "out": {
+       "st": "Final",
+       "t": "5:42pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Norich",
+         16,
+         3.5
+        ],
+        [
+         2,
+         11,
+         "Have A Crack",
+         null,
+         1.75
+        ],
+        [
+         3,
+         7,
+         "Nicciana",
+         null,
+         1.2
+        ],
+        [
+         4,
+         5,
+         "Xentaro",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 8,
@@ -2793,7 +2973,8 @@
         16.0,
         8.0,
         "10:56"
-       ]
+       ],
+       "res": "L"
       },
       "pl": 1.2,
       "jk": "Clint Johnston-Porter",
@@ -2805,7 +2986,42 @@
        "10:56"
       ],
       "map": [[6,"Platinum Shot",16.6,17.7],[11,"Western Miss",16.4,17.6],[4,"Fancy Red",16.3,17.5],[9,"Like Clockwork",16.2,17.7],[7,"Black Ora",16.0,18.0],[10,"In Confidence",15.8,17.5],[5,"Cinque Stelle",15.7,17.3],[12,"Starating",15.7,17.4],[1,"Ladies Pro",15.6,17.6],[8,"Sixinch Heels",15.4,17.9],[2,"Rissoles",15.3,17.7],[3,"Auto Cruise",15.3,17.7]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ascot/race-8-17185357"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ascot/race-8-17185357",
+      "out": {
+       "st": "Final",
+       "t": "6:19pm",
+       "pl": [
+        [
+         1,
+         10,
+         "In Confidence",
+         9.5,
+         2.5
+        ],
+        [
+         2,
+         9,
+         "Like Clockwork",
+         null,
+         4.2
+        ],
+        [
+         3,
+         6,
+         "Platinum Shot",
+         null,
+         6
+        ],
+        [
+         4,
+         5,
+         "Cinque Stelle",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 9,
@@ -2831,7 +3047,8 @@
         9.0,
         9.5,
         "10:56"
-       ]
+       ],
+       "res": "L"
       },
       "pl": 1.13,
       "jk": "William Pike",
@@ -2843,7 +3060,21 @@
        "10:56"
       ],
       "map": [[8,"Magnatear",16.8,17.7],[12,"Awesome Boy",16.8,17.9],[9,"Harry's Yacht",16.7,18.0],[2,"Rey Magnerio",16.4,18.0],[4,"Steparty",16.4,18.2],[10,"Persian Spirit",16.4,18.2],[13,"Super Smink",16.3,18.2],[3,"Oscar's Fortune",16.2,17.8],[6,"Rope Them In",16.0,17.9],[14,"Talkanco",16.0,18.1],[5,"Bustler",15.9,17.7],[11,"Fluro Neuro",15.9,18.1],[1,"Cosmic Crusader",15.8,18.0]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ascot/race-9-17185351"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ascot/race-9-17185351",
+      "out": {
+       "st": "Interim",
+       "t": "7:01pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Cosmic Crusader",
+         1.75,
+         1.12
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 10,
@@ -4018,7 +4249,7 @@
       "map": [[13,"Foreman's Gully",17.7,17.3],[11,"Pretty Penguin",17.6,17.8],[4,"Brenlyn's Legacy",17.1,17.9],[12,"Rosie's Prophecy",17.1,18.2],[16,"Fourthtimelucky",16.9,17.6,"em"],[7,"Show County",16.8,17.8],[14,"Angling For Info",16.7,17.7],[2,"Panic",16.6,18.5],[8,"Before The War",16.6,18.5],[9,"Paparazzo",16.6,17.8],[3,"Zethus",16.4,17.9],[1,"The Shaper",16.0,17.8],[15,"Steve's Way",15.1,17.8],[6,"The Big Short",null,null]],
       "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/albury/race-8-17190444",
       "out": {
-       "st": "Interim",
+       "st": "Final",
        "t": "4:46pm",
        "pl": [
         [
@@ -5498,7 +5729,8 @@
         23.0,
         21.0,
         "10:56"
-       ]
+       ],
+       "res": "L"
       },
       "pl": 1.3,
       "jk": "Micheal Hellyer",
@@ -5510,7 +5742,42 @@
        "10:56"
       ],
       "map": [[9,"Jungle Law",17.2,17.6],[15,"Baltray",17.1,17.6,"em"],[4,"Decadad",16.9,17.7],[8,"Lady Shotgun",16.9,18.3],[12,"Red Feather Boa",16.9,17.6],[13,"Davikar",16.9,18.0],[14,"Trevatt Court",16.9,17.3],[5,"Galpin",16.5,17.8],[16,"Porsha Crystal",16.3,16.6,"em"],[2,"Kalumburu",16.0,18.0],[10,"Vos Savant",15.8,16.8],[17,"Love Rebel",15.6,17.6,"em"]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/gold-coast/race-7-17190938"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/gold-coast/race-7-17190938",
+      "out": {
+       "st": "Final",
+       "t": "4:50pm",
+       "pl": [
+        [
+         1,
+         16,
+         "Porsha Crystal",
+         8,
+         2.45
+        ],
+        [
+         2,
+         14,
+         "Trevatt Court",
+         null,
+         1.28
+        ],
+        [
+         3,
+         2,
+         "Kalumburu",
+         null,
+         2.8
+        ],
+        [
+         4,
+         13,
+         "Davikar",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 8,
@@ -5536,7 +5803,8 @@
         5.5,
         3.8,
         "10:56"
-       ]
+       ],
+       "res": "W"
       },
       "pl": 1.33,
       "jk": "Tom Orr (a3)",
@@ -5548,7 +5816,42 @@
        "10:56"
       ],
       "map": [[1,"Duomo",16.9,17.7],[13,"Rose Of Shiraz",16.9,17.7],[3,"Tribbiani",16.8,17.3],[15,"Eco Force",16.8,17.7],[4,"Zouthur",16.6,17.5],[5,"Halfachance",16.6,17.5],[7,"Holy Flash",16.4,17.4],[20,"Igotcha",16.3,16.8,"em"],[16,"Talk About Layla",16.1,17.2],[21,"Watermelon",16.1,17.1,"em"]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/gold-coast/race-8-17190934"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/gold-coast/race-8-17190934",
+      "out": {
+       "st": "Final",
+       "t": "5:28pm",
+       "pl": [
+        [
+         1,
+         15,
+         "Eco Force",
+         3.2,
+         1.4
+        ],
+        [
+         2,
+         16,
+         "Talk About Layla",
+         null,
+         1.5
+        ],
+        [
+         3,
+         7,
+         "Holy Flash",
+         null,
+         3.8
+        ],
+        [
+         4,
+         1,
+         "Duomo",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      }
     ],
     "multi": {
@@ -5604,7 +5907,8 @@
         8.0,
         4.2,
         "10:56"
-       ]
+       ],
+       "res": "W"
       },
       "pl": 1.8,
       "jk": "Jake Molloy",
@@ -5616,7 +5920,42 @@
        "10:56"
       ],
       "map": [[11,"Purezza",18.0,17.2],[13,"Hold My Hand",17.2,16.9],[3,"Star Of Ascot",16.8,16.8],[12,"Mishani Vision",16.7,17.4],[5,"Funhouse",16.6,16.9],[6,"Steel Knight",16.5,17.7],[7,"Throw It Back",16.3,17.1],[9,"Terracotta Rose",16.3,16.8],[4,"Thats Archies Girl",16.2,18.3],[14,"On The Cusp",15.9,16.7],[1,"Kat Chinna",null,null],[2,"Afloat",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-1-17190866"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-1-17190866",
+      "out": {
+       "st": "Final",
+       "t": "5:19pm",
+       "pl": [
+        [
+         1,
+         12,
+         "Mishani Vision",
+         4,
+         1.7
+        ],
+        [
+         2,
+         3,
+         "Star Of Ascot",
+         null,
+         2.8
+        ],
+        [
+         3,
+         6,
+         "Steel Knight",
+         null,
+         3.2
+        ],
+        [
+         4,
+         14,
+         "On The Cusp",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 2,
@@ -5642,7 +5981,8 @@
         7.5,
         5.5,
         "10:56"
-       ]
+       ],
+       "res": "L"
       },
       "pl": 1.91,
       "jk": "Jake Molloy",
@@ -5654,7 +5994,42 @@
        "10:56"
       ],
       "map": [[3,"Super Quick",17.3,17.5],[1,"Irama",17.1,17.6],[11,"Australasia",16.6,17.8],[4,"Outakandy",16.5,17.9],[5,"Star Rapper",16.5,17.9],[7,"Norty Forty",16.4,17.0],[8,"Fighting Idol",16.4,17.1],[9,"North Court",16.3,17.3],[12,"Oh Pretty Emma",16.3,17.3,"em"],[10,"Standlee",15.9,17.8],[2,"Rhuvaal",15.8,17.5]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-2-17190867"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-2-17190867",
+      "out": {
+       "st": "Final",
+       "t": "6:02pm",
+       "pl": [
+        [
+         1,
+         7,
+         "Norty Forty",
+         11,
+         3.2
+        ],
+        [
+         2,
+         4,
+         "Outakandy",
+         null,
+         7
+        ],
+        [
+         3,
+         1,
+         "Irama",
+         null,
+         1.9
+        ],
+        [
+         4,
+         2,
+         "Rhuvaal",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 3,
@@ -5680,7 +6055,8 @@
         3.6,
         3.4,
         "10:56"
-       ]
+       ],
+       "res": "L"
       },
       "pl": 1.57,
       "jk": "Jake Molloy",
@@ -5692,7 +6068,42 @@
        "10:56"
       ],
       "map": [[1,"Bivacco",17.3,18.3],[6,"Uncle Russ",17.2,16.4],[8,"Bee Two",17.1,17.5],[2,"Revantas",16.8,17.6],[4,"Zanjeer",16.7,17.1],[5,"I'm Lucky Two",16.6,17.5],[12,"Starward",16.6,17.8],[7,"Zouslayer",16.5,17.5],[3,"Shamateur",16.4,18.0],[11,"Roigard",15.8,16.5]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-3-17190863"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-3-17190863",
+      "out": {
+       "st": "Final",
+       "t": "6:43pm",
+       "pl": [
+        [
+         1,
+         2,
+         "Revantas",
+         9,
+         2.5
+        ],
+        [
+         2,
+         1,
+         "Bivacco",
+         null,
+         2
+        ],
+        [
+         3,
+         7,
+         "Zouslayer",
+         null,
+         4.5
+        ],
+        [
+         4,
+         11,
+         "Roigard",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 4,
@@ -6960,7 +7371,8 @@
         34.0,
         27.0,
         "10:57"
-       ]
+       ],
+       "res": "L"
       },
       "pl": 1.62,
       "jk": "Jason Lyon",
@@ -6972,7 +7384,42 @@
        "10:57"
       ],
       "map": [[4,"Hell's Citi",17.0,16.0],[6,"God's Wrath",16.9,17.3],[10,"Knockonheavensdoor",16.9,17.1],[13,"Doubt In The Sky",16.7,16.4],[1,"Catch Carter",16.6,17.5],[5,"Lipstick Jungle",16.6,17.4],[7,"Tiger Tank",16.4,17.5],[3,"Guard The Mullah",16.3,17.6],[9,"Joyhouse Rock",16.2,17.0],[14,"Dolce Diva",16.1,16.9],[2,"Eighty Mile Beach",16.0,17.0],[8,"Vienna Calling",16.0,17.6],[11,"Royal Talk",15.7,17.2],[12,"Silent Amarda",15.1,17.5]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/esperance/race-3-17184456"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/esperance/race-3-17184456",
+      "out": {
+       "st": "Final",
+       "t": "4:49pm",
+       "pl": [
+        [
+         1,
+         12,
+         "Silent Amarda",
+         6.5,
+         2.35
+        ],
+        [
+         2,
+         1,
+         "Catch Carter",
+         null,
+         2.9
+        ],
+        [
+         3,
+         8,
+         "Vienna Calling",
+         null,
+         2.9
+        ],
+        [
+         4,
+         7,
+         "Tiger Tank",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 4,
@@ -6998,7 +7445,8 @@
         10.0,
         11.0,
         "10:57"
-       ]
+       ],
+       "res": "L"
       },
       "pl": 1.62,
       "jk": "Jason Li (a3)",
@@ -7010,7 +7458,42 @@
        "10:57"
       ],
       "map": [[13,"Shinboner",16.7,16.9],[12,"Matrooshi",16.1,17.5],[2,"Highland Jeuney",16.0,16.3],[3,"I'll Keep Half",15.9,16.8],[6,"Snippets Return",15.9,17.4],[9,"Gingeriffic",15.9,16.9],[4,"Import",15.6,17.1],[8,"Kirrily",15.5,17.1],[11,"Blitzem Babe",15.5,17.0],[5,"Simply Royalty",15.1,16.9],[10,"Mrs Harris",15.0,17.0],[7,"Virikah",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/esperance/race-4-17184463"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/esperance/race-4-17184463",
+      "out": {
+       "st": "Final",
+       "t": "5:24pm",
+       "pl": [
+        [
+         1,
+         8,
+         "Kirrily",
+         35,
+         6.5
+        ],
+        [
+         2,
+         2,
+         "Highland Jeuney",
+         null,
+         1.6
+        ],
+        [
+         3,
+         6,
+         "Snippets Return",
+         null,
+         2
+        ],
+        [
+         4,
+         10,
+         "Mrs Harris",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 5,
@@ -7036,7 +7519,8 @@
         7.0,
         6.0,
         "10:57"
-       ]
+       ],
+       "res": "L"
       },
       "pl": 1.4,
       "jk": "Kyra Yuill",
@@ -7048,7 +7532,42 @@
        "10:57"
       ],
       "map": [[6,"Midnight Rush",16.8,17.4],[8,"Talk Softly",16.5,16.5],[2,"Satay Chicken",16.4,17.1],[3,"Zadows Landing",16.4,17.6],[9,"Razmas",16.4,17.3],[12,"Our Kiwi Princess",16.4,17.2],[5,"Harlequin Prancer",16.3,17.5],[10,"Leniency",16.3,17.7],[7,"West Coast Warrior",16.2,16.5],[13,"Lacie Ace",16.2,17.4],[14,"Small Town Ruby",16.1,17.1],[1,"True Chance",15.6,17.5],[11,"Ilgiro Delmondo",15.0,17.0],[4,"Splash Some Cash",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/esperance/race-5-17184464"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/esperance/race-5-17184464",
+      "out": {
+       "st": "Final",
+       "t": "5:58pm",
+       "pl": [
+        [
+         1,
+         9,
+         "Razmas",
+         2.1,
+         1.24
+        ],
+        [
+         2,
+         7,
+         "West Coast Warrior",
+         null,
+         7.5
+        ],
+        [
+         3,
+         1,
+         "True Chance",
+         null,
+         2.2
+        ],
+        [
+         4,
+         3,
+         "Zadows Landing",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 6,
@@ -7074,7 +7593,8 @@
         6.5,
         6.5,
         "10:56"
-       ]
+       ],
+       "res": "P"
       },
       "pl": 1.75,
       "jk": "Rocky Cheung (a2)",
@@ -7086,7 +7606,42 @@
        "10:56"
       ],
       "map": [[10,"Esquel",17.3,17.1],[1,"Oregon Hiker",17.1,17.4],[5,"Buster's Girl",17.0,17.2],[4,"Brullen",16.9,16.3],[7,"Diego Dynamite",16.8,17.5],[8,"Favaios",16.5,17.4],[9,"Big Opinion",16.5,17.3],[11,"If I Din Havadime",16.5,17.3],[12,"La Signora Dane",16.3,17.9],[2,"Royal Accolade",16.1,17.7],[3,"Celebrity Prince",15.7,17.5],[6,"My Boy Eddy",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/esperance/race-6-17184459"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/esperance/race-6-17184459",
+      "out": {
+       "st": "Final",
+       "t": "6:34pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Oregon Hiker",
+         8,
+         2.6
+        ],
+        [
+         2,
+         7,
+         "Diego Dynamite",
+         null,
+         2.4
+        ],
+        [
+         3,
+         10,
+         "Esquel",
+         null,
+         3.2
+        ],
+        [
+         4,
+         9,
+         "Big Opinion",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 7,
@@ -7402,7 +7957,8 @@
         5.0,
         4.8,
         "10:57"
-       ]
+       ],
+       "res": "W"
       },
       "pl": 1.4,
       "jk": "Jarrod Todd",
@@ -7414,7 +7970,42 @@
        "10:57"
       ],
       "map": [[5,"Bruno Bruno",17.8,17.9],[1,"Orion The Hunter",17.7,17.6],[2,"Fly",17.5,17.4],[6,"Physical Graffiti",17.2,17.4],[3,"Zing To Win",16.3,17.5]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/darwin/race-4-17184355"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/darwin/race-4-17184355",
+      "out": {
+       "st": "Final",
+       "t": "5:01pm",
+       "pl": [
+        [
+         1,
+         6,
+         "Physical Graffiti",
+         5,
+         2.25
+        ],
+        [
+         2,
+         2,
+         "Fly",
+         null,
+         1.65
+        ],
+        [
+         3,
+         1,
+         "Orion The Hunter",
+         null,
+         null
+        ],
+        [
+         4,
+         5,
+         "Bruno Bruno",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 5,
@@ -7440,7 +8031,8 @@
         5.0,
         4.4,
         "10:57"
-       ]
+       ],
+       "res": "W"
       },
       "pl": 1.25,
       "jk": "Jarrod Todd",
@@ -7452,7 +8044,42 @@
        "10:57"
       ],
       "map": [[8,"Si Senora",18.1,18.0],[5,"Dynamic Theory",17.9,17.7],[1,"Bold Suitor",17.7,17.8],[7,"Good Onya Darl",17.6,17.5],[2,"Hammurabi",17.5,17.4],[4,"Wendell",17.0,17.2],[3,"Be Brief",15.5,16.6]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/darwin/race-5-17184357"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/darwin/race-5-17184357",
+      "out": {
+       "st": "Final",
+       "t": "5:35pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Bold Suitor",
+         4.2,
+         1.9
+        ],
+        [
+         2,
+         8,
+         "Si Senora",
+         null,
+         4.2
+        ],
+        [
+         3,
+         7,
+         "Good Onya Darl",
+         null,
+         null
+        ],
+        [
+         4,
+         5,
+         "Dynamic Theory",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 6,
@@ -7478,7 +8105,8 @@
         3.6,
         3.3,
         "10:57"
-       ]
+       ],
+       "res": "W"
       },
       "pl": 1.3,
       "jk": "Paul Shiers",
@@ -7490,7 +8118,42 @@
        "10:57"
       ],
       "map": [[1,"Field Of Flutes",18.0,17.9],[6,"Forms Of Fear",18.0,17.5],[4,"Cavern",17.7,17.9],[5,"Flying Annie",17.7,17.7],[3,"Rising Sphere",17.2,17.7],[2,"Colourful Emperor",17.0,17.7]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/darwin/race-6-17184358"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/darwin/race-6-17184358",
+      "out": {
+       "st": "Final",
+       "t": "6:08pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Field Of Flutes",
+         2.7,
+         1.55
+        ],
+        [
+         2,
+         5,
+         "Flying Annie",
+         null,
+         2.7
+        ],
+        [
+         3,
+         6,
+         "Forms Of Fear",
+         null,
+         null
+        ],
+        [
+         4,
+         2,
+         "Colourful Emperor",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      }
     ],
     "multi": {
