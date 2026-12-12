@@ -229,9 +229,24 @@ return'<div style="padding:0 13px 10px"><button class="mapbtn" data-t="'+id+'" s
 /* ---- MULTI CARD ----
    One block at the foot of a meeting: its 3-leg multi, then the day's combined multi. */
 /* mid = key for this phone's own stake on the multi ("<meeting id>" or "combined"), saved by home.js as "dwM" */
-function multicard(title,mu,showTrack,mid){if(!mu||!mu.legs||!mu.legs.length)return"";var ms=window.myStake?myStake(mid):"";
+/* ---- MULTI LEG RESULTS (13 Dec 2026) ----
+   WHY: Gavin 13 Dec 06:31 on the 15-leg combined multi: "None of them are marked to tell me which one
+   won/lost". The multi cards only listed the legs; results showed only under Home > My multis, and only
+   for multis with an "I'm on it" stake. Now every leg carries its own mark and the card title says
+   whether the multi LANDED, LOST or is still RUNNING.
+   HOW: a leg is a WIN bet on that race's TOP, so it reads the same result store as the race card (R,
+   keyed "<meeting id>-<race no>": his tap, or the auto-filled result from data.json race.res).
+   W = ✅ won · P or L = ❌ (a placed leg still loses a multi) · no result yet = ⏳.
+   Meeting multis have no track on their legs, so the meeting's own track (dtrack) is used. */
+function mlegState(track,no){var id=null;(D.racing.meetings||[]).forEach(function(m){if(m.track==track)(m.races||[]).forEach(function(r){if(r.no==no&&!r.alt)id=m.id+"-"+r.no})});
+  var v=id&&R[id];return v=="W"?"W":(v=="P"||v=="L")?"L":"?"}
+var MSYM={W:"\u2705",L:"\u274C","?":"\u23F3"};
+function multicard(title,mu,showTrack,mid,dtrack){if(!mu||!mu.legs||!mu.legs.length)return"";var ms=window.myStake?myStake(mid):"";
+var st=mu.legs.map(function(l){return mlegState(l.track||dtrack,l.no)}),won=st.filter(function(x){return x=="W"}).length,
+  lost=st.indexOf("L")>-1,stat=lost?'<span style="color:var(--red)">\u274C LOST</span>':won==st.length?'<span style="color:var(--neon)">\u2705 LANDED</span>':'<span style="color:var(--dim)">\u23F3 '+won+' of '+st.length+' in</span>';
 return'<article class="card"><div class="meet">'+E(title)+(mu.odds?' \u00b7 \u2248 '+E(mu.odds):'')+'</div>'
-+mu.legs.map(function(l){return'<div class="sub" style="margin-top:4px"><span class="tag">'+(showTrack&&l.track?E(l.track)+' ':'')+'R'+E(l.no)+'</span> '+E(l.horse)+' <span class="pr">'+E(l.price)+'</span></div>'}).join("")
++'<div class="sub" style="margin-top:4px;font-weight:700">'+stat+' <span class="tag">'+won+'/'+st.length+' legs won</span></div>'
++mu.legs.map(function(l,i){var c=st[i]=="W"?"var(--neon)":st[i]=="L"?"var(--red)":"inherit";return'<div class="sub" style="margin-top:4px"><span data-emo>'+MSYM[st[i]]+'</span> <span class="tag">'+(showTrack&&l.track?E(l.track)+' ':'')+'R'+E(l.no)+'</span> <span style="color:'+c+'">'+E(l.horse)+'</span> <span class="pr">'+E(l.price)+'</span></div>'}).join("")
 +(mid?'<div class="sub" style="margin-top:8px"><span class="tag">I\u2019m on it \u2014 stake</span><input class="mstk" inputmode="decimal" placeholder="$" data-mid="'+mid+'" value="'+(ms||'')+'" style="width:64px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--chalk);font:600 13px ui-monospace,monospace;padding:6px 8px"><span class="tag">only on this phone</span></div>':'')+'</article>'}
 function racing(){var b=$("#rb");
 /* SHORT (2 Dec): every TOP at $2.20 or shorter, all meetings, in jump order — the only band that has made money (30 of 48 to 29 Nov) */
@@ -242,7 +257,7 @@ b.innerHTML=any?out:'<p style="color:var(--dim)">No runners at $12 or longer acr
 var m=D.racing.meetings[mi];if(!m){b.innerHTML='<p style="color:var(--dim)">No meeting data.</p>';return}
 if(vw=="quick"){b.innerHTML=quick(m);strike();return}
 b.innerHTML=(m.races||[]).filter(function(r){return !r.alt}).map(function(r){return slat(r,m,0)}).join("")
-+multicard(m.track+" \uD83D\uDCB0 MULTI",m.multi,0,m.id)+multicard("\uD83D\uDCB0 COMBINED MULTI",D.racing.combined,1,"combined");strike()}
++multicard(m.track+" \uD83D\uDCB0 MULTI",m.multi,0,m.id,m.track)+multicard("\uD83D\uDCB0 COMBINED MULTI",D.racing.combined,1,"combined");strike()}
 function nrl(){var n=D.nrl||{},g=(n.games||[]).slice().sort(function(a,b){return b.gd-a.gd}),t3={};g.slice(0,3).forEach(function(x){t3[x.home+x.away]=1});
 $("#nb").innerHTML='<div class="sec" style="margin-top:2px">'+E(n.engine||"GD ALGO V1")+" \u00b7 "+E(n.round||"")+'</div>'+(g.map(function(x){var tp=t3[x.home+x.away],ph=x.pick==x.home;
 return'<article class="card'+(tp?" win":"")+'"><div class="row" style="grid-template-columns:1fr auto"><div><div class="hn">'+(ph?'<span style="color:var(--bulb)">'+E(x.home)+'</span>':E(x.home))+" v "+(!ph?'<span style="color:var(--bulb)">'+E(x.away)+'</span>':E(x.away))+'</div><div class="sub"><span class="tag">'+E(x.line)+" "+E(x.odds)+'</span><span class="tag">TRY '+E(x.tryScorer)+'</span>'+(tp?'<span class="meet">TOP 3</span>':"")+'</div></div><div class="gd"><b>'+x.gd.toFixed(2)+'</b></div></div></article>'}).join("")||'<p style="color:var(--dim)">No games in data.json</p>')
