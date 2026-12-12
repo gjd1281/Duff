@@ -6,7 +6,7 @@
   "label": "Sat 12 Dec 2026 — Pakenham, Randwick, Eagle Farm, Gawler, Ascot, Stawell, Albury, Coffs Harbour, Newcastle, Gold Coast, Toowoomba, Nanango, Mackay, Esperance, Darwin",
   "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at Randwick, Eagle Farm, Ascot; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Pakenham, Gawler, Stawell, Albury, Coffs Harbour, Newcastle, Gold Coast, Toowoomba, Nanango, Mackay, Esperance, Darwin. K set so top-rated averages 30% (K 1.23). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.",
   "map_pulled": "2026-12-12 10:57 AEST (R&S speed map)",
-  "res_at": "19:05 AEST",
+  "res_at": "03:38 AEST",
   "res_src": "Ladbrokes Affiliate API events (final fixed win/place)"
  },
  "racing": {
@@ -3062,7 +3062,7 @@
       "map": [[8,"Magnatear",16.8,17.7],[12,"Awesome Boy",16.8,17.9],[9,"Harry's Yacht",16.7,18.0],[2,"Rey Magnerio",16.4,18.0],[4,"Steparty",16.4,18.2],[10,"Persian Spirit",16.4,18.2],[13,"Super Smink",16.3,18.2],[3,"Oscar's Fortune",16.2,17.8],[6,"Rope Them In",16.0,17.9],[14,"Talkanco",16.0,18.1],[5,"Bustler",15.9,17.7],[11,"Fluro Neuro",15.9,18.1],[1,"Cosmic Crusader",15.8,18.0]],
       "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ascot/race-9-17185351",
       "out": {
-       "st": "Interim",
+       "st": "Final",
        "t": "7:01pm",
        "pl": [
         [
@@ -3071,6 +3071,27 @@
          "Cosmic Crusader",
          1.75,
          1.12
+        ],
+        [
+         2,
+         2,
+         "Rey Magnerio",
+         null,
+         1.5
+        ],
+        [
+         3,
+         14,
+         "Talkanco",
+         null,
+         3.1
+        ],
+        [
+         4,
+         3,
+         "Oscar's Fortune",
+         null,
+         null
         ]
        ]
       },
@@ -3100,7 +3121,8 @@
         13.0,
         14.0,
         "10:56"
-       ]
+       ],
+       "res": "L"
       },
       "pl": 1.75,
       "jk": "William Pike",
@@ -3112,7 +3134,42 @@
        "10:56"
       ],
       "map": [[3,"Late Arrival",16.2,17.1],[10,"Mistress Of War",16.2,17.3],[11,"Barron Bill",16.0,16.0],[8,"What A Prince",15.9,17.0],[1,"Cheyne Bay",15.8,16.9],[12,"Desert Edge",15.7,16.2],[9,"Vexatious Rose",15.5,17.9],[7,"Sweet Surrender",14.9,17.5],[4,"Desert Waves",null,null],[5,"Hasani",null,null],[6,"I'm Odette",null,null],[14,"You Rower",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ascot/race-10-17185353"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/ascot/race-10-17185353",
+      "out": {
+       "st": "Final",
+       "t": "7:42pm",
+       "pl": [
+        [
+         1,
+         9,
+         "Vexatious Rose",
+         4.8,
+         1.9
+        ],
+        [
+         2,
+         5,
+         "Hasani",
+         null,
+         1.85
+        ],
+        [
+         3,
+         6,
+         "I'm Odette",
+         null,
+         2.05
+        ],
+        [
+         4,
+         7,
+         "Sweet Surrender",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      }
     ],
     "multi": {
@@ -6129,7 +6186,8 @@
         4.5,
         3.8,
         "10:56"
-       ]
+       ],
+       "res": "W"
       },
       "pl": 1.4,
       "jk": "Matthew J Mcgillivray",
@@ -6141,7 +6199,42 @@
        "10:56"
       ],
       "map": [[12,"Minxy",17.2,17.4],[13,"Beachside Babe",17.2,17.6],[8,"Miss Rapide",17.1,17.1],[3,"Vesper Lynd",17.0,17.6],[5,"Happy Wins",17.0,17.4],[11,"Oakfield Montana",17.0,17.5],[9,"She's A Revelation",16.3,16.7],[1,"Decorative",16.1,18.0],[4,"Zousain Girl",16.0,17.2],[6,"Split The Cash",16.0,16.0],[14,"Sweet Poppy",15.9,16.9],[7,"Miss Dramatic",15.5,16.9],[10,"Ancient Mission",15.4,17.7]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-4-17190864"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-4-17190864",
+      "out": {
+       "st": "Final",
+       "t": "7:17pm",
+       "pl": [
+        [
+         1,
+         4,
+         "Zousain Girl",
+         3.5,
+         1.6
+        ],
+        [
+         2,
+         9,
+         "She's A Revelation",
+         null,
+         3.4
+        ],
+        [
+         3,
+         11,
+         "Oakfield Montana",
+         null,
+         5.5
+        ],
+        [
+         4,
+         8,
+         "Miss Rapide",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 5,
@@ -6167,7 +6260,8 @@
         6.5,
         3.8,
         "10:56"
-       ]
+       ],
+       "res": "W"
       },
       "pl": 1.8,
       "jk": "Nozi Tomizawa",
@@ -6179,7 +6273,42 @@
        "10:56"
       ],
       "map": [[10,"Do What I Say",17.0,16.0],[2,"Water Lad",16.7,17.2],[4,"Gas Brigade",16.5,17.3],[1,"Okanui",16.4,16.3],[11,"Flying Celica",16.4,16.8],[8,"Secret Rose",16.3,16.9],[9,"Bambino Di Vino",16.3,16.6],[7,"Painted Wings",16.2,16.1],[12,"Flying Rothe",16.1,16.6,"em"],[3,"Chayse 'n' Penny",15.8,17.5],[13,"Flirting With Fire",15.1,15.7,"em"]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-5-17190865"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-5-17190865",
+      "out": {
+       "st": "Final",
+       "t": "7:54pm",
+       "pl": [
+        [
+         1,
+         2,
+         "Water Lad",
+         4.8,
+         1.9
+        ],
+        [
+         2,
+         11,
+         "Flying Celica",
+         null,
+         1.95
+        ],
+        [
+         3,
+         12,
+         "Flying Rothe",
+         null,
+         6
+        ],
+        [
+         4,
+         3,
+         "Chayse 'N' Penny",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 6,
@@ -6205,7 +6334,8 @@
         8.0,
         7.5,
         "10:56"
-       ]
+       ],
+       "res": "W"
       },
       "pl": 1.67,
       "jk": "Jake Molloy",
@@ -6217,7 +6347,42 @@
        "10:56"
       ],
       "map": [[4,"Sir Goldalot",16.4,16.7],[2,"Fagin",16.3,15.7],[3,"Rugby",16.1,16.2],[6,"Michifuku",16.1,16.8],[5,"Malecon",15.9,17.3],[9,"Shedrivesabentley",15.7,17.8],[1,"Don't Diss Around",15.5,16.6],[13,"Kneze",15.5,15.8],[8,"Change The Deel",15.3,16.3],[11,"Spirit Of Nurai",15.0,16.0],[12,"Sian",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-6-17190859"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-6-17190859",
+      "out": {
+       "st": "Final",
+       "t": "8:25pm",
+       "pl": [
+        [
+         1,
+         9,
+         "Shedrivesabentley",
+         8,
+         2.4
+        ],
+        [
+         2,
+         2,
+         "Fagin",
+         null,
+         1.5
+        ],
+        [
+         3,
+         3,
+         "Rugby",
+         null,
+         2.2
+        ],
+        [
+         4,
+         4,
+         "Sir Goldalot",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 7,
@@ -6243,7 +6408,8 @@
         51.0,
         81.0,
         "10:57"
-       ]
+       ],
+       "res": "L"
       },
       "pl": 1.17,
       "jk": "Aidan Holt",
@@ -6255,7 +6421,42 @@
        "10:57"
       ],
       "map": [[14,"Well Run Spirit",17.0,17.0],[1,"Dominator",16.8,17.1],[9,"Mishani Adios",16.3,17.4],[16,"Imagoodsort",16.3,17.5,"em"],[11,"Diamond Drunk",16.0,15.0],[12,"Mishani Passion",16.0,16.6],[8,"Brilliant Disguise",15.9,17.4],[10,"Diamond Boom",15.4,17.2],[15,"Mishani Tango",15.4,16.2,"em"],[2,"Dejango",null,null],[3,"Kingda Ka",null,null],[4,"Pop 'n' Brown",null,null],[7,"The Odori Kid",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-7-17190861"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-7-17190861",
+      "out": {
+       "st": "Final",
+       "t": "9:02pm",
+       "pl": [
+        [
+         1,
+         7,
+         "The Odori Kid",
+         3.5,
+         1.35
+        ],
+        [
+         2,
+         1,
+         "Dominator",
+         null,
+         1.1
+        ],
+        [
+         3,
+         9,
+         "Mishani Adios",
+         null,
+         2.2
+        ],
+        [
+         4,
+         10,
+         "Diamond Boom",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 8,
@@ -6281,7 +6482,8 @@
         3.2,
         3.8,
         "10:56"
-       ]
+       ],
+       "res": "W"
       },
       "pl": 1.4,
       "jk": "Isabel Jessop (a3)",
@@ -6293,7 +6495,42 @@
        "10:56"
       ],
       "map": [[2,"Proffer",16.5,16.5],[3,"The Hindustan",16.5,16.9],[8,"Enterprise Jamayka",16.4,17.0],[9,"Lustful Belle",16.4,16.3],[6,"Tim Tam Slam",16.0,16.1],[7,"Demes Girl",16.0,16.0],[10,"Beelzie",16.0,16.3],[4,"Wild Bean",15.9,17.1],[11,"Coolazcanbe",15.4,15.9],[5,"Tap Out",15.0,16.0],[1,"Faulty Logic",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-8-17190860"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/toowoomba/race-8-17190860",
+      "out": {
+       "st": "Final",
+       "t": "9:36pm",
+       "pl": [
+        [
+         1,
+         8,
+         "Enterprise Jamayka",
+         3.8,
+         1.6
+        ],
+        [
+         2,
+         4,
+         "Wild Bean",
+         null,
+         1.8
+        ],
+        [
+         3,
+         11,
+         "Coolazcanbe",
+         null,
+         3.6
+        ],
+        [
+         4,
+         10,
+         "Beelzie",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      }
     ],
     "multi": {
@@ -7667,7 +7904,8 @@
         14.0,
         14.0,
         "10:57"
-       ]
+       ],
+       "res": "L"
       },
       "pl": 1.5,
       "jk": "Ava Catarino",
@@ -7679,7 +7917,42 @@
        "10:57"
       ],
       "map": [[5,"Rocking Gem",17.0,17.0],[7,"Meat Pie Artie",16.7,17.4],[6,"Dothraki",16.6,17.8],[11,"Jackemjames",16.5,17.4],[12,"Shasfa",16.5,17.0],[9,"The Showvinist",16.2,17.9],[10,"Star Power",16.1,17.4],[1,"Wild Imagination",15.8,17.4],[2,"Galaxy Affair",15.7,17.6],[4,"Under Influence",15.6,18.4],[8,"Debonnaire",15.0,17.3],[3,"Keep Attacking",14.6,16.8]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/esperance/race-7-17184465"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/esperance/race-7-17184465",
+      "out": {
+       "st": "Final",
+       "t": "7:17pm",
+       "pl": [
+        [
+         1,
+         12,
+         "Shasfa",
+         7.5,
+         2.4
+        ],
+        [
+         2,
+         9,
+         "The Showvinist",
+         null,
+         2.1
+        ],
+        [
+         3,
+         3,
+         "Keep Attacking",
+         null,
+         4.6
+        ],
+        [
+         4,
+         6,
+         "Dothraki",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      }
     ],
     "multi": {
