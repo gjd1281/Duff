@@ -18,30 +18,43 @@ from parse_sb import parse_sb
 import tiger_engine as E
 
 ALL_MEETINGS = [  # id, R&S slug, Sportsbet slug (sb), display name, going band (None = read from the live
-                  # Sportsbet header), tz = hours local time is AHEAD of AEST (halves allowed: SA = 0.5),
+                  # Sportsbet header), tz = hours local time is AHEAD of AEST (halves allowed: SA = 0.5, NT = -0.5),
                   # metro = locked v14 metro weights + jockey-only COMBO, rail, direction
-    # ---- Fri 11 Dec 2026 ("Run tiger for all remaining", 12:38 AEST): every TAB thoroughbred meeting still to
-    #      run on the Sportsbet schedule (session 12:39 AEST). Metro set at Doomben/Morphettville/Canterbury,
-    #      country set elsewhere. Going: Sportsbet race headers 12:45 AEST. Direction: R&S track details.
-    #      Rails not fetched this run (display only).
-    dict(id='gee', slug='geelong', sb='geelong', track='Geelong', band=None, tz=1, metro=False,
+    # ---- Sat 12 Dec 2026 ("Run the biggest tiger yet", 09:09 AEST): every Australian thoroughbred meeting on the
+    #      Sportsbet schedule (session 09:09 AEST; NZ Ascot Park and Te Rapa left out). Metro set at Randwick, Eagle Farm
+    #      and Ascot (the Saturday metro tracks); country set everywhere else, Pakenham and Gawler included.
+    #      Going: Sportsbet race headers. Direction from track knowledge (display only); rails not fetched.
+    dict(id='pak', slug='pakenham', sb='pakenham', track='Pakenham', band=None, tz=1, metro=False,
          rail='not fetched', direction='anticlockwise'),
-    dict(id='cra', slug='cranbourne', sb='cranbourne', track='Cranbourne', band=None, tz=1, metro=False,
+    dict(id='rwk', slug='randwick', sb='randwick', track='Randwick', band=None, tz=1, metro=True,
+         rail='not fetched', direction='clockwise'),
+    dict(id='efm', slug='eagle-farm', sb='eagle-farm', track='Eagle Farm', band=None, tz=0, metro=True,
+         rail='not fetched', direction='clockwise'),
+    dict(id='gaw', slug='gawler', sb='gawler', track='Gawler', band=None, tz=0.5, metro=False,
          rail='not fetched', direction='anticlockwise'),
-    dict(id='dmb', slug='doomben', sb='doomben', track='Doomben', band=None, tz=0, metro=True,
-         rail='not fetched', direction='clockwise'),
-    dict(id='mor', slug='morphettville', sb='morphettville', track='Morphettville', band=None, tz=0.5, metro=True,
+    dict(id='asc', slug='ascot', sb='ascot', track='Ascot', band=None, tz=-2, metro=True,
          rail='not fetched', direction='anticlockwise'),
-    dict(id='cby', slug='canterbury', sb='canterbury', track='Canterbury', band=None, tz=1, metro=True,
-         rail='not fetched', direction='clockwise'),
-    dict(id='mur', slug='murwillumbah', sb='murwillumbah', track='Murwillumbah', band=None, tz=1, metro=False,
-         rail='not fetched', direction='clockwise'),
-    dict(id='can', slug='canberra', sb='canberra', track='Canberra', band=None, tz=1, metro=False,
-         rail='not fetched', direction='clockwise'),
-    dict(id='war', slug='warren', sb='warren', track='Warren', band=None, tz=1, metro=False,
-         rail='not fetched', direction='clockwise'),
-    dict(id='mtb', slug='mt-barker', sb='mt-barker', track='Mt Barker', band=None, tz=-2, metro=False,
+    dict(id='stw', slug='stawell', sb='stawell', track='Stawell', band=None, tz=1, metro=False,
          rail='not fetched', direction='anticlockwise'),
+    dict(id='alb', slug='albury', sb='albury', track='Albury', band=None, tz=1, metro=False,
+         rail='not fetched', direction='clockwise'),     # R&S form lines at Albury: Clockwise (81 of 81)
+    dict(id='cof', slug='coffs-harbour', sb='coffs-harbour', track='Coffs Harbour', band=None, tz=1, metro=False,
+         rail='not fetched', direction='clockwise'),
+    dict(id='new', slug='newcastle', sb='newcastle', track='Newcastle', band=None, tz=1, metro=False,
+         rail='not fetched', direction='clockwise'),
+    dict(id='gcs', slug='gold-coast', sb='gold-coast', track='Gold Coast', band=None, tz=0, metro=False,
+         rail='not fetched', direction='clockwise'),
+    dict(id='twb', slug='toowoomba', sb='toowoomba', track='Toowoomba', band=None, tz=0, metro=False,
+         rail='not fetched', direction='clockwise'),
+    dict(id='nan', slug='nanango', sb='nanango', track='Nanango', band=None, tz=0, metro=False,
+         rail='not fetched', direction='clockwise'),
+    dict(id='mky', slug='mackay', sb='mackay', track='Mackay', band=None, tz=0, metro=False,
+         rail='not fetched', direction='clockwise'),
+    dict(id='esp', slug='esperance', sb='esperance', track='Esperance', band=None, tz=-2, metro=False,
+         rail='not fetched', direction='anticlockwise'), # R&S form lines at Esperance: Anti-Clockwise
+    dict(id='drw', slug='darwin', sb='darwin', track='Darwin', band='Good', rating=4, going='Good (no number posted, 4 assumed)', tz=-0.5, metro=False,
+         rail='not fetched', direction='anticlockwise'),   # Sportsbet header shows "Good" with no number (09:50 AEST);
+                                                            # Good 4 ASSUMED, R&S direction Anti-Clockwise
 ]
 # ---- run selection ----
 #   python3 build_card.py                      -> every meeting above
