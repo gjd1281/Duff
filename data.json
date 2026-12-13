@@ -5,7 +5,9 @@
   "k_full": 1.0714052208672382,
   "label": "Sun 13 Dec 2026 — Bendigo, Moe, Nowra, Illawarra Grange, Hobart, Sunshine Coast, Geraldton, Bordertown",
   "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at none; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Bendigo, Moe, Nowra, Illawarra Grange, Hobart, Sunshine Coast, Geraldton, Bordertown. K set so top-rated averages 30% (K 1.07). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.",
-  "map_pulled": "2026-12-13 07:52 AEST (R&S speed map)"
+  "map_pulled": "2026-12-13 07:52 AEST (R&S speed map)",
+  "res_at": "14:39 AEST",
+  "res_src": "Ladbrokes Affiliate API events (final fixed win/place)"
  },
  "racing": {
   "meetings": [
@@ -43,7 +45,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTYx/red-mink_64x64.png",
-       "silkc": "RED AND YELLOW DIAMONDS, YELLOW SLEEVES, RED CAP"
+       "silkc": "RED AND YELLOW DIAMONDS, YELLOW SLEEVES, RED CAP",
+       "res": "P"
       },
       "pl": 1.3,
       "jk": "Ben Allen",
@@ -56,7 +59,42 @@
       "map": [[9,"Red Mink",16.8,17.9],[8,"Thundering Shadow",16.6,17.4],[5,"Stylish Beau",16.0,18.0],[6,"Buchan Outkast",16.0,17.8],[1,"Big Boy Bowie",15.8,17.7],[7,"Mathletes",15.6,18.0],[2,"Epic Fury",null,null],[3,"Mongolian Vulture",null,null],[4,"Sodapop",null,null],[10,"Rockin Roller Nola",null,null]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTYx/mongolian-vulture_64x64.png",
       "silkc": "LIGHT BLUE, RED MGL LOGO, SLEEVES AND CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bendigo/race-1-17190874"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bendigo/race-1-17190874",
+      "out": {
+       "st": "Final",
+       "t": "12:22pm",
+       "pl": [
+        [
+         1,
+         4,
+         "Sodapop",
+         4.4,
+         1.65
+        ],
+        [
+         2,
+         1,
+         "Big Boy Bowie",
+         null,
+         2.6
+        ],
+        [
+         3,
+         9,
+         "Red Mink",
+         null,
+         1.6
+        ],
+        [
+         4,
+         10,
+         "Rockin Roller Nola",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 2,
@@ -84,7 +122,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTYy/tandarra_64x64.png",
-       "silkc": "GOLD BLACK YOKE"
+       "silkc": "GOLD BLACK YOKE",
+       "res": "L"
       },
       "pl": 1.25,
       "jk": "Billy Egan",
@@ -98,7 +137,42 @@
       "map": [[12,"Seagoe",16.1,17.4],[3,"Isitmeoryou",16.0,17.0],[7,"Tandarra",16.0,17.1],[5,"Sound System",15.8,17.5],[6,"Sunshine Boy",15.0,17.0],[1,"All About Adam",null,null],[2,"Hightailoutahere",null,null],[4,"Joking",null,null],[8,"The Holy Grail",null,null],[10,"Dame Of Romance",null,null],[13,"Temple Of Venus",null,null]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTYy/seagoe_64x64.png",
       "silkc": "NAVY, GOLD SASH, SLEEVES AND CAP, WHITE POM POM",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bendigo/race-2-17190876"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bendigo/race-2-17190876",
+      "out": {
+       "st": "Final",
+       "t": "12:55pm",
+       "pl": [
+        [
+         1,
+         1,
+         "All About Adam",
+         5.5,
+         1.9
+        ],
+        [
+         2,
+         4,
+         "Joking",
+         null,
+         1.4
+        ],
+        [
+         3,
+         6,
+         "Sunshine Boy",
+         null,
+         4
+        ],
+        [
+         4,
+         12,
+         "Seagoe",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 3,
@@ -126,7 +200,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTYz/iron-stupa_64x64.png",
-       "silkc": "YELLOW, BLACK CHEVRON BAND AND SLEEVES, YELLOW CHEVRON ARMBANDS, BLACK CAP, YELLOW STAR"
+       "silkc": "YELLOW, BLACK CHEVRON BAND AND SLEEVES, YELLOW CHEVRON ARMBANDS, BLACK CAP, YELLOW STAR",
+       "res": "L"
       },
       "pl": 1.5,
       "jk": "Brad Rawiller",
@@ -140,7 +215,42 @@
       "map": [[6,"Sibun",16.7,17.5],[11,"Lady Courrege",16.7,17.1],[3,"Iron Stupa",16.5,17.0],[12,"Lady Of Bronte",16.4,16.8],[14,"Scusies",16.2,17.3],[10,"Kokeshi",16.1,17.8],[7,"Bellitsy",15.9,17.1],[9,"Charlotte's Web",15.2,17.8],[17,"Vanvitelli",15.0,18.0,"em"],[4,"Mongolian Eagle",null,null],[5,"Rebel's Legacy",null,null]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTYz/charlotte-s-web_64x64.png",
       "silkc": "BLACK, GOLD H INSIDE CIRCLE, BLACK SLEEVES AND CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bendigo/race-3-17190879"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bendigo/race-3-17190879",
+      "out": {
+       "st": "Final",
+       "t": "1:30pm",
+       "pl": [
+        [
+         1,
+         4,
+         "Mongolian Eagle",
+         6,
+         1.8
+        ],
+        [
+         2,
+         9,
+         "Charlotte's Web",
+         null,
+         1.65
+        ],
+        [
+         3,
+         10,
+         "Kokeshi",
+         null,
+         1.12
+        ],
+        [
+         4,
+         3,
+         "Iron Stupa",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 4,
@@ -168,7 +278,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTY0/la-dupeur_64x64.png",
-       "silkc": "NAVY BLUE, RED EPAULETTES, ARMBANDS AND CAP"
+       "silkc": "NAVY BLUE, RED EPAULETTES, ARMBANDS AND CAP",
+       "res": "L"
       },
       "pl": 1.73,
       "jk": "Mitchell Aitken",
@@ -182,7 +293,42 @@
       "map": [[9,"Chicky Wa Wa",16.3,16.1],[12,"La Dupeur",16.0,17.0],[8,"Noir Velocity",15.9,16.7],[1,"All Too Swift",15.8,16.1],[2,"Brilliant Bull Ant",15.8,17.8],[5,"Table Twentyeight",15.7,17.0],[4,"Russian Firebird",15.5,17.4],[10,"Flight Du Jour",15.0,18.0],[11,"Honeysuckle Hill",15.0,18.0],[3,"Gas Pocket",null,null],[7,"Exceed Sonic",null,null]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTY0/brilliant-bull-ant_64x64.png",
       "silkc": "LIME GREEN, PALE BLUE YOKE, YELLOW SASH",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bendigo/race-4-17190875"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bendigo/race-4-17190875",
+      "out": {
+       "st": "Final",
+       "t": "2:06pm",
+       "pl": [
+        [
+         1,
+         3,
+         "Gas Pocket",
+         21,
+         4.8
+        ],
+        [
+         2,
+         7,
+         "Exceed Sonic",
+         null,
+         2.7
+        ],
+        [
+         3,
+         4,
+         "Russian Firebird",
+         null,
+         2.8
+        ],
+        [
+         4,
+         12,
+         "La Dupeur",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 5,
@@ -366,7 +512,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTcw/sinful-simon_64x64.png",
-       "silkc": "WHITE, ROYAL BLUE SHAMROCK AND SLEEVES, QUARTERED CAP"
+       "silkc": "WHITE, ROYAL BLUE SHAMROCK AND SLEEVES, QUARTERED CAP",
+       "res": "L"
       },
       "pl": 1.02,
       "jk": "Lachlan Neindorf",
@@ -379,7 +526,42 @@
       "map": [[2,"Sinful Simon",17.0,15.0],[5,"Imperial Meeting",16.4,17.4],[8,"Xuxa Kiss",15.7,17.8],[3,"Son Of Magnus",15.0,16.0],[7,"Leelamon",15.0,17.0],[1,"Question Time",14.0,16.0],[4,"Hunting Magnate",null,null],[6,"Jirranara",null,null]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTcw/hunting-magnate_64x64.png",
       "silkc": "LIME AND ROYAL BLUE CHECKS, LIME SLEEVES AND CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/moe/race-1-17190914"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/moe/race-1-17190914",
+      "out": {
+       "st": "Final",
+       "t": "12:41pm",
+       "pl": [
+        [
+         1,
+         8,
+         "Xuxa Kiss",
+         3.1,
+         1.14
+        ],
+        [
+         2,
+         4,
+         "Hunting Magnate",
+         null,
+         1.03
+        ],
+        [
+         3,
+         5,
+         "Imperial Meeting",
+         null,
+         3.2
+        ],
+        [
+         4,
+         3,
+         "Son Of Magnus",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 2,
@@ -407,7 +589,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTcx/frosted-amber_64x64.png",
-       "silkc": "SILVER, BLACK BRISBOURNE RACING LOGO, SLEEVES AND CAP"
+       "silkc": "SILVER, BLACK BRISBOURNE RACING LOGO, SLEEVES AND CAP",
+       "res": "P"
       },
       "pl": 1.4,
       "jk": "Ryan Houston",
@@ -421,7 +604,42 @@
       "map": [[11,"Inner Thoughts",17.1,17.3],[7,"Gold Nugget",16.8,17.0],[14,"Zouie",16.6,17.0],[3,"San Pueblo",16.5,17.2],[6,"Frosted Amber",16.5,17.4],[2,"Native Spirit",16.3,17.4],[8,"Graceful Mist",16.3,17.5],[4,"Assertive Sway",16.2,16.5],[9,"Heavy Is The Head",16.2,18.0],[13,"Silver Maid",16.2,17.3],[12,"Miss Lil",15.3,17.6],[5,"Cheeky Doll",15.0,16.5],[1,"Golden Zou",null,null],[10,"Immortal Truth",null,null]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTcx/zouie_64x64.png",
       "silkc": "ROYAL BLUE, WHITE SPADES AND ARMBANDS",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/moe/race-2-17190915"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/moe/race-2-17190915",
+      "out": {
+       "st": "Final",
+       "t": "1:17pm",
+       "pl": [
+        [
+         1,
+         11,
+         "Inner Thoughts",
+         6.5,
+         2.2
+        ],
+        [
+         2,
+         3,
+         "San Pueblo",
+         null,
+         1.85
+        ],
+        [
+         3,
+         6,
+         "Frosted Amber",
+         null,
+         2.5
+        ],
+        [
+         4,
+         9,
+         "Heavy Is The Head",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 3,
@@ -449,7 +667,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTY1/ruscello_64x64.png",
-       "silkc": "BLACK AND WHITE STRIPES, PINK SLEEVES, WHITE CAP"
+       "silkc": "BLACK AND WHITE STRIPES, PINK SLEEVES, WHITE CAP",
+       "res": "L"
       },
       "pl": 1.67,
       "jk": "Patrick Moloney",
@@ -463,7 +682,42 @@
       "map": [[1,"Lunar Force",15.7,17.2],[7,"King Kauffo",15.7,17.0],[12,"Aberlutely",15.5,16.7],[13,"Brookers Turbo",15.5,16.9],[10,"Blanche Bass",15.3,15.6],[15,"King Of Savoy",15.1,17.3,"em"],[3,"Riozino",15.0,17.0],[6,"Devine Grunt",15.0,16.9],[5,"Birdie Time",14.9,16.0],[4,"Ballistic Romeo",14.8,16.5],[11,"Ruscello",14.8,17.5],[9,"Hard To Go Wrong",14.5,17.3],[14,"Shout Out Girl",null,null]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTY1/lunar-force_64x64.png",
       "silkc": "LIME GREEN, BLACK HIGH CALIBRE RACING LOGO, STRIPED SLEEVES, QUARTERED CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/moe/race-3-17190916"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/moe/race-3-17190916",
+      "out": {
+       "st": "Final",
+       "t": "1:50pm",
+       "pl": [
+        [
+         1,
+         6,
+         "Devine Grunt",
+         10,
+         2.9
+        ],
+        [
+         2,
+         9,
+         "Hard To Go Wrong",
+         null,
+         1.6
+        ],
+        [
+         3,
+         3,
+         "Riozino",
+         null,
+         3.1
+        ],
+        [
+         4,
+         5,
+         "Birdie Time",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 4,
@@ -491,7 +745,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTY2/crimson-flame_64x64.png",
-       "silkc": "LIGHT BLUE, PINK SPOTS AND CAP"
+       "silkc": "LIGHT BLUE, PINK SPOTS AND CAP",
+       "res": "W"
       },
       "pl": 1.4,
       "jk": "Beau Mertens",
@@ -505,7 +760,42 @@
       "map": [[3,"Barossa Bourbon",16.1,16.2],[10,"The Underquoter",16.1,17.3],[5,"Golden Mask",16.0,16.4],[11,"Evening Tycoon",16.0,16.0],[1,"Always Shining",15.6,17.2],[13,"Latassa",15.6,16.9],[8,"Zwasp",15.2,15.6],[12,"Faro Lady",15.0,16.0],[4,"Foxalation",14.3,16.4],[6,"Maurie's Pride",14.3,16.3],[14,"Crimson Flame",14.0,17.0]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTY2/the-underquoter_64x64.png",
       "silkc": "NAVY AND WHITE HALVES, NAVY CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/moe/race-4-17190910"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/moe/race-4-17190910",
+      "out": {
+       "st": "Final",
+       "t": "2:20pm",
+       "pl": [
+        [
+         1,
+         14,
+         "Crimson Flame",
+         6.5,
+         2.15
+        ],
+        [
+         2,
+         6,
+         "Maurie's Pride",
+         null,
+         3.9
+        ],
+        [
+         3,
+         5,
+         "Golden Mask",
+         null,
+         1.7
+        ],
+        [
+         4,
+         11,
+         "Evening Tycoon",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 5,
@@ -605,7 +895,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDY4/artemex_64x64.png",
-       "silkc": "WHITE, DYNAMIC SYNDICATIONS LOGO, RED CAP"
+       "silkc": "WHITE, DYNAMIC SYNDICATIONS LOGO, RED CAP",
+       "res": "W"
       },
       "pl": 1.62,
       "jk": "Alysha Collett",
@@ -619,7 +910,42 @@
       "map": [[2,"Thorsten",16.9,18.1],[4,"Our Lady Peace",16.7,18.3],[6,"Capdiva",16.7,17.9],[1,"Artemex",16.6,18.6],[8,"Jackets",16.3,17.4],[5,"Terra Lumina",16.1,17.9]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDY4/our-lady-peace_64x64.png",
       "silkc": "BROWN, WHITE A LITTLE PLAIN RACING WRITING, GOLD SLEEVES, BROWN AND GOLD QUARTERED CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/nowra/race-1-17190472"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/nowra/race-1-17190472",
+      "out": {
+       "st": "Final",
+       "t": "12:17pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Artemex",
+         2.25,
+         1.35
+        ],
+        [
+         2,
+         5,
+         "Terra Lumina",
+         null,
+         3.2
+        ],
+        [
+         3,
+         4,
+         "Our Lady Peace",
+         null,
+         null
+        ],
+        [
+         4,
+         6,
+         "Capdiva",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 2,
@@ -647,7 +973,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDY5/rising-revolution_64x64.png",
-       "silkc": "ORANGE, BLACK GROUP ONE THOROUGHBREDS LOGO, SEAMS SLEEVES, LOGO CAP"
+       "silkc": "ORANGE, BLACK GROUP ONE THOROUGHBREDS LOGO, SEAMS SLEEVES, LOGO CAP",
+       "res": "W"
       },
       "pl": 1.02,
       "jk": "Mollie Fitzgerald",
@@ -661,7 +988,42 @@
       "map": [[7,"Power Hungry",17.3,17.2],[4,"Showzel",17.0,18.0],[2,"Rising Revolution",16.7,17.8],[5,"Who's Cooking",16.0,18.0],[6,"Miss Serengeti",15.9,17.6],[8,"Unjust",15.6,18.2]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDY5/showzel_64x64.png",
       "silkc": "YELLOW, RED SALEX LOGO, RED CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/nowra/race-2-17190499"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/nowra/race-2-17190499",
+      "out": {
+       "st": "Final",
+       "t": "12:52pm",
+       "pl": [
+        [
+         1,
+         2,
+         "Rising Revolution",
+         2.35,
+         1.26
+        ],
+        [
+         2,
+         4,
+         "Showzel",
+         null,
+         1.16
+        ],
+        [
+         3,
+         5,
+         "Who's Cooking",
+         null,
+         null
+        ],
+        [
+         4,
+         8,
+         "Unjust",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 3,
@@ -689,7 +1051,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDcw/six-kings_64x64.png",
-       "silkc": "CERISE AND LIME GREEN STARS, LIME GREEN AND CERISE STARS SLEEVES, LIME GREEN POM POM"
+       "silkc": "CERISE AND LIME GREEN STARS, LIME GREEN AND CERISE STARS SLEEVES, LIME GREEN POM POM",
+       "res": "W"
       },
       "pl": null,
       "jk": "Coriah Keatings",
@@ -703,7 +1066,42 @@
       "map": [[7,"Six Kings",16.7,17.3],[3,"Maremoto",16.6,17.9],[8,"Sir Sublime",16.6,16.9],[1,"Wild Thoughts",15.7,18.0]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDcw/maremoto_64x64.png",
       "silkc": "BROWN, WHITE A LITTLE PLAIN RACING WRITING, GOLD SLEEVES, BROWN AND GOLD QUARTERED CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/nowra/race-3-17190473"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/nowra/race-3-17190473",
+      "out": {
+       "st": "Final",
+       "t": "1:26pm",
+       "pl": [
+        [
+         1,
+         7,
+         "Six Kings",
+         8.5,
+         null
+        ],
+        [
+         2,
+         3,
+         "Maremoto",
+         null,
+         null
+        ],
+        [
+         3,
+         1,
+         "Wild Thoughts",
+         null,
+         null
+        ],
+        [
+         4,
+         8,
+         "Sir Sublime",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 4,
@@ -731,7 +1129,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDcx/masked-vision_64x64.png",
-       "silkc": "YELLOW, RED DIAMOND AND ARMBANDS, RED AND YELLOW SPOTS CAP"
+       "silkc": "YELLOW, RED DIAMOND AND ARMBANDS, RED AND YELLOW SPOTS CAP",
+       "res": "W"
       },
       "pl": 1.02,
       "jk": "Tommy Berry",
@@ -745,7 +1144,42 @@
       "map": [[2,"Masked Vision",16.6,17.4],[4,"Rawano",16.6,17.1],[5,"State Secret",16.6,17.4],[8,"Loujen Francaise",16.5,17.7],[6,"Ten Feathers",15.4,16.8],[1,"Dubai Jorge",null,null],[3,"Navrig",null,null],[7,"Arny",null,null],[10,"Clem's Image",null,null],[11,"Monkey Grip",null,null]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDcx/state-secret_64x64.png",
       "silkc": "WHITE, PALE BLUE STAR, STRIPED SLEEVES, ROYAL BLUE CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/nowra/race-4-17190500"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/nowra/race-4-17190500",
+      "out": {
+       "st": "Final",
+       "t": "2:02pm",
+       "pl": [
+        [
+         1,
+         2,
+         "Masked Vision",
+         4.6,
+         1.35
+        ],
+        [
+         2,
+         5,
+         "State Secret",
+         null,
+         1.04
+        ],
+        [
+         3,
+         1,
+         "Dubai Jorge",
+         null,
+         2.7
+        ],
+        [
+         4,
+         10,
+         "Clem's Image",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 5,
@@ -985,7 +1419,42 @@
       "map": [[5,"Fly The Wind",16.2,17.7],[1,"Fierce Critic",16.0,17.9],[3,"Werewolf Of London",16.0,17.0],[7,"Mucho Gusto",16.0,17.0],[6,"Awesome Offa",15.4,16.7],[4,"King Cosmic",15.2,17.4],[9,"Velastra",15.2,17.5],[8,"Queen Of Saxons",15.0,18.0]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDg3/fly-the-wind_64x64.png",
       "silkc": "CERISE, BLACK STRIPED SLEEVES AND CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/illawarra-grange/race-1-17190524"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/illawarra-grange/race-1-17190524",
+      "out": {
+       "st": "Final",
+       "t": "12:36pm",
+       "pl": [
+        [
+         1,
+         5,
+         "Fly The Wind",
+         1.8,
+         1.25
+        ],
+        [
+         2,
+         9,
+         "Velastra",
+         null,
+         2.15
+        ],
+        [
+         3,
+         8,
+         "Queen Of Saxons",
+         null,
+         null
+        ],
+        [
+         4,
+         3,
+         "Werewolf Of London",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 2,
@@ -1013,7 +1482,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDg4/yesnova_64x64.png",
-       "silkc": "NAVY BLUE, GREY MALTESE CROSS, BLACK SLEEVES, WHITE CAP"
+       "silkc": "NAVY BLUE, GREY MALTESE CROSS, BLACK SLEEVES, WHITE CAP",
+       "res": "P"
       },
       "pl": 1.3,
       "jk": "Chad Schofield",
@@ -1027,7 +1497,42 @@
       "map": [[4,"Yoshida",17.6,16.5],[9,"Time For Mary",17.0,18.0],[2,"Pacific Mick",16.6,17.2],[3,"Yesnova",16.5,16.6],[8,"Skyrise",16.1,17.4],[1,"Eight Aces",16.0,18.0],[6,"Landmark Lady",16.0,17.0],[7,"Pure Sin",16.0,15.0]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDg4/time-for-mary_64x64.png",
       "silkc": "YELLOW, PURPLE AND WHITE CHECKED SASH, WHITE SLEEVES, WHITE AND PURPLE CHECKED CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/illawarra-grange/race-2-17190525"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/illawarra-grange/race-2-17190525",
+      "out": {
+       "st": "Final",
+       "t": "1:11pm",
+       "pl": [
+        [
+         1,
+         4,
+         "Yoshida",
+         1.85,
+         1.12
+        ],
+        [
+         2,
+         8,
+         "Skyrise",
+         null,
+         2.15
+        ],
+        [
+         3,
+         3,
+         "Yesnova",
+         null,
+         1.5
+        ],
+        [
+         4,
+         1,
+         "Eight Aces",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 3,
@@ -1055,7 +1560,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDgz/strike-a-pose_64x64.png",
-       "silkc": "RED, BLUEBLOOD LOGO, RED SLEEVES, BLUEBLOOD LOGO, RED AND WHITE STAR CAP"
+       "silkc": "RED, BLUEBLOOD LOGO, RED SLEEVES, BLUEBLOOD LOGO, RED AND WHITE STAR CAP",
+       "res": "W"
       },
       "pl": 2.7,
       "jk": "Amber Riddell",
@@ -1069,7 +1575,42 @@
       "map": [[2,"Strike A Pose",16.3,17.8],[3,"Star Half",16.2,17.9],[7,"Gittya Own",16.0,19.0],[1,"Cadillac Sam",15.1,17.1],[5,"Columbo",15.1,16.9],[4,"Heatstroke",14.8,17.6]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDgz/gittya-own_64x64.png",
       "silkc": "PALE BLUE, PURPLE DIAMONDS, WHITE SLEEVES AND CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/illawarra-grange/race-3-17190526"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/illawarra-grange/race-3-17190526",
+      "out": {
+       "st": "Final",
+       "t": "1:46pm",
+       "pl": [
+        [
+         1,
+         2,
+         "Strike A Pose",
+         2.9,
+         1.65
+        ],
+        [
+         2,
+         4,
+         "Heatstroke",
+         null,
+         1.55
+        ],
+        [
+         3,
+         3,
+         "Star Half",
+         null,
+         null
+        ],
+        [
+         4,
+         7,
+         "Gittya Own",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 4,
@@ -1097,7 +1638,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDg0/virtuoso_64x64.png",
-       "silkc": "NAVY BLUE, WHITE STARS, NAVY BLUE, RED AND WHITE STRIPED SLEEVES, RED CAP"
+       "silkc": "NAVY BLUE, WHITE STARS, NAVY BLUE, RED AND WHITE STRIPED SLEEVES, RED CAP",
+       "res": "L"
       },
       "pl": null,
       "jk": "Siena Grima (a1.5)",
@@ -1111,7 +1653,42 @@
       "map": [[11,"Claudel",16.2,17.1],[8,"Virtuoso",16.0,18.0],[5,"Sogni D'oro",null,null],[7,"Titan Punch",null,null]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDg0/claudel_64x64.png",
       "silkc": "PURPLE, WHITE STARS AND CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/illawarra-grange/race-4-17190521"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/illawarra-grange/race-4-17190521",
+      "out": {
+       "st": "Final",
+       "t": "2:29pm",
+       "pl": [
+        [
+         1,
+         7,
+         "Titan Punch",
+         3.5,
+         null
+        ],
+        [
+         2,
+         11,
+         "Claudel",
+         null,
+         null
+        ],
+        [
+         3,
+         8,
+         "Virtuoso",
+         null,
+         null
+        ],
+        [
+         4,
+         5,
+         "Sogni D'Oro",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 5,
@@ -1253,7 +1830,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTE1/light-work_64x64.png",
-       "silkc": "WHITE, PINK DIAMOND, ARMBANDS AND CAP"
+       "silkc": "WHITE, PINK DIAMOND, ARMBANDS AND CAP",
+       "res": "L"
       },
       "pl": 2.38,
       "jk": "Chloe Wells",
@@ -1267,7 +1845,42 @@
       "map": [[5,"Outbush",16.9,17.1],[6,"Geegeeschaser",16.6,17.5],[1,"Gwan So",16.4,17.4],[7,"Rare Oro",16.4,17.3],[2,"Jammin Jimmy",15.9,17.8],[3,"Geegeehailstorm",15.9,17.8],[4,"Light Work",15.8,17.3]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTE1/geegeehailstorm_64x64.png",
       "silkc": "AQUA, WHITE YORKSHIRE ROSE, QUARTERED CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/hobart/race-1-17190549"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/hobart/race-1-17190549",
+      "out": {
+       "st": "Final",
+       "t": "11:53am",
+       "pl": [
+        [
+         1,
+         1,
+         "Gwan So",
+         2.3,
+         1.5
+        ],
+        [
+         2,
+         6,
+         "Geegeeschaser",
+         null,
+         3.1
+        ],
+        [
+         3,
+         7,
+         "Rare Oro",
+         null,
+         null
+        ],
+        [
+         4,
+         2,
+         "Jammin Jimmy",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 2,
@@ -1295,7 +1908,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTE2/annie-s-pride_64x64.png",
-       "silkc": "WHITE, RED CROSS AND ARMBANDS, WHITE AND RED CROSS CAP"
+       "silkc": "WHITE, RED CROSS AND ARMBANDS, WHITE AND RED CROSS CAP",
+       "res": "L"
       },
       "pl": 1.3,
       "jk": "Erica Byrne Burke",
@@ -1309,7 +1923,42 @@
       "map": [[1,"Fierce Spirit",16.2,17.3],[2,"Onyx Charm",16.0,16.0],[3,"Smith 'n' West",15.6,17.2],[6,"Annie's Pride",15.4,17.3],[8,"Steel Spaniel",15.0,17.1],[4,"Think Like Magic",null,null],[5,"Uncle Mark",null,null],[7,"Sandy Encounter",null,null]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTE2/smith-n-west_64x64.png",
       "silkc": "CERISE, GREEN AND WHITE STRIPED SLEEVES, GREEN AND WHITE QUARTERED CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/hobart/race-2-17190815"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/hobart/race-2-17190815",
+      "out": {
+       "st": "Final",
+       "t": "12:34pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Fierce Spirit",
+         31,
+         4.4
+        ],
+        [
+         2,
+         5,
+         "Uncle Mark",
+         null,
+         1.1
+        ],
+        [
+         3,
+         2,
+         "Onyx Charm",
+         null,
+         1.75
+        ],
+        [
+         4,
+         3,
+         "Smith 'N' West",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 3,
@@ -1337,7 +1986,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTE3/gym-princess_64x64.png",
-       "silkc": "ROYAL BLUE, BROWN REVERSE SASH, CRIMSON SLEEVES, LAVENDER CHEVRON AND CAP WITH CRIMSON HOOPS"
+       "silkc": "ROYAL BLUE, BROWN REVERSE SASH, CRIMSON SLEEVES, LAVENDER CHEVRON AND CAP WITH CRIMSON HOOPS",
+       "res": "L"
       },
       "pl": 1.25,
       "jk": "Lauryn Bingley",
@@ -1351,7 +2001,42 @@
       "map": [[11,"Irish Bloom",15.6,17.0],[10,"Gym Princess",15.0,16.0],[6,"So Vogue",14.4,16.2],[2,"Geegees Big Bird",14.0,16.0],[1,"Called Through",null,null],[3,"Midnight Wanderer",null,null],[4,"Remis Award",null,null],[7,"Timmie Lad",null,null],[8,"Cheeky Tilly",null,null],[9,"Climbeverymountain",null,null],[12,"Stratovision",null,null]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTE3/timmie-lad_64x64.png",
       "silkc": "SCARLET, WHITE CAP WITH SCARLET SPOTS",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/hobart/race-3-17190813"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/hobart/race-3-17190813",
+      "out": {
+       "st": "Final",
+       "t": "1:07pm",
+       "pl": [
+        [
+         1,
+         11,
+         "Irish Bloom",
+         2.45,
+         1.26
+        ],
+        [
+         2,
+         7,
+         "Timmie Lad",
+         null,
+         1.35
+        ],
+        [
+         3,
+         9,
+         "Climbeverymountain",
+         null,
+         2.7
+        ],
+        [
+         4,
+         4,
+         "Remis Award",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "P"
      },
      {
       "no": 4,
@@ -1379,7 +2064,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTE4/sir-jag_64x64.png",
-       "silkc": "WHITE, PURPLE V AND SLEEVES, WHITE CAP, PURPLE POM POM"
+       "silkc": "WHITE, PURPLE V AND SLEEVES, WHITE CAP, PURPLE POM POM",
+       "res": "P"
       },
       "pl": 1.75,
       "jk": "Sam Kennedy (a1.5)",
@@ -1393,7 +2079,42 @@
       "map": [[1,"Night People",16.3,17.0],[4,"Navarre River",16.3,17.4],[9,"Montezulu",15.9,17.2],[2,"Ashfall",15.8,16.4],[7,"Sir Jag",15.4,17.5],[5,"Sister Royal",15.3,17.7],[3,"Miles 'n' Miles",15.2,17.0],[6,"Florence Glass",15.1,17.2]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MTE4/sister-royal_64x64.png",
       "silkc": "SILVER, BLACK CHECKED SASH, CERISE SLEEVES, SILVER CAP, BLACK STAR",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/hobart/race-4-17190819"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/hobart/race-4-17190819",
+      "out": {
+       "st": "Final",
+       "t": "1:42pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Night People",
+         2.25,
+         1.2
+        ],
+        [
+         2,
+         7,
+         "Sir Jag",
+         null,
+         1.45
+        ],
+        [
+         3,
+         3,
+         "Miles 'N' Miles",
+         null,
+         2.7
+        ],
+        [
+         4,
+         6,
+         "Florence Glass",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 6,
@@ -1577,7 +2298,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2NDA4/she-s-hotstuff_64x64.png",
-       "silkc": "PINK, BROWN ARMBANDS AND CAP"
+       "silkc": "PINK, BROWN ARMBANDS AND CAP",
+       "res": "L"
       },
       "pl": 1.4,
       "jk": "Michael Rodd",
@@ -1591,7 +2313,42 @@
       "map": [[3,"Cool Zumbelina",17.2,17.3],[9,"Our Girl Snip",17.0,18.0],[10,"She's Hotstuff",16.6,17.5],[13,"Tequila Christmas",16.0,17.0,"em"],[6,"Van Gisbergen",null,null],[14,"He's Worthy",null,null,"em"]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2NDA4/cool-zumbelina_64x64.png",
       "silkc": "WHITE, OLD GOLD DIAGONAL HEARTS, SLEEVES AND CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/sunshine-coast/race-1-17191226"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/sunshine-coast/race-1-17191226",
+      "out": {
+       "st": "Final",
+       "t": "12:59pm",
+       "pl": [
+        [
+         1,
+         6,
+         "Van Gisbergen",
+         2.7,
+         1.45
+        ],
+        [
+         2,
+         9,
+         "Our Girl Snip",
+         null,
+         2.7
+        ],
+        [
+         3,
+         14,
+         "He's Worthy",
+         null,
+         null
+        ],
+        [
+         4,
+         3,
+         "Cool Zumbelina",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 2,
@@ -1619,7 +2376,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2NDA5/onlyyoucanread_64x64.png",
-       "silkc": "BLACK, WHITE SLEEVES, PALE BLUE CAP"
+       "silkc": "BLACK, WHITE SLEEVES, PALE BLUE CAP",
+       "res": "P"
       },
       "pl": 1.7,
       "jk": "Michael Rodd",
@@ -1633,7 +2391,42 @@
       "map": [[2,"Symmetrique",16.1,16.0],[9,"Mysticise",16.1,16.3],[1,"Deejaywip",16.0,18.0],[6,"Zoucoup",16.0,17.0],[4,"Onlyyoucanread",15.2,17.0],[12,"Zarla",15.0,16.0,"em"],[13,"Meaner Than Most",15.0,16.0,"em"],[10,"Viva Estella",14.0,17.0],[11,"Radiograph",null,null,"em"]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2NDA5/symmetrique_64x64.png",
       "silkc": "SKY BLUE, WHITE AND PURPLE ADRENALINE LOGO, ORANGE SLEEVES AND CAP WITH PURPLE ADRENALINE LOGO",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/sunshine-coast/race-2-17191193"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/sunshine-coast/race-2-17191193",
+      "out": {
+       "st": "Final",
+       "t": "1:35pm",
+       "pl": [
+        [
+         1,
+         1,
+         "Deejaywip",
+         2.1,
+         1.2
+        ],
+        [
+         2,
+         9,
+         "Mysticise",
+         null,
+         2.45
+        ],
+        [
+         3,
+         4,
+         "Onlyyoucanread",
+         null,
+         2.7
+        ],
+        [
+         4,
+         10,
+         "Viva Estella",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 3,
@@ -1661,7 +2454,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2NDEw/riesa_64x64.png",
-       "silkc": "PINK, BROWN ARMBANDS AND CAP"
+       "silkc": "PINK, BROWN ARMBANDS AND CAP",
+       "res": "P"
       },
       "pl": 1.33,
       "jk": "Maddie Mankelow (a3)",
@@ -1675,7 +2469,42 @@
       "map": [[7,"Astropartical",16.6,17.8],[13,"Geryon",16.5,17.5,"em"],[1,"Ranger's Dream",null,null],[2,"You've Got This",null,null],[3,"Cool Az Jagger",null,null],[4,"Slickas",null,null],[8,"Sheza Trap",null,null],[11,"Riesa",null,null,"em"],[12,"Frosty Looks",null,null,"em"]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2NDEw/astropartical_64x64.png",
       "silkc": "DEEP NAVY BLUE, WHITE DIAGONAL HALF, STRIPED SLEEVES, QUARTERED CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/sunshine-coast/race-3-17191221"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/sunshine-coast/race-3-17191221",
+      "out": {
+       "st": "Final",
+       "t": "2:15pm",
+       "pl": [
+        [
+         1,
+         8,
+         "Sheza Trap",
+         2.6,
+         1.3
+        ],
+        [
+         2,
+         11,
+         "Riesa",
+         null,
+         2.25
+        ],
+        [
+         3,
+         13,
+         "Geryon",
+         null,
+         2.35
+        ],
+        [
+         4,
+         3,
+         "Cool Az Jagger",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 4,
@@ -2057,7 +2886,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDc2/rondouillet_64x64.png",
-       "silkc": "BLACK, PINK J AND WHITE C LOGO, BLACK CAP, PINK POM POM"
+       "silkc": "BLACK, PINK J AND WHITE C LOGO, BLACK CAP, PINK POM POM",
+       "res": "L"
       },
       "pl": 1.2,
       "jk": "Kayla Crowther",
@@ -2070,7 +2900,42 @@
       "map": [[2,"Fo'castle",16.0,16.0],[7,"Rondouillet",16.0,17.3],[8,"Wings Of Destiny",16.0,16.0],[11,"Nevawasanangel",16.0,16.6],[5,"Isabellas",15.8,17.0],[3,"Luckydoorprize",15.0,17.0],[1,"All Spent",null,null],[6,"Miss Tempestas",null,null],[9,"Logika",null,null],[10,"Macey Jean",null,null]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDc2/macey-jean_64x64.png",
       "silkc": "PINK, BLACK AND PINK CHECKED SLEEVES, CHECKED CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bordertown/race-1-17190505"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bordertown/race-1-17190505",
+      "out": {
+       "st": "Final",
+       "t": "12:29pm",
+       "pl": [
+        [
+         1,
+         10,
+         "Macey Jean",
+         2.45,
+         1.24
+        ],
+        [
+         2,
+         8,
+         "Wings Of Destiny",
+         null,
+         1.6
+        ],
+        [
+         3,
+         6,
+         "Miss Tempestas",
+         null,
+         16
+        ],
+        [
+         4,
+         3,
+         "Luckydoorprize",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "W"
      },
      {
       "no": 2,
@@ -2098,7 +2963,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDc3/ghaiyyath-s-glass_64x64.png",
-       "silkc": "LIME GREEN, BLACK BAND AND ARMBANDS"
+       "silkc": "LIME GREEN, BLACK BAND AND ARMBANDS",
+       "res": "L"
       },
       "pl": 1.5,
       "jk": "Jackson Murphy",
@@ -2112,7 +2978,42 @@
       "map": [[9,"Lady Biv",16.1,15.5],[8,"Ghaiyyath's Glass",16.0,17.0],[10,"Paycheck",16.0,16.0],[13,"Tarin's Rock",16.0,17.0,"em"],[4,"Latibulate",15.0,18.0],[11,"Seminyak Sunrise",15.0,15.0],[7,"Faith'sacracker",14.9,15.0],[5,"Powder Guy",null,null],[12,"Bella Zephyr",null,null],[16,"Enuff Rein",null,null,"em"]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDc3/bella-zephyr_64x64.png",
       "silkc": "WHITE, ROYAL BLUE HOOPS AND SLEEVES, WHITE ARMBANDS, QUARTERED CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bordertown/race-2-17190520"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bordertown/race-2-17190520",
+      "out": {
+       "st": "Final",
+       "t": "1:03pm",
+       "pl": [
+        [
+         1,
+         4,
+         "Latibulate",
+         3.2,
+         1.4
+        ],
+        [
+         2,
+         9,
+         "Lady Biv",
+         null,
+         1.95
+        ],
+        [
+         3,
+         11,
+         "Seminyak Sunrise",
+         null,
+         11
+        ],
+        [
+         4,
+         10,
+         "Paycheck",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 3,
@@ -2140,7 +3041,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDc4/rhinestone-rory_64x64.png",
-       "silkc": "PURPLE, WHITE SOUTHERN CROSS AND ARMBANDS, QUARTERED CAP"
+       "silkc": "PURPLE, WHITE SOUTHERN CROSS AND ARMBANDS, QUARTERED CAP",
+       "res": "P"
       },
       "pl": 1.62,
       "jk": "Rochelle Milnes",
@@ -2154,7 +3056,42 @@
       "map": [[2,"Mr Ribtickler",16.7,17.0],[3,"Zain Prince",16.0,15.0],[4,"Rhinestone Rory",16.0,16.2],[5,"Akitu",15.2,17.6],[1,"Ahvejay",15.0,16.0],[9,"Backflips",15.0,17.0],[10,"Dangerous Secret",15.0,17.1],[11,"They Call Me Dusty",15.0,17.0],[12,"Phoenix Flyer",15.0,17.0],[6,"Whathappensinvegas",null,null],[7,"Hasta La Prince",null,null],[8,"Hasta La Amnesty",null,null]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDc4/mr-ribtickler_64x64.png",
       "silkc": "WHITE, BLACK HOOPS AND CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bordertown/race-3-17190515"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bordertown/race-3-17190515",
+      "out": {
+       "st": "Final",
+       "t": "1:40pm",
+       "pl": [
+        [
+         1,
+         9,
+         "Backflips",
+         8,
+         2.6
+        ],
+        [
+         2,
+         1,
+         "Ahvejay",
+         null,
+         2.05
+        ],
+        [
+         3,
+         4,
+         "Rhinestone Rory",
+         null,
+         1.85
+        ],
+        [
+         4,
+         3,
+         "Zain Prince",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 4,
@@ -2182,7 +3119,8 @@
         "7:50"
        ],
        "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDc5/classy-sassy_64x64.png",
-       "silkc": "WHITE, GREEN VEE, DIAMOND ARMBANDS, GREEN CAP, WHITE DIAMOND"
+       "silkc": "WHITE, GREEN VEE, DIAMOND ARMBANDS, GREEN CAP, WHITE DIAMOND",
+       "res": "L"
       },
       "pl": 2.3,
       "jk": "Teagan Voorham",
@@ -2196,7 +3134,42 @@
       "map": [[7,"Elnajeeb",17.0,17.7],[11,"Bolshoi Babe",17.0,17.0],[13,"Drumlargen",17.0,16.0,"em"],[6,"Classy Sassy",16.6,17.1],[3,"Et Tu Kirkliston",16.5,16.4],[14,"Over The Edge",16.5,17.5,"em"],[16,"Kiss And Kaboom",16.3,17.6,"em"],[9,"Luminary Miss",16.2,17.4],[12,"Angry Berdi",16.0,17.2],[8,"Harbour City",15.7,16.9],[5,"Sauer",15.5,17.2],[4,"Jewels Captain",15.4,17.4]],
       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA2MDc5/kiss-and-kaboom_64x64.png",
       "silkc": "GOLD, PURPLE SASH AND RED CAP",
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bordertown/race-4-17190519"
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/bordertown/race-4-17190519",
+      "out": {
+       "st": "Final",
+       "t": "2:14pm",
+       "pl": [
+        [
+         1,
+         9,
+         "Luminary Miss",
+         11,
+         3.2
+        ],
+        [
+         2,
+         5,
+         "Sauer",
+         null,
+         4
+        ],
+        [
+         3,
+         3,
+         "Et Tu Kirkliston",
+         null,
+         2.7
+        ],
+        [
+         4,
+         11,
+         "Bolshoi Babe",
+         null,
+         null
+        ]
+       ]
+      },
+      "res": "L"
      },
      {
       "no": 6,
