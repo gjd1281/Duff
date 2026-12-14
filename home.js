@@ -83,7 +83,7 @@ function money(){var st=0,back=0,open=0,k,ix={};
     //   P place  — W or P pays the place price
     //   W win    — only W pays, at the win price
     //   E e-w    — stake on win + same stake on place (outlay is double the box)
-    var t=G[k]||"P",out=t=="E"?2*s:s;st+=out;if(!v){open+=out;continue}
+    var t=gt(k),out=t=="E"?2*s:s;   /* 15 Dec: default from the card (win bet on gem.bet cards) */st+=out;if(!v){open+=out;continue}
     if(t!="P"&&v=="W")back+=s*x.w;
     if(t!="W"&&(v=="W"||v=="P"))back+=s*x.p}
   mine().forEach(function(b){var s=+b.stake||0;st+=s;var ls=b.legs.map(function(l){return legState(find(l.track,l.no))});
@@ -103,7 +103,7 @@ function home(){var h=$("#hb");if(!h)return;var now=Date.now(),L=all(),legs={};
     +'<span class="pr" style="color:'+(red?'var(--red)':'var(--dim)')+'">'+left(ms)+'</span></div>'
     +'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px"><span class="hn" style="font-size:17px">'+E(r.horse)+'</span>'
     +'<span class="pr">'+E(r.price)+' '+mv(r)+'</span></div>'
-    +(g?'<div class="sub" style="margin-top:2px"><span class="tag">💎 GEM</span><span style="font-size:13px">'+E(g.horse)+'</span><span class="pr" style="font-size:12px">pl $'+plc(g.price).toFixed(2)+'</span></div>':'')
+    +(g?'<div class="sub" style="margin-top:2px"><span class="tag">💎 GEM</span><span style="font-size:13px">'+E(g.horse)+'</span><span class="pr" style="font-size:12px">'+(g.bet=="W"?'win $'+wpr(g.price).toFixed(2):'pl $'+plc(g.price).toFixed(2))+'</span></div>':'')
     +(legs[x.m.track+"|"+r.no]?'<div class="sub"><span class="tag" style="color:var(--bulb)">💰 in your multi</span></div>':'')
     +'</article>'}).join("")||'<p style="color:var(--dim);font-size:13px">No more races on this card today.</p>';
   // 3. my multis
@@ -123,7 +123,7 @@ function home(){var h=$("#hb");if(!h)return;var now=Date.now(),L=all(),legs={};
     +'<div class="sec" style="margin-top:4px">Next to jump</div>'+nj
     +'<div class="sec">My multis</div>'+mb
     +'<div class="sec">Today</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">'
-    +tile("TOPs won",tw+" / "+tn)+tile("GEMs placed",gp+" / "+gn+(gw?'<span style="display:block;font-size:12px;color:var(--neon);margin-top:2px">\uD83C\uDFC6 '+gw+' won</span>':''))
+    +tile("TOPs won",tw+" / "+tn)+(gwin()?tile("GEMs won",gw+" / "+gn+'<span style="display:block;font-size:12px;color:var(--dim);margin-top:2px">'+gp+' in the top 3</span>'):tile("GEMs placed",gp+" / "+gn+(gw?'<span style="display:block;font-size:12px;color:var(--neon);margin-top:2px">\uD83C\uDFC6 '+gw+' won</span>':'')))
     +tile("Staked · back","$"+$m.st.toFixed(0)+" · $"+$m.back.toFixed(2))
     +tile("Profit (settled)",'<span style="color:'+(pl>=0?'var(--neon)':'var(--red)')+'">'+(pl>=0?"+":"−")+"$"+Math.abs(pl).toFixed(2)+'</span>')+'</div>'
     +'<p style="color:var(--dim);font-size:11px;margin-top:8px">Bets still running: $'+$m.open.toFixed(2)+'. Stakes and taps are saved on this phone only.</p>'
@@ -140,7 +140,7 @@ function home(){var h=$("#hb");if(!h)return;var now=Date.now(),L=all(),legs={};
    1st and 2nd. No markdown, short — he's often on low mobile data.
    Counting: TOP = win bet (W only counts as a win, P/L = loss); GEM = place bet
    (W or P = placed). Multi: every leg W = ✅, any leg not W = ❌, else ⏳. */
-function sym(v,gem){return !v?"\u23F3":(v=="W"||(gem&&v=="P"))?"\u2705":"\u274C"}
+function sym(v,gem){return !v?"\u23F3":(v=="W"||(gem&&v=="P"&&!gwin()))?"\u2705":"\u274C"}   /* 15 Dec: GEM place = ✅ only on old place-bet cards */
 function q(r){var o=r.out&&r.out.pl;if(!o||!r.gem)return false;var t=parseInt(r.horse,10),g=parseInt(r.gem.horse,10),a=o.filter(function(x){return x[0]<=2}).map(function(x){return x[1]});
   return a.indexOf(t)>-1&&a.indexOf(g)>-1}
 function mstate(legs,track){var st=(legs||[]).map(function(l){return legState(find(l.track||track,l.no))});
@@ -148,7 +148,7 @@ function mstate(legs,track){var st=(legs||[]).map(function(l){return legState(fi
 function tally(){var M=[],T={tw:0,tn:0,gp:0,gn:0,q:0,mw:0,mn:0,mo:0};
   (D.racing.meetings||[]).forEach(function(m){var k={m:m,tw:0,tn:0,gp:0,gn:0,q:0,rows:[]};
     (m.races||[]).filter(function(r){return !r.alt}).forEach(function(r){var a=R[m.id+"-"+r.no],b=R[m.id+"-"+r.no+"-g"];
-      if(a){k.tn++;if(a=="W")k.tw++}if(b){k.gn++;if(b!="L")k.gp++}if(q(r))k.q++;
+      if(a){k.tn++;if(a=="W")k.tw++}if(b){k.gn++;if(b=="W"||(b=="P"&&!gwin()))k.gp++}   /* 15 Dec: on a GEM-to-win card only a GEM win counts */if(q(r))k.q++;
       if(a||b)k.rows.push({r:r,a:a,b:b})});
     k.multi=m.multi&&m.multi.legs?mstate(m.multi.legs,m.track):"";
     ["tw","tn","gp","gn","q"].forEach(function(x){T[x]+=k[x]});
@@ -170,7 +170,7 @@ function board(){var x=tally();if(!x.M.some(function(k){return k.rows.length}))r
   +'<textarea id="cpBox" readonly hidden style="width:100%;height:220px;margin-top:8px;background:var(--panel);color:var(--chalk);border:1px solid var(--line);border-radius:var(--r);font:12px/1.4 ui-monospace,monospace;padding:8px"></textarea>'}
 window.resultsText=function(){var x=tally(),T=x.T,set=T.tn,lo=set-T.tw,pc=function(a,b){return b?Math.round(a/b*100)+"%":"-"};
   var out=["TIGER RESULTS "+String(D.meta.generated||"").slice(0,10),
-    "Wins "+T.tw+" | Losses "+lo+" | Win "+pc(T.tw,set)+" | Loss "+pc(lo,set)+" | GEM places "+T.gp+"/"+T.gn+" | Quinellas "+T.q+" | Multis "+T.mw+"/"+T.mn+(T.mo?" ("+T.mo+" running)":""),""];
+    "Wins "+T.tw+" | Losses "+lo+" | Win "+pc(T.tw,set)+" | Loss "+pc(lo,set)+" | "+(gwin()?"GEM wins ":"GEM places ")+T.gp+"/"+T.gn+" | Quinellas "+T.q+" | Multis "+T.mw+"/"+T.mn+(T.mo?" ("+T.mo+" running)":""),""];
   x.M.forEach(function(k){if(!k.rows.length)return;            // meeting not started: leave it out of the text
     out.push(k.m.track.toUpperCase()+" - Wins "+k.tw+"/"+k.tn+" | GEM "+k.gp+"/"+k.gn+" | Q "+k.q+(k.multi?" | Multi "+k.multi:""));
     k.rows.forEach(function(o){var r=o.r;out.push("R"+r.no+" "+short(r.horse)+" "+sym(o.a)+" / "+short(r.gem&&r.gem.horse)+" "+sym(o.b,1)+(win(r)?" - Won "+win(r):"")+(q(r)?" Q":""))});
@@ -183,9 +183,10 @@ document.addEventListener("click",function(e){if(!e.target.closest("#cpRes"))ret
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){bx.select()});else bx.select()});
 
 /* ---------- mode switch: Home / Racing / NRL (replaces app.js's two-way switch) ---------- */
-function mode(k){[["#mH","H"],["#mR","R"],["#mN","N"]].forEach(function(p){var b=$(p[0]);if(b)b.setAttribute("aria-selected",p[1]==k)});
-  $("#pH").hidden=k!="H";$("#pR").hidden=k!="R";$("#pN").hidden=k!="N";$("#sb").hidden=k!="R";if(k=="H")home();scrollTo(0,0)}
-["H","R","N"].forEach(function(k){var b=$("#m"+k);if(b)b.onclick=function(){mode(k)}});
+/* 15 Dec 2026: fourth tab "Log" (#mL / #pL, tigerlog.js) — Gavin "Can we show tiger log in tab" */
+function mode(k){[["#mH","H"],["#mR","R"],["#mN","N"],["#mL","L"]].forEach(function(p){var b=$(p[0]);if(b)b.setAttribute("aria-selected",p[1]==k)});
+  $("#pH").hidden=k!="H";$("#pR").hidden=k!="R";$("#pN").hidden=k!="N";var pl=$("#pL");if(pl)pl.hidden=k!="L";$("#sb").hidden=k!="R";if(k=="H")home();if(k=="L"&&window.tigerLog)tigerLog();scrollTo(0,0)}
+["H","R","N","L"].forEach(function(k){var b=$("#m"+k);if(b)b.onclick=function(){mode(k)}});
 
 // tap a next-to-jump card -> that meeting on the Racing tab, scrolled to the race
 document.addEventListener("click",function(e){var c=e.target.closest(".hgo");if(!c)return;
@@ -203,7 +204,7 @@ document.addEventListener("input",function(e){var i=e.target;if(!i.classList||!i
 
 // GEM BET switch (Place / E-W / Win) on the Racing tab: save on this phone, redraw the switch
 document.addEventListener("click",function(e){var b=e.target.closest(".gbt button");if(!b)return;
-  var w=b.parentNode,id=w.dataset.id,t=b.dataset.t;if(t=="P")delete G[id];else G[id]=t;
+  var w=b.parentNode,id=w.dataset.id,t=b.dataset.t;if(t==(gbet(id)?"W":"P"))delete G[id];else G[id]=t;   /* 15 Dec: picking the card default clears the override */
   try{localStorage.setItem("dwG",JSON.stringify(G))}catch(x){}
   w.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x==b)});
   var n=w.querySelector(".gnote");if(t=="E"&&!n){n=document.createElement("span");n.className="gnote";n.textContent="stake each way";w.appendChild(n)}else if(t!="E"&&n)n.remove()});
@@ -237,7 +238,7 @@ window.homeRender=home;
    It won't reload while you're typing a stake. Reload goes to a NEW address (?v=…), which
    forces iOS to fetch fresh files.
    RULE: bump APP_V here, "v" in version.json and the ?v= tags in index.html together. */
-var APP_V="20261213a",DTAG=null;
+var APP_V="20261215a",DTAG=null;
 function tag(){return fetch("data.json?t="+Date.now(),{method:"HEAD",cache:"no-store"}).then(function(r){
   return r.ok?(r.headers.get("ETag")||r.headers.get("Last-Modified")||""):null}).catch(function(){return null})}
 tag().then(function(t){DTAG=t});                                 // baseline = the data.json this page loaded

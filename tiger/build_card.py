@@ -20,26 +20,18 @@ import tiger_engine as E
 ALL_MEETINGS = [  # id, R&S slug, Sportsbet slug (sb), display name, going band (None = read from the live
                   # Sportsbet header), tz = hours local time is AHEAD of AEST (halves allowed: SA = 0.5, NT = -0.5),
                   # metro = locked v14 metro weights + jockey-only COMBO, rail, direction
-    # ---- Sun 13 Dec 2026 ("Run Tiger", 07:35 AEST, Sportsbet screenshot): every Australian thoroughbred meeting on
-    #      the Sportsbet schedule (NZ Trentham left out). Sunday = no metro meeting, so the country set everywhere.
-    #      Going: Sportsbet race headers (07:39-07:41 AEST). Direction from R&S form lines at each track.
-    #      Rails: R&S meeting info where shown (Bendigo, Illawarra Grange, Nowra); others not fetched.
-    dict(id='ben', slug='bendigo', sb='bendigo', track='Bendigo', band=None, tz=1, metro=False,
-         rail='Out 6m entire circuit', direction='anticlockwise'),
-    dict(id='moe', slug='moe', sb='moe', track='Moe', band=None, tz=1, metro=False,
+    # ---- Tue 15 Dec 2026 ("Run FULL TIGER", 07:19 AEST, Sportsbet screenshot): every Australian thoroughbred
+    #      meeting on the live Sportsbet schedule = Terang, Scone, Kempsey, Townsville. No metro meeting, so the
+    #      country set everywhere. Going: Sportsbet race headers (07:21-07:22 AEST). Direction from R&S form lines.
+    #      Rails: not fetched.
+    dict(id='ter', slug='terang', sb='terang', track='Terang', band=None, tz=1, metro=False,
          rail='not fetched', direction='anticlockwise'),
-    dict(id='now', slug='nowra', sb='nowra', track='Nowra', band=None, tz=1, metro=False,
-         rail='+4m top of the straight to the post, true remainder', direction='clockwise'),
-    dict(id='ilg', slug='illawarra-grange', sb='illawarra-grange', track='Illawarra Grange', band=None, tz=1, metro=False,
-         rail='+6m 1100m-1850m, +4m remainder', direction='clockwise'),
-    dict(id='hob', slug='hobart', sb='hobart', track='Hobart', band=None, tz=1, metro=False,
-         rail='not fetched', direction='anticlockwise'),
-    dict(id='scs', slug='sunshine-coast', sb='sunshine-coast', track='Sunshine Coast', band=None, tz=0, metro=False,
+    dict(id='sco', slug='scone', sb='scone', track='Scone', band=None, tz=1, metro=False,
          rail='not fetched', direction='clockwise'),
-    dict(id='ger', slug='geraldton', sb='geraldton', track='Geraldton', band=None, tz=-2, metro=False,
-         rail='not fetched', direction='anticlockwise'),
-    dict(id='bdt', slug='bordertown', sb='bordertown', track='Bordertown', band=None, tz=0.5, metro=False,
-         rail='not fetched', direction='anticlockwise'),
+    dict(id='kem', slug='kempsey', sb='kempsey', track='Kempsey', band=None, tz=1, metro=False,
+         rail='not fetched', direction='clockwise'),
+    dict(id='tvl', slug='townsville', sb='townsville', track='Townsville', band=None, tz=0, metro=False,
+         rail='not fetched', direction='clockwise'),
 ]
 # ---- run selection ----
 #   python3 build_card.py                      -> every meeting above
@@ -189,13 +181,23 @@ for m in card:
                       ', '.join(E.old_signals(sh[0][2], BAND)))) if sh else 'Old-rule shadow: no runner with 2+ signals.'
             has_pl = g['sr'].get('place') is not None
             pl_txt = ('Place %s fixed (Sportsbet %s).' % (money(g['sr']['place']), pulled)) if has_pl else \
-                     ('WIN-ONLY market, no place bet available, so this GEM is not a bet today (Sportsbet %s).' % pulled)
-            gwhy = 'GEM (PLACE) 📍 %d/12 points: %s. %s. %s %s' % (
+                     ('WIN-ONLY market, no place bet available (Sportsbet %s).' % pulled)   # 15 Dec: GEM is a win bet now, so a win-only race is still a bet
+            # GEM = WIN BET from 15 Dec 2026 (Gavin 07:51 "Apply all": back the GEM to WIN, only at $4–$21).
+            # WHY: repo cards 2–13 Dec (231 races, card prices): GEM to place 225 bets −13%; GEM to win
+            # 229 bets +6%; GEM to win at $4–$21 164 bets +22% (3 of 4 days ahead); over $21 0 from 24.
+            # Same pick as before (form points, never the TOP) — only the bet type changes.
+            # gem.bet: "W" = a win bet ($4.01–$21.00), "-" = no bet (outside the band). The place price
+            # stays on the card for reference.
+            gwin = g['sr']['win']
+            in_band = 4.0 < gwin <= 21.0
+            bet_txt = ('WIN bet (inside the $4–$21 band).' if in_band else
+                       'NO BET: $%.2f is outside the $4–$21 win band.' % gwin)
+            gwhy = 'GEM (WIN) 💎 %d/12 points: %s. %s %s. %s %s' % (
                 g_pts, '; '.join('%s (+%d)' % (t, p) for t, p in pts) or 'no points (best of a weak set)',
-                places[0].upper() + places[1:], pl_txt, shadow)
+                bet_txt, places[0].upper() + places[1:], pl_txt, shadow)
             gem = {'horse': '%d. %s' % (g['no'], g['name']),
                    'price': ('%s / pl %s' % (money(g['sr']['win']), money(g['sr']['place']))) if has_pl else ('%s / no place mkt' % money(g['sr']['win'])),
-                   'why': gwhy, 'fc': g_pts}
+                   'why': gwhy, 'fc': g_pts, 'bet': 'W' if in_band else '-'}
         time = ampm(R['rs']['time_local'], M['tz'])
         races_json.append({'no': R['no'], 'time': time, 'horse': '%d. %s' % (top['no'], top['name']),
                            'price': money(top['sr']['win']), 'gd': round(6 + 5 * top['p'], 2),
@@ -207,11 +209,13 @@ for m in card:
                            'pl': top['sr'].get('place')})
         tops.append((top['edge_p'], R['no'], top))
         we = R.get('wet_edge')
-        if blend1['no'] != top['no']: summary.append('   (EDGE: blend #1 was %d. %s %s)' % (blend1['no'], blend1['name'], money(blend1['sr']['win'])))
         summary.append('%s R%d %s %s%s · GEM %s %s (%d/12)%s · pulled %s' % (
             M['id'].upper(), R['no'], races_json[-1]['horse'], money(top['sr']['win']), '🧠' if edge else '',
             gem['horse'] if gem else '-', gem['price'] if gem else '', gem['fc'] if gem else 0,
             (' · 🌧️ %d. %s %s' % (we['no'], we['name'], money(we['sr']['win']))) if we else '', pulled))
+        # 15 Dec defect fix: the EDGE note now prints UNDER its own race line (it used to print above it,
+        # so it read as the previous race's note — SCO R5's note showed under SCO R4).
+        if blend1['no'] != top['no']: summary.append('   (EDGE: blend #1 was %d. %s %s)' % (blend1['no'], blend1['name'], money(blend1['sr']['win'])))
     tops.sort(key=lambda t: -t[0])
     legs = sorted(tops[:3], key=lambda t: t[1])
     odds = math.prod(t[2]['sr']['win'] for t in legs)

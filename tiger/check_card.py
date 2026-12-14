@@ -249,9 +249,14 @@ for m in meets:
             mm = re.fullmatch(r'\$([\d.]+) / no place mkt', gpr)
             if not mm or float(mm.group(1)) != g.get('win') or re.search(r'pl \$|place \$', gpr + ' ' + gwhy, re.I):
                 ok = False; ev.append(f'{w} GEM win-only: card {gpr!r} vs page win {money(g.get("win"))}, no place mkt')
-            if not (re.search(r'no place bet', gwhy, re.I) and re.search(r'not a bet', gwhy, re.I)):
-                ok = False; ev.append(f'{w} GEM win-only: why does not say "no place bet" + "not a bet"')
+            if not re.search(r'no place bet', gwhy, re.I):   # 15 Dec: GEM is a WIN bet, so "not a bet" no longer applies
+                ok = False; ev.append(f'{w} GEM win-only: why does not say "no place bet"')
             ev.append(f'{w} win-only GEM evidence: price {gpr!r}; page win {money(g.get("win"))}')
+        # 15 Dec 2026 (Gavin "Apply all"): GEM = WIN bet only at $4.01–$21.00. gem.bet must say so.
+        gw = px(gpr.split('/')[0])
+        want = 'W' if (gw is not None and 4.0 < gw <= 21.0) else '-'
+        if r['gem'].get('bet') != want:
+            ok = False; ev.append(f'{w} GEM bet flag {r["gem"].get("bet")!r} but win {gpr!r} wants {want!r} ($4–$21 band)')
 rep('3', ok, ev or ['all TOP/GEM prices match page; every why has "HH:MM AEST" + Sportsbet'])
 
 # ================================================================ 3b why pull time == page clock

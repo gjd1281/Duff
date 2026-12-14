@@ -26,6 +26,22 @@
 var D={meta:{engine:"TIGER v12",generated:"",label:"data.json not loaded",sample:true},racing:{meetings:[]},nrl:{games:[],multis:[]}},mi=0,vw="card",R={},S={},G={};  /* S = $ stakes per pick id (2 Dec), saved as "dwS"; G = how each GEM was backed, "P" place (default) / "E" each-way / "W" win, saved as "dwG" (2 Dec 14:15) */
 var $=function(s){return document.querySelector(s)};
 var E=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+/* ---- GEM = WIN BET (15 Dec 2026, Gavin 07:51 "Apply all") ----
+   From the 15 Dec card every GEM carries gem.bet in data.json: "W" = back it to WIN
+   (its price is $4.01–$21), "-" = no bet (price outside $4–$21). Cards from before
+   15 Dec have no gem.bet, so they keep the old default (place bet).
+   WHY: repo cards 2–13 Dec, 231 races at card prices — GEM to place −13%, GEM to win +6%,
+   GEM to win at $4–$21 +22% (3 of 4 days ahead), GEMs over $21 won 0 from 24.
+   gbet(id)  -> the card's gem.bet for a GEM id "<meeting>-<race>-g" ("" if none)
+   gt(id)    -> how this GEM is backed: the phone's own BET switch choice (dwG) first,
+                otherwise the card's default (W on a gem.bet card, P on an old card)
+   glab(id)  -> the label beside 💎 GEM
+   gwin()    -> true when today's card is a GEM-to-WIN card (any race has gem.bet);
+                home.js then counts a GEM as ✅ only when it WINS, not when it places. */
+function gbet(id){var p=String(id).split("-"),r=null;(D.racing.meetings||[]).forEach(function(m){if(m.id==p[0])(m.races||[]).forEach(function(x){if(String(x.no)==p[1])r=x})});return r&&r.gem&&r.gem.bet||""}
+function gt(id){return G[id]||(gbet(id)?"W":"P")}
+function glab(id){if(!G[id]&&gbet(id)=="-")return"no bet \u00b7 $4\u2013$21 only";return{W:"win bet",E:"each-way",P:"place bet"}[gt(id)]}
+function gwin(){return(D.racing.meetings||[]).some(function(m){return(m.races||[]).some(function(r){return r.gem&&r.gem.bet})})}
 function ld(){try{R=JSON.parse(localStorage.getItem("dw")||"{}")}catch(e){R={}}try{S=JSON.parse(localStorage.getItem("dwS")||"{}")}catch(e){S={}}try{G=JSON.parse(localStorage.getItem("dwG")||"{}")}catch(e){G={}}}
 function sv(){try{localStorage.setItem("dw",JSON.stringify(R))}catch(e){}}
 function wet(m){var c=(m.condition||"").toLowerCase();return c.indexOf("soft")>-1||c.indexOf("heavy")>-1}
@@ -106,14 +122,14 @@ function mv2(p){var f=p.fl;if(!f||!f[0]||!f[1])return"";var ch=(f[1]-f[0])/f[0];
 /* one pick row — used for BOTH the TOP and the GEM ("do exact for top and gem") */
 function pick2(kind,p,id,price,place,score,cx){   /* cx = {m,r}: meeting + race, for the ⭐ Bet in <my app> button (bookies.js, 5 Dec 2026) */var cu=R[id]||"",isG=kind=="gem";
   return'<div class="pk2 '+(isG?'g2':'t2')+'">'
-  +'<div class="ph2"><span class="lb2">'+(isG?'\uD83D\uDC8E GEM \u00b7 '+({W:'win bet',E:'each-way'}[G[id]]||'place bet'):'\uD83C\uDFAF TOP \u00b7 win bet')+'</span>'+(score||'')+'</div>'
+  +'<div class="ph2"><span class="lb2">'+(isG?'\uD83D\uDC8E GEM \u00b7 '+glab(id):'\uD83C\uDFAF TOP \u00b7 win bet')+'</span>'+(score||'')+'</div>'
   +'<div class="pr2">'+silk2(p)
   +'<div class="nm2"><div class="hn2">'+E(p.horse)+'<span class="gwon" data-gid="'+id+'"'+(cu=="W"?'':' hidden')+' style="margin-left:6px;vertical-align:middle;white-space:nowrap;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;color:var(--ink);background:var(--neon);border-radius:20px;padding:3px 7px">🏆 WON</span></div>'
   +'<div class="jk2">'+(p.jk?E(p.jk):'')+(p.bar?' · B'+p.bar:'')+(p.ff?' · form '+E(p.ff):'')+slw(p)+'</div></div>'
   +'<div class="px2"><div class="w2">'+E(price||'—')+'</div><div class="p2">'+(place?'pl $'+(+place).toFixed(2):'pl —')+'</div>'+mv2(p)+'</div></div>'
   +'<div class="res r2" data-id="'+id+'" data-price="'+E(isG?p.price:price)+'"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button>'
   +'<input class="stk" inputmode="decimal" placeholder="$ stake" data-id="'+id+'" value="'+(S[id]||'')+'"></div>'
-  +(isG?(function(){var t=G[id]||"P";return'<div class="gbt" data-id="'+id+'"><span>BET</span>'+[["P","Place"],["E","E-W"],["W","Win"]].map(function(o){return'<button data-t="'+o[0]+'" aria-pressed="'+(t==o[0])+'">'+o[1]+'</button>'}).join("")+(t=="E"?'<span class="gnote">stake each way</span>':'')+'</div>'})():'')
+  +(isG?(function(){var t=gt(id);return'<div class="gbt" data-id="'+id+'"><span>BET</span>'+[["P","Place"],["E","E-W"],["W","Win"]].map(function(o){return'<button data-t="'+o[0]+'" aria-pressed="'+(t==o[0])+'">'+o[1]+'</button>'}).join("")+(t=="E"?'<span class="gnote">stake each way</span>':'')+'</div>'})():'')
   +(cx&&window.betBtn?window.betBtn(cx.m,cx.r,id,kind,p.horse,price):'')   /* ⭐ Bet in <my app>: copy the bet + open the app (bookies.js) */
   +'</div>'}
 function slat2(r,m,lbl){var a=adj(r,m),id=m.id+"-"+r.no+(r.alt?"-a":""),g=r.gem,fl=fsort(r.flags),hf=(r.why||(g&&g.why)||fl.length)?1:0,sx=m.sigMax||15;
@@ -126,7 +142,7 @@ function slat2(r,m,lbl){var a=adj(r,m),id=m.id+"-"+r.no+(r.alt?"-a":""),g=r.gem,
   +'<span class="tg2">'+E((r.pace||"mid").toUpperCase())+' PACE</span>'+((r.stake||r.value)?'<span class="tg2" data-emo>🧠 EDGE</span>':'')+'<span class="tg2">SIG '+(r.fc||0)+'/'+sx+'</span></div>'
   +(hf?'<div class="flagpanel" id="fp-'+id+'" hidden style="margin:8px 12px 0;padding:9px 11px;background:rgba(0,0,0,.25);border-top:1px dashed rgba(var(--cyr),.25);font:400 12.5px/1.6 -apple-system,sans-serif;color:var(--txt2)">'
     +(fl.length?'<div style="margin-bottom:6px">'+fl.slice(0,4).map(function(f){return'<span data-emo style="display:inline-block;margin:0 4px 4px 0;font:600 10px/1.4 ui-monospace,monospace;color:var(--cy);border:1px solid rgba(var(--cyr),.3);border-radius:20px;padding:2px 8px">'+E(f)+'</span>'}).join("")+'</div>':'')
-    +(r.why?'<div><b style="color:var(--top)">TOP</b> — '+E(String(r.why).replace(/^TOP:\s*/,''))+'</div>':'')+(g&&g.why?'<div style="margin-top:6px"><b style="color:var(--gem)">GEM</b> — '+E(String(g.why).replace(/^GEM \(PLACE\)\s*/,''))+'</div>':'')   /* drop the repeated TOP: / GEM (PLACE) label */
+    +(r.why?'<div><b style="color:var(--top)">TOP</b> — '+E(String(r.why).replace(/^TOP:\s*/,''))+'</div>':'')+(g&&g.why?'<div style="margin-top:6px"><b style="color:var(--gem)">GEM</b> — '+E(String(g.why).replace(/^GEM \((PLACE|WIN)\)\s*/,''))+'</div>':'')   /* drop the repeated TOP: / GEM (PLACE) label */
     +'<div style="margin-top:6px;font:500 9.5px/1.45 ui-monospace,monospace;color:var(--dim)">Why these, in our words — not a promise they win.</div></div>':'')
   +outl(r)+mapbox(r,m)+'</article>'}
 /* one-line meeting strip for the new layout: going chip (green Good / amber Soft / red Heavy), rail, direction, pace */
@@ -200,7 +216,7 @@ return'<div style="margin-top:10px;padding:9px 11px;border-top:1px dashed rgba(v
 +(g.jk?'<div style="margin-top:2px">'+jkb(g)+'</div>':'')+(g.fl?'<div>'+flm(g)+'</div>':'')
 +(g.why?'<div style="margin-top:4px;font:400 11.5px/1.5 -apple-system,sans-serif;color:var(--soft)">'+E(g.why)+'</div>':'')
 +'<div class="res" data-id="'+id+'" data-price="'+E(g.price)+'" style="margin-top:6px"><button data-v="W" class="'+(cu=="W"?"on":"")+'">W</button><button data-v="P" class="'+(cu=="P"?"on":"")+'">P</button><button data-v="L" class="'+(cu=="L"?"on":"")+'">L</button>'+'<input class="stk" inputmode="decimal" placeholder="$" data-id="'+id+'" value="'+(S[id]||'')+'" style="width:58px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--chalk);font:600 13px ui-monospace,monospace;padding:6px 8px">'+'</div>'
-+(function(){var t=G[id]||"P";return'<div class="gbt" data-id="'+id+'"><span>BET</span>'+[["P","Place"],["E","E-W"],["W","Win"]].map(function(o){return'<button data-t="'+o[0]+'" aria-pressed="'+(t==o[0])+'">'+o[1]+'</button>'}).join("")+(t=="E"?'<span class="gnote">stake each way</span>':'')+'</div>'})()
++(function(){var t=gt(id);return'<div class="gbt" data-id="'+id+'"><span>BET</span>'+[["P","Place"],["E","E-W"],["W","Win"]].map(function(o){return'<button data-t="'+o[0]+'" aria-pressed="'+(t==o[0])+'">'+o[1]+'</button>'}).join("")+(t=="E"?'<span class="gnote">stake each way</span>':'')+'</div>'})()
 +'</div>'}
 /* ---- SPEED MAP (2 Dec 14:21, Gavin: "apply speed map to app") ----
    race.map = [[saddlecloth,"Name",AES,AFS(,"em")],...] from tiger/add_speedmap.py:
@@ -541,4 +557,4 @@ if(vw=="top5"){top5()}else{racing()}};
 
 /* 3 Dec: GEM label on Race card 2.0 follows its BET switch (place bet / win bet / each-way) */
 document.addEventListener("click",function(e){var b=e.target.closest(".pk2 .gbt button");if(!b)return;
-  setTimeout(function(){var pk=b.closest(".pk2"),lb=pk&&pk.querySelector(".lb2"),t=b.dataset.t;if(lb)lb.textContent="\uD83D\uDC8E GEM \u00b7 "+(t=="W"?"win bet":t=="E"?"each-way":"place bet")},0)});
+  setTimeout(function(){var pk=b.closest(".pk2"),lb=pk&&pk.querySelector(".lb2"),id=b.parentNode.dataset.id;if(lb)lb.textContent="\uD83D\uDC8E GEM \u00b7 "+glab(id)   /* 15 Dec: label from glab() (win-bet cards) */},0)});
