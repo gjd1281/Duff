@@ -58,6 +58,23 @@ function table(title,note,kind,defs){var L=LOG.races,out=[],best=-1,bi=-1;
 function between(a,b,k){return function(x){var p=x[k||"price"];return p!=null&&p>a&&p<=b}}
 var PRICE=[["$2.00 or less",between(0,2)],["$2.01–$2.50",between(2,2.5)],["$2.51–$3.00",between(2.5,3)],["$3.01–$4.00",between(3,4)],["$4.01–$6.00",between(4,6)],["Over $6",between(6,999)]];
 
+/* ---------- OVERALL % hero (15 Dec 2026 08:26, Gavin: "Put in an overall % to make it look good!!") ----------
+   The big number = races where Tiger had the WINNER on the card: the TOP won or the GEM won.
+   TOP and GEM are never the same horse, so the two win counts simply add up.
+   Under it: races where the TOP or GEM ran top 3, and the ROI of every bet on the card
+   (TOP to win + GEM to win at $4–$21, level $1, card prices) so the headline stays honest. */
+function hero(L){var n=L.length,t=0,g=0,t3=0,bets=0,back=0;
+  L.forEach(function(x){if(x.res=="W"){t++;back+=x.price||0}
+    if(x.gem_res=="W")g++;if(x.res!="L"||x.gem_res=="W"||x.gem_res=="P")t3++;bets++;
+    if(x.gem_res&&x.gem_win>4&&x.gem_win<=21){bets++;if(x.gem_res=="W")back+=x.gem_win}});
+  var roi=bets?(back-bets)/bets:0;
+  return'<div class="lg" data-hero style="padding:16px 14px;margin-bottom:8px;text-align:center;border:1px solid var(--neon);background:rgba(var(--neonr),.08)">'
+   +'<div class="tag" style="letter-spacing:.14em">🏆 WINNER ON THE CARD</div>'
+   +'<div class="hn" style="font-size:54px;line-height:1;margin:6px 0 4px;color:var(--neon)">'+pc(t+g,n)+'</div>'
+   +'<div style="font-size:13px;color:var(--chalk)">TOP or GEM won <b>'+(t+g)+'</b> of '+n+' races <span style="color:var(--dim)">(TOP '+t+' · GEM '+g+')</span></div>'
+   +'<div style="display:flex;justify-content:center;gap:16px;margin-top:8px;font:600 12px/1.3 ui-monospace,monospace;color:var(--dim)">'
+   +'<span>TOP 3: <b style="color:var(--chalk)">'+pc(t3,n)+'</b></span><span>ALL BETS ROI: '+roiTxt(roi,bets)+'</span></div></div>'}
+
 /* ---------- draw the tab ---------- */
 function draw(){var b=$("#lb");if(!b)return;var L=LOG.races;
   if(!L.length){b.innerHTML='<p style="color:var(--dim)">No settled races in the log yet.</p>';return}
@@ -68,6 +85,7 @@ function draw(){var b=$("#lb");if(!b)return;var L=LOG.races;
   b.innerHTML=
     '<div class="sec" style="margin-top:4px">Tiger log</div>'
    +'<div style="color:var(--dim);font-size:12px;margin:-4px 0 8px">'+L.length+' settled races · '+days.length+' cards ('+days[0]+' to '+days[days.length-1]+') · card prices · updated '+E(LOG.updated||"")+'</div>'
+   +hero(L)
    +'<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">'
    +tile("🎯 TOP · win",top)+tile("💎 GEM · win $4–$21",gb,"the GEM bet")+tile("💎 GEM · win, any price",gw)+tile("💎 GEM · place",gp,"old bet",1)+'</div>'
    +table("TOP by price","Where the win % sits by the TOP's card price.","top",PRICE)
