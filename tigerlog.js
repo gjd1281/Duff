@@ -38,20 +38,27 @@ function stat(rows,kind){var n=0,w=0,t3=0,back=0;
   return{n:n,w:w,t3:t3,roi:n?(back-n)/n:0}}
 
 function pc(a,b){return b?Math.round(100*a/b)+"%":"—"}
+/* ---- ROI is PRIVATE (15 Dec 2026 08:28, Gavin: "Remove roi, that's for me to look at") ----
+   ROI is hidden on the Log tab by default, so mates looking at the app see win % only.
+   A small 🔒 ROI switch at the foot of the tab shows it again on THIS phone only
+   (localStorage "dwRoi" = "1"). Nothing is removed from tiger_log.json. */
+function roiOn(){try{return localStorage.getItem("dwRoi")=="1"}catch(e){return false}}
 function roiTxt(r,n){if(!n)return"—";var v=Math.round(100*r);return'<span style="color:'+(v>=0?'var(--neon)':'var(--red)')+'">'+(v>=0?"+":"")+v+"%</span>"}
 
 /* ---------- one table: rows of [label, filter] for one kind of bet ---------- */
+// COLS(): column widths — 5 columns with ROI showing, 4 without (ROI is private, see roiOn)
+function COLS(){return roiOn()?"minmax(0,1.7fr) .9fr .8fr .8fr .8fr":"minmax(0,1.9fr) 1fr .9fr .9fr"}
 // The row with the best win % (min 10 bets, so one lucky winner can't top it) gets a ⭐.
 function table(title,note,kind,defs){var L=LOG.races,out=[],best=-1,bi=-1;
   defs.forEach(function(d,i){var s=stat(L.filter(d[1]),kind);out.push([d[0],s]);
     if(s.n>=10&&s.w/s.n>best){best=s.w/s.n;bi=i}});
   return'<div class="sec">'+E(title)+'</div>'+(note?'<div style="color:var(--dim);font-size:12px;margin:-4px 0 6px">'+note+'</div>':'')
    +'<div style="border:1px solid var(--line);border-radius:12px;overflow:hidden">'
-   +'<div style="display:grid;grid-template-columns:minmax(0,1.7fr) .9fr .8fr .8fr .8fr;gap:4px;padding:7px 10px;font:700 10px/1.2 ui-monospace,monospace;letter-spacing:.06em;color:var(--dim)"><span>SLICE</span><span>WINS</span><span>WIN %</span><span>TOP 3</span><span>ROI</span></div>'
+   +'<div style="display:grid;grid-template-columns:'+COLS()+';gap:4px;padding:7px 10px;font:700 10px/1.2 ui-monospace,monospace;letter-spacing:.06em;color:var(--dim)"><span>SLICE</span><span>WINS</span><span>WIN %</span><span>TOP 3</span>'+(roiOn()?'<span>ROI</span>':'')+'</div>'
    +out.map(function(o,i){var s=o[1];
-      return'<div style="display:grid;grid-template-columns:minmax(0,1.7fr) .9fr .8fr .8fr .8fr;gap:4px;padding:8px 10px;border-top:1px solid var(--line);font:600 13px/1.25 ui-monospace,monospace;color:var(--chalk)'+(i==bi?';background:rgba(255,255,255,.05)':'')+'">'
+      return'<div style="display:grid;grid-template-columns:'+COLS()+';gap:4px;padding:8px 10px;border-top:1px solid var(--line);font:600 13px/1.25 ui-monospace,monospace;color:var(--chalk)'+(i==bi?';background:rgba(255,255,255,.05)':'')+'">'
        +'<span style="font-family:-apple-system,sans-serif">'+(i==bi?'<span data-emo>⭐ </span>':'')+E(o[0])+'</span>'
-       +'<span>'+s.w+'/'+s.n+'</span><span style="color:'+(i==bi?'var(--top)':'var(--chalk)')+'">'+pc(s.w,s.n)+'</span><span>'+pc(s.t3,s.n)+'</span><span>'+roiTxt(s.roi,s.n)+'</span></div>'}).join("")
+       +'<span>'+s.w+'/'+s.n+'</span><span style="color:'+(i==bi?'var(--top)':'var(--chalk)')+'">'+pc(s.w,s.n)+'</span><span>'+pc(s.t3,s.n)+'</span>'+(roiOn()?'<span>'+roiTxt(s.roi,s.n)+'</span>':'')+'</div>'}).join("")
    +'</div>'}
 
 /* ---------- slice definitions ---------- */
@@ -73,14 +80,14 @@ function hero(L){var n=L.length,t=0,g=0,t3=0,bets=0,back=0;
    +'<div class="hn" style="font-size:54px;line-height:1;margin:6px 0 4px;color:var(--neon)">'+pc(t+g,n)+'</div>'
    +'<div style="font-size:13px;color:var(--chalk)">TOP or GEM won <b>'+(t+g)+'</b> of '+n+' races <span style="color:var(--dim)">(TOP '+t+' · GEM '+g+')</span></div>'
    +'<div style="display:flex;justify-content:center;gap:16px;margin-top:8px;font:600 12px/1.3 ui-monospace,monospace;color:var(--dim)">'
-   +'<span>TOP 3: <b style="color:var(--chalk)">'+pc(t3,n)+'</b></span><span>ALL BETS ROI: '+roiTxt(roi,bets)+'</span></div></div>'}
+   +'<span>TOP 3: <b style="color:var(--chalk)">'+pc(t3,n)+'</b></span>'+(roiOn()?'<span>ALL BETS ROI: '+roiTxt(roi,bets)+'</span>':'')+'</div></div>'}
 
 /* ---------- draw the tab ---------- */
 function draw(){var b=$("#lb");if(!b)return;var L=LOG.races;
   if(!L.length){b.innerHTML='<p style="color:var(--dim)">No settled races in the log yet.</p>';return}
   var days=L.map(function(x){return x.date}).filter(function(v,i,a){return a.indexOf(v)==i}).sort();
   // tile: headline = win % (place tile: placed %, since a place bet is landed by W or P)
-  var tile=function(l,s,sub,plc){return'<div class="lg" style="padding:10px 12px"><div class="tag">'+l+'</div><div class="hn" style="font-size:19px;margin-top:3px">'+(plc?pc(s.t3,s.n):pc(s.w,s.n))+' <span style="font-size:13px">'+roiTxt(s.roi,s.n)+'</span></div><div style="color:var(--dim);font-size:11px;margin-top:2px">'+(plc?s.t3+' placed from '+s.n:s.w+' wins from '+s.n)+(sub?' · '+sub:'')+'</div></div>'};
+  var tile=function(l,s,sub,plc){return'<div class="lg" style="padding:10px 12px"><div class="tag">'+l+'</div><div class="hn" style="font-size:19px;margin-top:3px">'+(plc?pc(s.t3,s.n):pc(s.w,s.n))+(roiOn()?' <span style="font-size:13px">'+roiTxt(s.roi,s.n)+'</span>':'')+'</div><div style="color:var(--dim);font-size:11px;margin-top:2px">'+(plc?s.t3+' placed from '+s.n:s.w+' wins from '+s.n)+(sub?' · '+sub:'')+'</div></div>'};
   var top=stat(L,"top"),gw=stat(L,"gw"),gb=stat(L.filter(between(4,21,"gem_win")),"gw"),gp=stat(L,"gp");
   b.innerHTML=
     '<div class="sec" style="margin-top:4px">Tiger log</div>'
@@ -104,9 +111,13 @@ function draw(){var b=$("#lb");if(!b)return;var L=LOG.races;
       ["$10.01–$21",between(10,21,"gem_win")],["Over $21",between(21,9999,"gem_win")]])
    +table("GEM to win, by form points","Points out of 12 from the GEM's own form algorithm.","gw",[["0–5 points",function(x){return x.gem_pts!=null&&x.gem_pts<=5}],["6–7 points",function(x){return x.gem_pts==6||x.gem_pts==7}],["8–12 points",function(x){return x.gem_pts>=8}]])
    +table("TOP by card day","","top",days.map(function(d){return[d,function(x){return x.date==d}]}))
-   +'<div style="color:var(--dim);font-size:11px;margin:10px 0 4px">⭐ = best win % in that table (10+ bets). Small samples move a lot — a slice needs 100+ bets before it means much.</div>'}
+   +'<div style="color:var(--dim);font-size:11px;margin:10px 0 4px">⭐ = best win % in that table (10+ bets). Small samples move a lot — a slice needs 100+ bets before it means much.</div>'
+   +'<button id="roiSw" style="margin:6px 0 10px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--dim);font:700 11px/1 ui-monospace,monospace;letter-spacing:.08em">🔒 ROI '+(roiOn()?'SHOWN':'HIDDEN')+' · THIS PHONE</button>'}
 
 /* ---------- load tiger_log.json (no-store, so a new settle shows straight away) ---------- */
+// 🔒 ROI switch: show/hide ROI on this phone only, then redraw
+document.addEventListener("click",function(e){if(!e.target.closest("#roiSw"))return;
+  try{localStorage.setItem("dwRoi",roiOn()?"0":"1")}catch(x){}if(LOG)draw()});
 window.tigerLog=function(){var b=$("#lb");if(!b||busy)return;
   if(LOG)draw();else b.innerHTML='<p style="color:var(--dim)">Loading the Tiger log…</p>';
   busy=true;fetch("tiger_log.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()})
