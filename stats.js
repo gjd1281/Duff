@@ -33,6 +33,11 @@
    has the 5-tap switch on (= Gavin's phone). Numbers come from GoatCounter's
    visitor-count address, which needs the GoatCounter setting
    "Allow adding visitor counts on your website" switched on.
+
+   15 Dec 2026 10:41, Gavin: "Do 1,2,3" -> section 5: Shift Engine first-use and
+   paid funnel events (only where the tag has data-funnel="shift-engine").
+   Campaign links (idea 1) need no code: GoatCounter reads ?utm_source= /
+   ?utm_campaign= from the address itself (hit.go), and count.js sends it.
    ========================================================================== */
 (function () {
   'use strict';
@@ -154,7 +159,16 @@
     ['Duffs Way: Log tab', 'duff-tab-log', 'taps'],
     ['Shift Engine: Send to a mate', 'se-send-to-mate', 'taps'],
     ['Shift Engine: Unlock (buy)', 'se-unlock-buy', 'taps'],
-    ['Launch page: Open app', 'get-open-app', 'taps']
+    ['Launch page: Open app', 'get-open-app', 'taps'],
+    // Shift Engine first use (section 5) — once per phone
+    ['SE: new phones', 'se-new-phone', 'phones'],
+    ['SE: made it their own (first save)', 'se-first-save', 'phones'],
+    ['SE: opened a mate\'s shared roster', 'se-shared-roster-view', 'opens'],
+    ['SE: opened setup (Edit)', 'se-setup-opened', 'taps'],
+    ['SE: finished setup', 'se-setup-finished', 'taps'],
+    // Shift Engine paid funnel (section 5)
+    ['SE: trial-over lock screen', 'se-trial-lock-shown', 'opens'],
+    ['SE: unlocked with a code', 'se-code-unlocked', 'phones']
   ];
   var btn = null;
 
@@ -184,7 +198,7 @@
       'border:1px solid #2c3340;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.6);overflow:auto;' +
       '-webkit-overflow-scrolling:touch;font:14px/1.35 system-ui,-apple-system,sans-serif;padding:14px';
     var rows = ROWS.map(function (r, i) {
-      return '<tr' + (i === 4 ? ' style="border-top:1px solid #2c3340"' : '') + '><td style="padding:7px 4px">' + esc(r[0]) +
+      return '<tr' + ((i === 4 || i === 11 || i === 16) ? ' style="border-top:1px solid #2c3340"' : '') + '><td style="padding:7px 4px">' + esc(r[0]) +
         '<div style="color:#8a93a3;font-size:11px">' + esc(r[2]) + '</div></td>' +
         '<td data-k="' + i + '-week" style="text-align:right;padding:7px 4px;font-weight:700">…</td>' +
         '<td data-k="' + i + '-month" style="text-align:right;padding:7px 4px;font-weight:700">…</td></tr>';
@@ -245,4 +259,64 @@
     }
   }
   if (document.body) statsButton(); else document.addEventListener('DOMContentLoaded', statsButton);
+
+  /* ---- 5. Shift Engine first-use + paid funnel ---------------------------
+     WHY: 15 Dec 2026, Gavin: "Do 1,2,3" (2 = where new users drop out,
+     3 = trial-over -> tapped Unlock -> actually unlocked).
+     NOTE: new users do NOT see the 5-step setup any more — index.html goes
+     "straight into a working roster — no questions up front" and setup only
+     opens from the Edit button. So the first-use path measured is:
+       se-new-phone       a phone opens Shift Engine with nothing saved (once per phone)
+       se-first-save      that phone later has saved data = made it their own (once)
+       se-shared-roster-view  someone opened a mate's shared roster link (#r=…)
+       se-setup-opened    Edit tapped (#editBtn)      se-setup-finished  "Open my roster" (#sDone)
+     Paid funnel:
+       se-trial-lock-shown  the trial-over lock card (.pw-over) is on screen at open
+       se-unlock-buy        Unlock button tap (section 3, already live)
+       se-code-unlocked     the phone becomes unlocked (paywall.js key appears, once)
+     Only on a tag with data-funnel="shift-engine". Storage keys read here are the
+     app's own: 'ultimate-shift-engine.v1' (settings), '.pro' (unlock).
+     "Once per phone" uses our own flag 'gcOnce:<event>' so a reopen doesn't recount. */
+  if (me && me.getAttribute('data-funnel') === 'shift-engine') {
+    var DATA_KEY = 'ultimate-shift-engine.v1', PRO_KEY = 'ultimate-shift-engine.pro';
+    function has(k) { try { return !!localStorage.getItem(k); } catch (e) { return false; } }
+
+    // Send an event as soon as count.js has loaded (it loads async; give up after ~15 s)
+    function gcEvent(name, once) {
+      if (once) {
+        try { if (localStorage.getItem('gcOnce:' + name)) return; } catch (e) {}
+      }
+      var tries = 0;
+      (function go() {
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          window.goatcounter.count({ path: name, title: name, event: true });
+          if (once) { try { localStorage.setItem('gcOnce:' + name, '1'); } catch (e) {} }
+        } else if (++tries < 30) setTimeout(go, 500);
+      })();
+    }
+
+    // Edit / finish setup taps (delegated, like section 3)
+    document.addEventListener('click', function (e) {
+      if (!e.target || !e.target.closest) return;
+      if (e.target.closest('#editBtn')) gcEvent('se-setup-opened');
+      else if (e.target.closest('#sDone')) gcEvent('se-setup-finished');
+    }, true);
+
+    var hadData = has(DATA_KEY), hadPro = has(PRO_KEY);
+    function onOpen() {
+      var viewing = document.body && document.body.classList.contains('viewmode');
+      if (viewing) gcEvent('se-shared-roster-view');
+      else if (!hadData) gcEvent('se-new-phone', true);
+      if (document.querySelector('.pw-over')) gcEvent('se-trial-lock-shown');
+      // Watch for the first save / an unlock while the app is open: one tiny
+      // localStorage read every 5 s, stopping once both are known (max 30 min).
+      if (hadData && hadPro) return;
+      var n = 0, t = setInterval(function () {
+        if (!hadData && has(DATA_KEY) && !viewing) { hadData = true; gcEvent('se-first-save', true); }
+        if (!hadPro && has(PRO_KEY)) { hadPro = true; gcEvent('se-code-unlocked', true); }
+        if ((hadData && hadPro) || ++n > 360) clearInterval(t);
+      }, 5000);
+    }
+    if (document.readyState === 'complete') onOpen(); else window.addEventListener('load', onOpen);
+  }
 })();
