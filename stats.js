@@ -27,6 +27,12 @@
    lists its own buttons in a data-events attribute on the stats.js tag:
      data-events='{"#mR":"duff-tab-racing", ".gr-share":"se-send-to-mate"}'
      (CSS selector -> event name shown on the dashboard)
+
+   15 Dec 2026 10:20, Gavin: "Yes do for Duffsway and shift engine for me to see"
+   -> section 4: a private 📈 STATS panel INSIDE both apps, only on a phone that
+   has the 5-tap switch on (= Gavin's phone). Numbers come from GoatCounter's
+   visitor-count address, which needs the GoatCounter setting
+   "Allow adding visitor counts on your website" switched on.
    ========================================================================== */
 (function () {
   'use strict';
@@ -82,10 +88,12 @@
     try {
       if (counted()) {
         localStorage.setItem('skipgc', 't');
-        banner('📈 Stats: this phone is NOT counted');
+        banner('📈 Stats: this phone is NOT counted. Tap the 📈 button to see visitors.');
+        statsButton();
       } else {
         localStorage.removeItem('skipgc');
-        banner('📈 Stats: this phone IS counted again');
+        banner('📈 Stats: this phone IS counted again (📈 button hidden)');
+        statsButton();
       }
     } catch (err) {
       banner('📈 Stats switch not available on this phone');
@@ -116,4 +124,125 @@
       }
     }, true);
   }
+
+  /* ---- 4. Private 📈 STATS panel (Gavin's phone only) --------------------
+     WHY: 15 Dec 2026, Gavin: "So shows on my app?" -> "Yes do for Duffsway and
+     shift engine for me to see". Same panel in BOTH apps, showing BOTH apps.
+     WHO SEES IT: only a phone with the 5-tap switch on (skipgc = "t"), i.e. the
+     phone that isn't counted. Mates' phones never get the button.
+     WHERE NUMBERS COME FROM: GoatCounter's public visitor-count address
+       https://duffsway.goatcounter.com/counter/<path>.json?start=week|month
+     Answer looks like {"count_unique":"12","count":"12"} (checked in
+     GoatCounter's source, handlers/vcounter.go, 15 Dec 2026). Facts from that
+     source that shape this panel:
+       - it only works with "Allow adding visitor counts on your website" ON
+         in GoatCounter Settings; otherwise the answer is 403 -> we say so;
+       - a path with no visits yet answers 404 with count 0 -> we show 0;
+       - GoatCounter CACHES each number for up to 4 hours, so these numbers can
+         lag the live dashboard -> the panel says so and links the dashboard;
+       - numbers come formatted ("1,234") -> we strip everything but digits.
+     Only fetched when the panel is opened (no background fetching). */
+  var DASH = 'https://duffsway.goatcounter.com';
+  var ROWS = [            // [label, GoatCounter path, unit word]
+    ['Duffs Way', '/Duff/', 'visitors'],
+    ['Shift Engine', '/shift-engine/', 'visitors'],
+    ['Shift Engine launch page', '/shift-engine/get/', 'visitors'],
+    ['Both apps (all pages)', 'TOTAL', 'visitors'],
+    ['Duffs Way: Home tab', 'duff-tab-home', 'taps'],
+    ['Duffs Way: Racing tab', 'duff-tab-racing', 'taps'],
+    ['Duffs Way: NRL tab', 'duff-tab-nrl', 'taps'],
+    ['Duffs Way: Log tab', 'duff-tab-log', 'taps'],
+    ['Shift Engine: Send to a mate', 'se-send-to-mate', 'taps'],
+    ['Shift Engine: Unlock (buy)', 'se-unlock-buy', 'taps'],
+    ['Launch page: Open app', 'get-open-app', 'taps']
+  ];
+  var btn = null;
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // One number: resolves to a whole number, or a word for the problem
+  function getCount(path, start) {
+    var url = DASH + '/counter/' + encodeURIComponent(path) + '.json?start=' + start + '&t=' + Date.now();
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (r.status === 403) return 'OFF';                       // setting not switched on
+      if (!r.ok && r.status !== 404) return 'ERR';
+      return r.json().then(function (j) {
+        var n = parseInt(String(j.count_unique || j.count || '0').replace(/[^0-9]/g, ''), 10);
+        return isNaN(n) ? 0 : n;
+      });
+    }).catch(function () { return 'ERR'; });
+  }
+
+  function openPanel() {
+    var old = document.getElementById('gcStats');
+    if (old) { old.parentNode.removeChild(old); return; }       // tap 📈 again = close
+    var p = document.createElement('div');
+    p.id = 'gcStats';
+    p.setAttribute('data-emo', '');                              // Duffs Way Day mode: keep true colours
+    p.style.cssText = 'position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);' +
+      'bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:100001;background:#0f1115;color:#fff;' +
+      'border:1px solid #2c3340;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.6);overflow:auto;' +
+      '-webkit-overflow-scrolling:touch;font:14px/1.35 system-ui,-apple-system,sans-serif;padding:14px';
+    var rows = ROWS.map(function (r, i) {
+      return '<tr' + (i === 4 ? ' style="border-top:1px solid #2c3340"' : '') + '><td style="padding:7px 4px">' + esc(r[0]) +
+        '<div style="color:#8a93a3;font-size:11px">' + esc(r[2]) + '</div></td>' +
+        '<td data-k="' + i + '-week" style="text-align:right;padding:7px 4px;font-weight:700">…</td>' +
+        '<td data-k="' + i + '-month" style="text-align:right;padding:7px 4px;font-weight:700">…</td></tr>';
+    }).join('');
+    p.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">' +
+        '<b style="font-size:17px">📈 Stats · only you see this</b>' +
+        '<button type="button" data-x style="background:#2c3340;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:600 14px system-ui">Close</button></div>' +
+      '<div id="gcMsg" style="color:#ffcc66;font-size:13px;margin-bottom:6px"></div>' +
+      '<table style="width:100%;border-collapse:collapse"><tr style="color:#8a93a3;font-size:12px">' +
+        '<td></td><td style="text-align:right;padding:0 4px">7 days</td><td style="text-align:right;padding:0 4px">30 days</td></tr>' + rows + '</table>' +
+      '<p style="color:#8a93a3;font-size:12px;margin:10px 0">Numbers can be up to 4 hours behind. Live numbers, times and places are on the dashboard.</p>' +
+      '<a href="' + DASH + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:#1f6feb;color:#fff;' +
+        'text-decoration:none;border-radius:10px;padding:12px;font-weight:700">Open full dashboard ↗</a>';
+    document.body.appendChild(p);
+    p.querySelector('[data-x]').addEventListener('click', function () { p.parentNode && p.parentNode.removeChild(p); });
+
+    var off = false, err = false;
+    ROWS.forEach(function (r, i) {
+      ['week', 'month'].forEach(function (start) {
+        getCount(r[1], start).then(function (n) {
+          var cell = p.querySelector('[data-k="' + i + '-' + start + '"]');
+          if (n === 'OFF') { off = true; if (cell) cell.textContent = '–'; }
+          else if (n === 'ERR') { err = true; if (cell) cell.textContent = '?'; }
+          // The empty <span> is on purpose: Shift Engine's wheeldates.js labels every
+          // element whose ONLY content is a number 1-31 as a roster date (it stamped
+          // "SAT 9" / "MON 21" in testing, 15 Dec). A cell with a child element isn't
+          // a "leaf", so wheeldates.js leaves it alone. Don't remove the span.
+          else if (cell) cell.innerHTML = esc(n.toLocaleString('en-AU')) + '<span></span>';
+          var m = p.querySelector('#gcMsg');
+          if (m) m.textContent = off ? 'Numbers are switched off: in GoatCounter tap Settings, tick "Allow adding visitor counts on your website", then Save.'
+                               : (err ? 'Couldn\'t reach GoatCounter for some numbers (no signal?). Close and reopen to try again.' : '');
+        });
+      });
+    });
+  }
+
+  // Show or hide the round 📈 button to match the switch (called on load and on every switch change)
+  function statsButton() {
+    var want = !counted();
+    if (want && !btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = '📈';
+      btn.setAttribute('aria-label', 'Visitor stats');
+      btn.setAttribute('data-emo', '');
+      // Right side, above the apps' bottom bars (Duffs Way's sits at the very bottom)
+      btn.style.cssText = 'position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:100000;' +
+        'width:46px;height:46px;border-radius:50%;border:1px solid #2c3340;background:#0f1115;color:#fff;font-size:22px;' +
+        'box-shadow:0 4px 16px rgba(0,0,0,.5);padding:0';
+      btn.addEventListener('click', openPanel);
+      document.body.appendChild(btn);
+    } else if (!want && btn) {
+      btn.parentNode && btn.parentNode.removeChild(btn);
+      btn = null;
+      var pnl = document.getElementById('gcStats');
+      if (pnl) pnl.parentNode.removeChild(pnl);
+    }
+  }
+  if (document.body) statsButton(); else document.addEventListener('DOMContentLoaded', statsButton);
 })();
