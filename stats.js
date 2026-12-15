@@ -20,6 +20,13 @@
              async src="//gc.zgo.at/count.js"></script>
    This file must run BEFORE count.js: count.js reads window.goatcounter when it
    starts (checked in GoatCounter's own count.js source, 15 Dec 2026).
+
+   15 Dec 2026 10:15, Gavin: "Do all" (the 5 next ideas) -> section 3 below also
+   counts TAPS on chosen buttons as GoatCounter "events", so the dashboard shows
+   which tabs get used and how many tap "Send to a mate" / "Unlock". Each app
+   lists its own buttons in a data-events attribute on the stats.js tag:
+     data-events='{"#mR":"duff-tab-racing", ".gr-share":"se-send-to-mate"}'
+     (CSS selector -> event name shown on the dashboard)
    ========================================================================== */
 (function () {
   'use strict';
@@ -84,4 +91,29 @@
       banner('📈 Stats switch not available on this phone');
     }
   }, true);
+
+  /* ---- 3. Count taps on chosen buttons as events -------------------------
+     WHY: "Do all" (15 Dec 2026) — tabs used in Duffs Way; "Send to a mate" and
+     Unlock taps in Shift Engine; "Open Shift Engine" taps on the launch page.
+     One delegated listener (capture) on the page, so buttons that are drawn
+     later by other scripts (growth.js, paywall.js) are still caught.
+     goatcounter.count() runs the same skip check as page views, so a phone
+     switched off with the 5-tap switch sends no events either.
+     Only the event NAME is sent (e.g. "se-unlock-buy"), never anything typed. */
+  var events = {};
+  try { events = JSON.parse((me && me.getAttribute('data-events')) || '{}'); } catch (e) { events = {}; }
+  var selectors = Object.keys(events);
+  if (selectors.length) {
+    document.addEventListener('click', function (e) {
+      if (!e.target || !e.target.closest) return;
+      for (var i = 0; i < selectors.length; i++) {
+        if (!e.target.closest(selectors[i])) continue;
+        // count.js loads async: if it isn't there yet the tap simply isn't counted
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          window.goatcounter.count({ path: events[selectors[i]], title: events[selectors[i]], event: true });
+        }
+        return;   // one event per tap
+      }
+    }, true);
+  }
 })();
