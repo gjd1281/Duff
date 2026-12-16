@@ -1,107 +1,486 @@
 {
  "meta": {
   "engine": "TIGER v14 locked (metro set at metro tracks, country set elsewhere) + GEM rev 26 Nov + MULTI",
-  "generated": "2026-12-15 07:53 AEST · prices 13:02",
-  "k_full": 1.3759770156727424,
-  "label": "Tue 15 Dec 2026 — Terang, Scone, Kempsey, Townsville",
-  "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at none; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Terang, Scone, Kempsey, Townsville. K set so top-rated averages 30% (K 1.38). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.",
-  "map_pulled": "2026-12-15 07:53 AEST (R&S speed map)",
-  "res_at": "17:53 AEST",
-  "res_src": "Ladbrokes Affiliate API events (final fixed win/place)"
+  "generated": "2026-12-17 05:38 AEST",
+  "k_full": 1.3388140281585685,
+  "label": "Thu 17 Dec 2026 — Gosford, Warwick, Queanbeyan, Rockhampton, Seymour, Pinjarra",
+  "sample": "gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at none; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at Gosford, Warwick, Queanbeyan, Rockhampton, Seymour, Pinjarra. K set so top-rated averages 30% (K 1.34). Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a WIN bet at $4.01–$21 (15 Dec).",
+  "map_pulled": "2026-12-17 05:38 AEST (R&S speed map)"
  },
  "racing": {
   "meetings": [
    {
-    "id": "ter",
-    "track": "Terang",
-    "condition": "Good 4 (Sportsbet live race-day rating 7:52 AEST)",
-    "rail": "not fetched",
-    "direction": "anticlockwise",
+    "id": "gos",
+    "track": "Gosford",
+    "condition": "Good 4 (Sportsbet live race-day rating 5:25 AEST)",
+    "rail": "+3m 1100m to winning post, true remainder",
+    "direction": "clockwise",
     "sigMax": 5,
     "races": [
      {
       "no": 1,
-      "time": "12:30pm",
-      "horse": "8. Victorious Dream",
-      "price": "$2.35",
-      "gd": 7.02,
+      "time": "12:15pm",
+      "horse": "7. Latest Flame",
+      "price": "$2.45",
+      "gd": 9.12,
+      "pace": "on",
+      "fc": 1,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (50% edge score): bad luck last start, finishing speed #3. TOP: 70/30 price-weighted blend (41%). Model 62% (rank 1), Sportsbet 33%. Strongest inputs: trainer-jockey 10.0/10, opening market 9.3/10. Last starts 2-3 (latest first); 0 wins from 2 starts, unraced on Good. Model/market edge 1.92, so it carries the 🧠 EDGE tag. Price $2.45 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "1. King For A Day",
+       "price": "$2.45 / pl $1.30",
+       "why": "GEM (WIN) 💎 4/12 points: placed 1/2 at this distance (+1); finishing speed AFS rank 4 (+1); early speed rank 2 — settles top 4 on the map (+1); fit: 2U (+1). NO BET: $2.45 is outside the $4–$21 win band. 2 places paid (6-runner field). Place $1.30 fixed (Sportsbet 5:25 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 4,
+       "bet": "-",
+       "jk": "Chad Schofield",
+       "bar": 3,
+       "ff": "44x2",
+       "fl": [
+        2.3,
+        2.45,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTM5/king-for-a-day_64x64.png",
+       "silkc": "MAROON, WHITE CROSSED SASHES, YELLOW ARMBANDS AND CAP"
+      },
+      "pl": 1.3,
+      "jk": "Zac Lloyd",
+      "bar": 4,
+      "ff": "32x",
+      "fl": [
+       2.5,
+       2.45,
+       "5:25"
+      ],
+      "map": [[7,"Latest Flame",16.3,17.6],[1,"King For A Day",16.2,17.5],[6,"Skiting",16.1,17.1],[4,"Like An Eagle",15.5,17.8],[5,"Zen Out Of Ten",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTM5/latest-flame_64x64.png",
+      "silkc": "BLACK, YELLOW CHECKS AND ARMBANDS, CHECKED CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/gosford/race-1-17225516"
+     },
+     {
+      "no": 2,
+      "time": "12:50pm",
+      "horse": "5. National News",
+      "price": "$2.20",
+      "gd": 7.84,
+      "pace": "back",
+      "fc": 2,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (38% edge score): drifted $2.00→$2.20, bad luck last start, finishing speed #2. TOP: 70/30 price-weighted blend (37%). Model 37% (rank 1), Sportsbet 36%. Strongest inputs: recent form 10.0/10, going record 10.0/10. Last starts 1 (latest first); 1 win from 1 starts, 1 from 1 on Good. Price $2.20 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "1. Dwight",
+       "price": "$7.50 / pl $1.88",
+       "why": "GEM (WIN) 💎 9/12 points: placed top 3 in 5 of last 5 (+2); placed 3/5 at this distance (+1); finishing speed AFS rank 2 (+2); early speed rank 1 — settles top 4 on the map (+1); fit: last run 18d ago (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.88 fixed (Sportsbet 5:24 AEST). Old-rule shadow (no stake): 6. Borjnord $23.00 (Soft/Heavy winner, beaten <=2L last start, distance winner).",
+       "fc": 9,
+       "bet": "W",
+       "jk": "Rory Hutchings",
+       "bar": 8,
+       "ff": "422213",
+       "fl": [
+        6.0,
+        7.5,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQw/dwight_64x64.png",
+       "silkc": "BLACK, YELLOW SASH AND SLEEVES"
+      },
+      "pl": 1.17,
+      "jk": "Keagan Latham",
+      "bar": 6,
+      "ff": "1x",
+      "fl": [
+       2.0,
+       2.2,
+       "5:24"
+      ],
+      "map": [[1,"Dwight",17.0,18.0],[2,"Dear My Friend",16.6,17.2],[7,"The Force Awakens",16.6,17.4],[4,"Captivating Tycoon",16.2,18.1],[6,"Borjnord",16.2,17.5],[8,"Paji Briway",15.9,17.3],[5,"National News",15.0,18.0],[3,"Perfect Perfect",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQw/national-news_64x64.png",
+      "silkc": "PINK, LILAC STARS AND SLEEVES",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/gosford/race-2-17225503"
+     },
+     {
+      "no": 3,
+      "time": "1:25pm",
+      "horse": "5. Appin Opal",
+      "price": "$3.20",
+      "gd": 7.27,
       "pace": "on",
       "fc": 0,
       "flags": [],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (29% edge score): bad luck last start, finishing speed #2. TOP: 70/30 price-weighted blend (30%). Model 20% (rank 1), Sportsbet 33%. Strongest inputs: opening market 10.0/10, early speed 9.0/10. Last starts 4-3-4 (latest first); 0 wins from 3 starts, unraced on Good. Price $2.35 pulled 7:52 AEST (Sportsbet).",
+      "why": "EDGE TOP (26% edge score), no bonus signals. TOP: 70/30 price-weighted blend (27%). Model 25% (rank 1), Sportsbet 24%. Strongest inputs: trainer-jockey 9.0/10, prizemoney 8.3/10. Last starts 7-3-4-3-9 (latest first); 0 wins from 6 starts, 0 from 2 on Good. Price $3.20 pulled 5:25 AEST (Sportsbet).",
       "gem": {
-       "horse": "13. Ruby From Zadar",
-       "price": "$9.00 / pl $2.60",
-       "why": "GEM (WIN) 💎 5/12 points: finishing speed AFS rank 4 (+1); early speed rank 2 — settles top 4 on the map (+1); class drop (last start $42k race) (+1); fit: last run 9d ago (+1); bad luck last start (\"Slow to begin. Raced three-wide without cover throughout. Ra\") (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.60 fixed (Sportsbet 7:52 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "horse": "2. Star Of Indigo",
+       "price": "$12.00 / pl $2.75",
+       "why": "GEM (WIN) 💎 5/12 points: placed top 3 in 3 of last 5 (+2); placed 3/3 at this track (+1); early speed rank 2 — settles top 4 on the map (+1); bad luck last start (\"After making contact with Persona Non Grata on jumping, shor\") (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.75 fixed (Sportsbet 5:25 AEST). Old-rule shadow: no runner with 2+ signals.",
        "fc": 5,
        "bet": "W",
-       "jk": "Neil Farley",
-       "bar": 1,
-       "ff": "6x9765",
+       "jk": "-",
+       "bar": 6,
+       "ff": "92220x",
        "fl": [
-        19.0,
-        9.0,
-        "7:52"
+        13.0,
+        12.0,
+        "5:25"
        ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzc2/ruby-from-zadar_64x64.png",
-       "silkc": "NAVY BLUE, AQUA DIAGONAL DIAMOND CHECKED HALVES, CHECKED SLEEVES AND CAP",
-       "res": "L"
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTM0/star-of-indigo_64x64.png",
+       "silkc": "BLACK, WHITE LIGHTNING BOLT, PALE BLUE SLEEVES, PALE BLUE AND BLACK QUARTERED CAP"
       },
-      "pl": 1.25,
-      "jk": "Zac Spain",
-      "bar": 6,
-      "ff": "4x34",
+      "pl": 1.3,
+      "jk": "Zac Lloyd",
+      "bar": 10,
+      "ff": "9343x7",
       "fl": [
-       2.6,
-       2.35,
-       "7:52"
+       3.1,
+       3.2,
+       "5:25"
       ],
-      "map": [[8,"Victorious Dream",16.0,17.0],[1,"Fire Type",15.8,16.9],[2,"Khan Capital",15.8,16.7],[13,"Ruby From Zadar",15.8,16.9,"em"],[11,"Cee Rose",15.5,17.2],[14,"Bologna Baby",15.5,16.9,"em"],[10,"Catch A Princess",15.4,16.8],[6,"Star Of Tennyson",14.9,16.4],[4,"Money Wheel",14.5,15.8],[5,"Russian Monarch",14.0,17.0],[7,"Gun City",null,null],[12,"Five Roses",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/terang/race-1-17196950",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzc2/victorious-dream_64x64.png",
-      "silkc": "LIME AND ROYAL BLUE CHECKS, LIME SLEEVES AND CAP",
-      "out": {
-       "st": "Final",
-       "t": "12:32pm",
-       "pl": [
-        [
-         1,
-         12,
-         "Five Roses",
-         12,
-         3.2
-        ],
-        [
-         2,
-         7,
-         "Gun City",
-         null,
-         1.6
-        ],
-        [
-         3,
-         11,
-         "Cee Rose",
-         null,
-         4.4
-        ],
-        [
-         4,
-         1,
-         "Fire Type",
-         null,
-         null
-        ]
-       ]
+      "map": [[3,"Buccaneering",17.0,16.0],[5,"Appin Opal",16.7,17.8],[4,"Maximum Torque",16.0,18.0],[9,"Remember The Time",15.8,18.1],[11,"Unnatural Power",15.6,18.2],[8,"Charlies",15.0,17.0],[1,"Rogue Thunder",null,null],[6,"Liaison",null,null],[7,"Ole Spirit",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTM0/appin-opal_64x64.png",
+      "silkc": "CERISE, YELLOW STAR AND HOOPED SLEEVES, YELLOW CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/gosford/race-3-17225514"
+     },
+     {
+      "no": 4,
+      "time": "2:00pm",
+      "horse": "5. Parisest Magic",
+      "price": "$3.40",
+      "gd": 7.28,
+      "pace": "mid",
+      "fc": 1,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (28% edge score): came in $3.80→$3.40. TOP: 70/30 price-weighted blend (25%). Model 26% (rank 1), Sportsbet 23%. Strongest inputs: trainer-jockey 10.0/10, class 10.0/10. Last starts 4-7-4-9-3 (latest first); 0 wins from 5 starts, 0 from 2 on Good. Price $3.40 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "10. Navy Slippers",
+       "price": "$15.00 / pl $3.75",
+       "why": "GEM (WIN) 💎 9/12 points: placed top 3 in 3 of last 5 (+2); placed 2/2 at this track (+1); finishing speed AFS rank 3 (+2); early speed rank 3 — settles top 4 on the map (+1); 3.0kg weight drop since last start (+1); fit: last run 14d ago (+1); bad luck last start (\"Began awkwardly\") (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $3.75 fixed (Sportsbet 5:25 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 9,
+       "bet": "W",
+       "jk": "Leeshelle Small (a3)",
+       "bar": 14,
+       "ff": "629433",
+       "fl": [
+        11.0,
+        15.0,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTM1/navy-slippers_64x64.png",
+       "silkc": "RED, BLUEBLOOD LOGO, RED SLEEVES, RED CAP, WHITE STAR"
       },
-      "res": "L"
+      "pl": 1.57,
+      "jk": "Keagan Latham",
+      "bar": 13,
+      "ff": "39x474",
+      "fl": [
+       3.8,
+       3.4,
+       "5:25"
+      ],
+      "map": [[6,"Lindos",16.8,16.9],[10,"Navy Slippers",16.2,17.0],[8,"Gold Earth",15.9,17.5],[13,"Still Rising",15.8,16.9],[3,"Halekulani",15.5,15.9],[14,"Titian Highlight",15.0,18.0],[5,"Parisest Magic",14.7,16.8],[1,"Hey Furston",null,null],[2,"Bull Rush Boy",null,null],[7,"Mardyke",null,null],[9,"Kings Girl",null,null],[12,"Ole Olive",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTM1/parisest-magic_64x64.png",
+      "silkc": "BROWN, PINK EPAULETTES AND CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/gosford/race-4-17225515"
+     },
+     {
+      "no": 5,
+      "time": "2:35pm",
+      "horse": "1. Dezignation",
+      "price": "$3.00",
+      "gd": 7.29,
+      "pace": "mid",
+      "fc": 0,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (26% edge score): came in $3.60→$3.00. TOP: 70/30 price-weighted blend (27%). Model 26% (rank 2), Sportsbet 26%. Strongest inputs: class 10.0/10, opening market 10.0/10. Last starts 3-2-5-7-5 (latest first); 1 win from 10 starts, 1 from 4 on Good. Price $3.00 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "4. Dance With Destiny",
+       "price": "$4.80 / pl $1.73",
+       "why": "GEM (WIN) 💎 8/12 points: placed top 3 in 4 of last 5 (+2); finishing speed AFS rank 1 (+2); early speed rank 1 — settles top 4 on the map (+1); fit: last run 9d ago (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.73 fixed (Sportsbet 5:25 AEST). Old-rule shadow (no stake): 7. Verry Stella $3.70 (Soft/Heavy winner, beaten <=2L last start, won in last 3).",
+       "fc": 8,
+       "bet": "W",
+       "jk": "Jean Van Overmeire",
+       "bar": 11,
+       "ff": "x23153",
+       "fl": [
+        5.0,
+        4.8,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTM2/dance-with-destiny_64x64.png",
+       "silkc": "RED, WHITE CHAMPION THOROUGHBREDS LOGO AND SLEEVES, QUARTERED CAP"
+      },
+      "pl": 1.33,
+      "jk": "Tyler Schiller",
+      "bar": 2,
+      "ff": "5752x3",
+      "fl": [
+       3.6,
+       3.0,
+       "5:25"
+      ],
+      "map": [[4,"Dance With Destiny",15.8,17.7],[12,"Tormanzor",15.7,16.4],[13,"Miss Binman",15.5,17.3],[10,"Roman City",15.3,15.6],[1,"Dezignation",15.2,16.8],[5,"Kurithea",15.0,17.5],[7,"Verry Stella",14.7,16.3],[8,"Autumn Surf",14.4,17.3],[2,"Admire Me",null,null],[9,"Harrythewiz",null,null],[14,"North Star Miss",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTM2/dezignation_64x64.png",
+      "silkc": "WHITE, PALE BLUE STARS, SLEEVES AND CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/gosford/race-5-17225519"
+     },
+     {
+      "no": 6,
+      "time": "3:10pm",
+      "horse": "9. Canjustify",
+      "price": "$3.80",
+      "gd": 7.16,
+      "pace": "back",
+      "fc": 2,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (25% edge score): came in $4.60→$3.80, form points 8/12. TOP: 70/30 price-weighted blend (22%). Model 23% (rank 1), Sportsbet 21%. Strongest inputs: trainer-jockey 10.0/10, opening market 10.0/10. Last starts 2-6-1-2-7 (latest first); 1 win from 8 starts, 1 from 5 on Good. Price $3.80 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "5. Spread The Love",
+       "price": "$8.50 / pl $2.60",
+       "why": "GEM (WIN) 💎 10/12 points: placed top 3 in 3 of last 5 (+2); placed 2/2 at this distance (+1); finishing speed AFS rank 5 (+1); early speed rank 1 — settles top 4 on the map (+1); class drop (last start $160k race) (+1); fit: last run 12d ago (+1); bad luck last start (\"Lost its near-fore plate during the race\") (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.60 fixed (Sportsbet 5:25 AEST). Old-rule shadow (no stake): 10. Okami Star $9.00 (Soft/Heavy winner, won in last 3, course winner, distance winner).",
+       "fc": 10,
+       "bet": "W",
+       "jk": "Keagan Latham",
+       "bar": 8,
+       "ff": "523716",
+       "fl": [
+        6.0,
+        8.5,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTM3/spread-the-love_64x64.png",
+       "silkc": "RED, WHITE CHAMPION THOROUGHBREDS LOGO AND SLEEVES, QUARTERED CAP"
+      },
+      "pl": 1.62,
+      "jk": "Zac Lloyd",
+      "bar": 10,
+      "ff": "7216x2",
+      "fl": [
+       4.6,
+       3.8,
+       "5:25"
+      ],
+      "map": [[5,"Spread The Love",16.7,17.5],[10,"Okami Star",16.6,17.5],[6,"Pentagon",16.5,17.2],[4,"Tequisoda",16.0,17.5],[3,"Pappa Blue",15.8,17.9],[1,"Abandonment",15.7,17.0],[7,"Midori Giant",15.7,17.8],[8,"Nonno's Power",15.5,17.5],[9,"Canjustify",15.5,17.6],[11,"Kosuke",14.0,18.0]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTM3/canjustify_64x64.png",
+      "silkc": "PURPLE, YELLOW AND ORANGE BAND, YELLOW SLEEVES, ORANGE ARMBANDS, YELLOW CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/gosford/race-6-17225520"
+     },
+     {
+      "no": 7,
+      "time": "3:50pm",
+      "horse": "5. Like A Surgeon",
+      "price": "$6.00",
+      "gd": 7.53,
+      "pace": "back",
+      "fc": 1,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (21% edge score): came in $7.00→$6.00. Plain 70/30 blend pick would be 7. Wanda's Spark $3.00 (shadow). TOP: 70/30 price-weighted blend (18%). Model 31% (rank 1), Sportsbet 13%. Strongest inputs: trainer-jockey 10.0/10, recent form 10.0/10. Last starts 1-1 (latest first); 2 wins from 2 starts, 2 from 2 on Good. Model/market edge 2.35, so it carries the 🧠 EDGE tag. Price $6.00 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "4. She's Assort",
+       "price": "$11.00 / pl $2.80",
+       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 4 of last 5 (+2); fit: 3U (+1); bad luck last start (\"Raced keenly and wide without cover throughout\") (+1); trainer-jockey strike 22% (72 rides) (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.80 fixed (Sportsbet 5:25 AEST). Old-rule shadow (no stake): 6. Noble Pride $5.00 (Soft/Heavy winner, won in last 3, course winner, distance winner).",
+       "fc": 7,
+       "bet": "W",
+       "jk": "Mitchell Bell",
+       "bar": 15,
+       "ff": "832x12",
+       "fl": [
+        9.0,
+        11.0,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTM4/she-s-assort_64x64.png",
+       "silkc": "WHITE, NAVY BLUE MONARCH RACING LOGO, EPAULETTES AND ARMBANDS, STRIPED CAP"
+      },
+      "pl": 1.88,
+      "jk": "Zac Lloyd",
+      "bar": 10,
+      "ff": "1x1x",
+      "fl": [
+       7.0,
+       6.0,
+       "5:25"
+      ],
+      "map": [[2,"Stratafy",17.4,18.1],[9,"Yes Yes Boss",17.1,18.3],[13,"Singing Star",17.1,18.1],[6,"Noble Pride",17.0,16.7],[4,"She's Assort",16.9,17.9],[7,"Wanda's Spark",16.7,17.3],[14,"Boambee Beach",16.5,17.9],[15,"Sapphire Kiss",16.5,18.4,"em"],[5,"Like A Surgeon",16.0,18.0],[3,"Who Ever Thought",15.7,18.0],[1,"Bellenth",null,null],[11,"Hellish Charm",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTM4/like-a-surgeon_64x64.png",
+      "silkc": "MAROON, BLACK AND GOLD T INSIDE CURVED ARROW, STRIPED SLEEVES, QUARTERED CAP, GOLD POM POM",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/gosford/race-7-17225521"
+     }
+    ],
+    "multi": {
+     "legs": [
+      {
+       "no": 1,
+       "horse": "7. Latest Flame",
+       "price": "$2.45"
+      },
+      {
+       "no": 2,
+       "horse": "5. National News",
+       "price": "$2.20"
+      },
+      {
+       "no": 4,
+       "horse": "5. Parisest Magic",
+       "price": "$3.40"
+      }
+     ],
+     "odds": "$18.33"
+    }
+   },
+   {
+    "id": "war",
+    "track": "Warwick",
+    "condition": "Good 4 (Sportsbet live race-day rating 5:25 AEST)",
+    "rail": "True",
+    "direction": "clockwise",
+    "sigMax": 5,
+    "races": [
+     {
+      "no": 1,
+      "time": "12:42pm",
+      "horse": "2. Tara's Reward",
+      "price": "$6.00",
+      "gd": 8.76,
+      "pace": "back",
+      "fc": 3,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (35% edge score): came in $7.50→$6.00, bad luck last start, finishing speed #2, form points 8/12. Plain 70/30 blend pick would be 6. Final Voyage $2.90 (shadow). TOP: 70/30 price-weighted blend (22%). Model 55% (rank 1), Sportsbet 13%. Strongest inputs: trainer-jockey 10.0/10, going record 10.0/10. Last starts 8-3-1-1-4 (latest first); 3 wins from 11 starts, 2 from 5 on Good. Model/market edge 4.15, so it carries the 🧠 EDGE tag. Price $6.00 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "6. Final Voyage",
+       "price": "$2.90 / pl $1.57",
+       "why": "GEM (WIN) 💎 8/12 points: placed top 3 in 4 of last 5 (+2); finishing speed AFS rank 2 (+2); early speed rank 1 — settles top 4 on the map (+1); class drop (last start $28k race) (+1); fit: last run 8d ago (+1); trainer-jockey strike 60% (5 rides) (+1). NO BET: $2.90 is outside the $4–$21 win band. 2 places paid (6-runner field). Place $1.57 fixed (Sportsbet 5:25 AEST). Old-rule shadow (no stake): 7. Kilonova $3.20 (Soft/Heavy winner, won in last 3).",
+       "fc": 8,
+       "bet": "-",
+       "jk": "Archie Mc Colm (a1.5)",
+       "bar": 6,
+       "ff": "122237",
+       "fl": [
+        4.4,
+        2.9,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDUz/final-voyage_64x64.png",
+       "silkc": "LIME GREEN, PURPLE DIAGONAL STRIPES AND SLEEVES, WHITE ARMBANDS, LIME GREEN CAP, PURPLE SEAMS"
+      },
+      "pl": 2.63,
+      "jk": "Kenji Yoshida",
+      "bar": 4,
+      "ff": "541138",
+      "fl": [
+       7.5,
+       6.0,
+       "5:25"
+      ],
+      "map": [[6,"Final Voyage",17.9,17.6],[4,"Booya Boy",17.1,17.6],[3,"On The Target",16.9,17.5],[7,"Kilonova",16.6,17.7],[2,"Tara's Reward",16.5,17.6],[1,"Nuts 'n' Bolts",16.0,17.1]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDUz/tara-s-reward_64x64.png",
+      "silkc": "ORANGE, BLACK STARS, SLEEVES AND CAP, ORANGE STARS",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/warwick/race-1-17225935"
      },
      {
       "no": 2,
-      "time": "1:00pm",
-      "horse": "11. Orchid Sky",
+      "time": "1:17pm",
+      "horse": "6. Zous A Chance",
+      "price": "$4.80",
+      "gd": 6.96,
+      "pace": "mid",
+      "fc": 0,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (20% edge score): bad luck last start, finishing speed #1, form points 8/12. TOP: 70/30 price-weighted blend (18%). Model 19% (rank 2), Sportsbet 16%. Strongest inputs: opening market 10.0/10, finishing speed 9.0/10. Last starts 3-6-3-8-3 (latest first); 0 wins from 5 starts, 0 from 1 on Good. Price $4.80 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "4. Tuxedo Torpedo",
+       "price": "$6.00 / pl $1.91",
+       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 3 of last 4 (+2); placed 1/2 at this distance (+1); finishing speed AFS rank 4 (+1); early speed rank 1 — settles top 4 on the map (+1); 2.0kg weight drop since last start (+1); bad luck last start (\"Shortly after the start, shifted in while racing keenly. Rac\") (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.91 fixed (Sportsbet 5:24 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 7,
+       "bet": "W",
+       "jk": "Gary Geran",
+       "bar": 3,
+       "ff": "5323x",
+       "fl": [
+        5.5,
+        6.0,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDQ2/tuxedo-torpedo_64x64.png",
+       "silkc": "GOLD, BLACK STRIPES, RED SLEEVES"
+      },
+      "pl": 1.7,
+      "jk": "Adin Thompson",
+      "bar": 4,
+      "ff": "3836x3",
+      "fl": [
+       4.5,
+       4.8,
+       "5:24"
+      ],
+      "map": [[4,"Tuxedo Torpedo",16.5,16.4],[9,"Maganista",16.1,17.7],[6,"Zous A Chance",16.0,18.1],[1,"Mishani Oscar",15.8,17.1],[2,"Russian Bolt",null,null],[3,"The Paper Boy",null,null],[7,"Cause For Divorce",null,null],[8,"Lady Estelle",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDQ2/zous-a-chance_64x64.png",
+      "silkc": "PALE BLUE, WHITE DIAGONAL STRIPES, PALE BLUE SLEEVES, WHITE CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/warwick/race-2-17225926"
+     },
+     {
+      "no": 3,
+      "time": "1:52pm",
+      "horse": "8. Legas Spirit",
+      "price": "$5.00",
+      "gd": 6.74,
+      "pace": "on",
+      "fc": 0,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (20% edge score): came in $6.50→$5.00, bad luck last start, finishing speed #2. Plain 70/30 blend pick would be 13. Wingeandwin $3.20 (shadow). TOP: 70/30 price-weighted blend (16%). Model 15% (rank 2), Sportsbet 16%. Strongest inputs: finishing speed 8.2/10, fitness 8.0/10. Last starts 7-9-4 (latest first); 0 wins from 3 starts, 0 from 1 on Good. Price $5.00 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "10. Polyester Girl",
+       "price": "$46.00 / pl $10.25",
+       "why": "GEM (WIN) 💎 4/12 points: finishing speed AFS rank 4 (+1); 4.0kg weight drop since last start (+1); fit: 2U (+1); bad luck last start (\"Slow to begin and raced towards the rear for most of the rac\") (+1). NO BET: $46.00 is outside the $4–$21 win band. 3 places paid. Place $10.25 fixed (Sportsbet 5:25 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 4,
+       "bet": "-",
+       "jk": "Hayley Saunders (a2)",
+       "bar": 10,
+       "ff": "8705x4",
+       "fl": [
+        41.0,
+        46.0,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDQ3/polyester-girl_64x64.png",
+       "silkc": "YELLOW, PURPLE CHECKED QUARTERS, PURPLE SLEEVES, PURPLE AND YELLOW QUARTERED CAP"
+      },
+      "pl": 1.73,
+      "jk": "Emily Lang",
+      "bar": 6,
+      "ff": "497",
+      "fl": [
+       6.5,
+       5.0,
+       "5:25"
+      ],
+      "map": [[5,"Brave Like Lily",16.8,17.1],[7,"Koban",16.5,16.4],[8,"Legas Spirit",16.4,16.6],[3,"Come Sundown",16.3,15.9],[4,"Worthy Star",16.0,16.0],[10,"Polyester Girl",16.0,16.4],[11,"Queen Victorious",15.6,16.5],[13,"Wingeandwin",15.5,16.3],[6,"Dapper Vee",15.0,16.0],[14,"Trusty Scrubba",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDQ3/legas-spirit_64x64.png",
+      "silkc": "BLUE, YELLOW HOOPS AND ARMBANDS, HOOPED CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/warwick/race-3-17225930"
+     },
+     {
+      "no": 4,
+      "time": "2:29pm",
+      "horse": "8. Prince Phoenix",
       "price": "$2.90",
       "gd": 7.34,
       "pace": "mid",
@@ -109,2386 +488,1638 @@
       "flags": [],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (34% edge score): came in $3.30→$2.90, bad luck last start, finishing speed #2, form points 8/12. TOP: 70/30 price-weighted blend (27%). Model 27% (rank 1), Sportsbet 27%. Strongest inputs: opening market 10.0/10, barrier 8.5/10. Last starts 2-2-7-5-2 (latest first); 0 wins from 8 starts, 0 from 3 on Good. Price $2.90 pulled 7:52 AEST (Sportsbet).",
+      "why": "EDGE TOP (24% edge score): drifted $2.60→$2.90. TOP: 70/30 price-weighted blend (28%). Model 27% (rank 1), Sportsbet 26%. Strongest inputs: opening market 10.0/10, prizemoney 8.1/10. Last starts 4-5-5-2-5 (latest first); 0 wins from 8 starts, 0 from 5 on Good. Price $2.90 pulled 5:24 AEST (Sportsbet).",
       "gem": {
-       "horse": "7. Seven Day Rebels",
-       "price": "$5.00 / pl $1.80",
-       "why": "GEM (WIN) 💎 5/12 points: placed top 3 in 2 of last 3 (+1); placed 2/3 at this distance (+1); early speed rank 2 — settles top 4 on the map (+1); fit: 2U (+1); bad luck last start (\"Bumped with Magica on jumping\") (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.80 fixed (Sportsbet 7:52 AEST). Old-rule shadow: no runner with 2+ signals.",
-       "fc": 5,
+       "horse": "16. Ellofaby",
+       "price": "$6.50 / pl $2.20",
+       "why": "GEM (WIN) 💎 9/12 points: placed top 3 in 4 of last 5 (+2); placed 2/4 at this distance (+1); finishing speed AFS rank 1 (+2); early speed rank 2 — settles top 4 on the map (+1); 2.5kg weight drop since last start (+1); fit: last run 13d ago (+1); bad luck last start (\"Held up for clear running approaching the 400m. Experienced\") (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.20 fixed (Sportsbet 5:24 AEST). Old-rule shadow: no runner with 2+ signals. ⚠️ EMERGENCY: only runs if a horse ahead of it is scratched.",
+       "fc": 9,
        "bet": "W",
-       "jk": "Zac Spain",
-       "bar": 11,
-       "ff": "25x2",
+       "jk": "Bobby El-Issa",
+       "bar": 5,
+       "ff": "622234",
        "fl": [
-        4.6,
-        5.0,
-        "7:52"
+        5.5,
+        6.5,
+        "5:24"
        ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzc3/seven-day-rebels_64x64.png",
-       "silkc": "LIME AND ROYAL BLUE CHECKS, LIME SLEEVES AND CAP",
-       "res": "L"
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDQ4/ellofaby_64x64.png",
+       "silkc": "YELLOW AND ORANGE QUARTERS, YELLOW SLEEVES AND CAP"
       },
-      "pl": 1.33,
-      "jk": "Alana Kelly",
-      "bar": 1,
-      "ff": "257x22",
+      "pl": 1.4,
+      "jk": "Yvette Lewis",
+      "bar": 8,
+      "ff": "525x54",
       "fl": [
-       3.3,
+       2.6,
        2.9,
-       "7:52"
+       "5:24"
       ],
-      "map": [[8,"Cracked It",17.2,17.6],[7,"Seven Day Rebels",16.5,16.5],[1,"A Little Reward",16.4,17.1],[11,"Orchid Sky",16.3,17.8],[9,"Rebel Storm",16.0,17.0],[12,"Roar Talent",15.4,17.9],[4,"Aurora Mink",14.0,17.0],[2,"Detective Gus",null,null],[3,"Rayyan",null,null],[5,"Larkfield",null,null],[6,"Metallurgy",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/terang/race-2-17196949",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzc3/orchid-sky_64x64.png",
-      "silkc": "ROYAL BLUE, LIME VEE YOKE, DIAMOND CHECK SLEEVES AND DIAMOND CAP",
-      "out": {
-       "st": "Final",
-       "t": "1:03pm",
-       "pl": [
-        [
-         1,
-         11,
-         "Orchid Sky",
-         2.5,
-         1.28
-        ],
-        [
-         2,
-         2,
-         "Detective Gus",
-         null,
-         2.2
-        ],
-        [
-         3,
-         3,
-         "Rayyan",
-         null,
-         3.8
-        ],
-        [
-         4,
-         12,
-         "Roar Talent",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "W"
-     },
-     {
-      "no": 3,
-      "time": "1:30pm",
-      "horse": "17. Media Darling",
-      "price": "$1.90",
-      "gd": 7.24,
-      "pace": "mid",
-      "fc": 0,
-      "flags": [
-       "🟢 FIRMED $2.05→$1.90"
-      ],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (35% edge score): came in $3.90→$2.05, bad luck last start. TOP: 70/30 price-weighted blend (35%). Model 25% (rank 1), Sportsbet 38%. Strongest inputs: opening market 9.8/10, barrier 8.5/10. Last starts 3 (latest first); 0 wins from 1 starts, unraced on Good. Price $2.05 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $2.05 → $1.90 (firmed).",
-      "gem": {
-       "horse": "14. Victimised",
-       "price": "$9.00 / pl $2.05",
-       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 3 of last 5 (+2); placed 2/2 at this distance (+1); finishing speed AFS rank 1 (+2); early speed rank 1 — settles top 4 on the map (+1); fit: last run 8d ago (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.95 fixed (Sportsbet 7:52 AEST). Old-rule shadow: no runner with 2+ signals. Price update 13:02: win $8.00 → $9.00 (drifted).",
-       "fc": 7,
-       "bet": "W",
-       "jk": "Jack Hill",
-       "bar": 4,
-       "ff": "8x3352",
-       "fl": [
-        3.8,
-        9.0,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzc4/victimised_64x64.png",
-       "silkc": "BLUE AND GOLD HOOPS",
-       "res": "P"
-      },
-      "pl": 1.13,
-      "jk": "Billy Egan",
-      "bar": 1,
-      "ff": "3",
-      "fl": [
-       3.9,
-       1.9,
-       "13:02"
-      ],
-      "map": [[14,"Victimised",16.2,17.6],[5,"Yahweh Rapha",15.8,15.4],[8,"East Indies",15.6,17.6],[3,"Magnusaurus Rex",15.3,17.5],[4,"Shouldacouldawooda",null,null],[6,"Bossy Babe",null,null],[7,"Doubt Defied",null,null],[9,"Jenni's Lady",null,null],[11,"Lunar Enigma",null,null],[13,"Vaguely Discreet",null,null],[17,"Media Darling",null,null,"em"]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/terang/race-3-17197055",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzc4/media-darling_64x64.png",
-      "silkc": "TANGERINE, WHITE STARS, STRIPED SLEEVES",
-      "out": {
-       "st": "Final",
-       "t": "1:33pm",
-       "pl": [
-        [
-         1,
-         17,
-         "Media Darling",
-         1.7,
-         1.1
-        ],
-        [
-         2,
-         6,
-         "Bossy Babe",
-         null,
-         5
-        ],
-        [
-         3,
-         14,
-         "Victimised",
-         null,
-         2.6
-        ],
-        [
-         4,
-         13,
-         "Vaguely Discreet",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "W"
-     },
-     {
-      "no": 4,
-      "time": "2:00pm",
-      "horse": "10. Crafty Queen",
-      "price": "$4.40",
-      "gd": 6.73,
-      "pace": "mid",
-      "fc": 0,
-      "flags": [
-       "🔴 DRIFTED $3.90→$4.40"
-      ],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (22% edge score): came in $7.00→$3.90, bad luck last start, finishing speed #1. TOP: 70/30 price-weighted blend (19%). Model 15% (rank 2), Sportsbet 20%. Strongest inputs: finishing speed 9.0/10, prizemoney 8.5/10. Last starts 6-3-3-2-6 (latest first); 0 wins from 9 starts, 0 from 1 on Good. Price $3.90 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $3.90 → $4.40 (drifted).",
-      "gem": {
-       "horse": "13. Balgownie Miss",
-       "price": "$8.00 / pl $2.50",
-       "why": "GEM (WIN) 💎 5/12 points: finishing speed AFS rank 3 (+2); class drop (last start $42k race) (+1); fit: 3U (+1); bad luck last start (\"Raced keenly in the early stages. Raced in restricted room i\") (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.70 fixed (Sportsbet 7:52 AEST). Old-rule shadow: no runner with 2+ signals. Price update 13:02: win $8.50 → $8.00 (firmed).",
-       "fc": 5,
-       "bet": "W",
-       "jk": "Melissa Julius",
-       "bar": 3,
-       "ff": "0x44",
-       "fl": [
-        20.0,
-        8.0,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzc5/balgownie-miss_64x64.png",
-       "silkc": "PURPLE, YELLOW CROSS AND AMAZING GRACE LOGO",
-       "res": "P"
-      },
-      "pl": 1.8,
-      "jk": "Jack Hill",
-      "bar": 12,
-      "ff": "6233x6",
-      "fl": [
-       7.0,
-       4.4,
-       "13:02"
-      ],
-      "map": [[4,"Presno",16.9,16.5],[2,"Don't Say No Mikki",16.4,17.2],[3,"Master Fox",16.3,15.7],[11,"Just Curious",16.3,16.7],[10,"Crafty Queen",16.1,17.2],[7,"Alabama Flame",16.0,15.0],[1,"Challenging",15.9,16.7],[5,"Tear Apart",15.9,15.6],[8,"Chancellor",15.3,16.5],[14,"Runaway Rose",15.2,17.0],[13,"Balgownie Miss",15.0,17.0],[15,"Istvan",15.0,17.0,"em"],[9,"Slivi Heaven",null,null],[16,"Take Cover",null,null,"em"]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/terang/race-4-17196951",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzc5/crafty-queen_64x64.png",
-      "silkc": "BLACK, WHITE MALTESE CROSS, WHITE CAP",
-      "out": {
-       "st": "Final",
-       "t": "2:00pm",
-       "pl": [
-        [
-         1,
-         2,
-         "Don't Say No Mikki",
-         10,
-         3.3
-        ],
-        [
-         2,
-         13,
-         "Balgownie Miss",
-         null,
-         2.2
-        ],
-        [
-         3,
-         8,
-         "Chancellor",
-         null,
-         3.1
-        ],
-        [
-         4,
-         10,
-         "Crafty Queen",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "L"
+      "map": [[16,"Ellofaby",16.4,17.9,"em"],[8,"Prince Phoenix",16.1,16.8],[3,"Johnny Sparkle",16.0,16.0],[12,"Last Of The Magic",16.0,17.0],[6,"Cheekosway",15.7,17.5],[9,"Gunna Wannabe",15.6,15.5],[10,"Pure Audacity",15.4,16.6],[13,"Rusty Bolt",14.8,14.4],[2,"Godt Played",null,null],[4,"Ace Haz",null,null],[7,"Magic Graffiti",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDQ4/prince-phoenix_64x64.png",
+      "silkc": "PINK AND WHITE QUARTERS, PINK SLEEVES, LIME GREEN CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/warwick/race-4-17225936"
      },
      {
       "no": 5,
-      "time": "2:30pm",
-      "horse": "8. Two To Tango",
-      "price": "$2.45",
-      "gd": 7.22,
-      "pace": "back",
-      "fc": 1,
-      "flags": [
-       "🟢 FIRMED $2.60→$2.45"
-      ],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (31% edge score): came in $3.90→$2.60, bad luck last start, finishing speed #1. TOP: 70/30 price-weighted blend (29%). Model 24% (rank 2), Sportsbet 30%. Strongest inputs: trainer-jockey 10.0/10, opening market 10.0/10. Last starts 3-4-4-7-0 (latest first); 1 win from 10 starts, 0 from 5 on Good. Price $2.60 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $2.60 → $2.45 (firmed).",
+      "time": "3:04pm",
+      "horse": "3. Airswing",
+      "price": "$8.50",
+      "gd": 6.63,
+      "pace": "on",
+      "fc": 2,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (15% edge score): came in $10.00→$8.50, bad luck last start, finishing speed #3, form points 9/12. Plain 70/30 blend pick would be 11. Snugg $5.00 (shadow). TOP: 70/30 price-weighted blend (10%). Model 13% (rank 3), Sportsbet 9%. Strongest inputs: going record 9.1/10, early speed 9.0/10. Last starts 2-3-6-1-6 (latest first); 4 wins from 24 starts, 3 from 11 on Good. Model/market edge 1.37, so it carries the 🧠 EDGE tag. Price $8.50 pulled 5:25 AEST (Sportsbet).",
       "gem": {
-       "horse": "3. French Reign",
-       "price": "$8.00 / pl $2.38",
-       "why": "GEM (WIN) 💎 9/12 points: placed top 3 in 3 of last 5 (+2); placed 1/2 at this distance (+1); early speed rank 1 — settles top 4 on the map (+1); fit: last run 21d ago (+1); bad luck last start (\"Raced keenly in the early and middle stages. Inconvenienced\") (+1); trainer-jockey strike 22% (18 rides) (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.50 fixed (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 2. French Navy $5.50 (Soft/Heavy winner, beaten <=2L last start, won in last 3, distance winner). Price update 13:02: win $8.50 → $8.00 (firmed).",
-       "fc": 9,
+       "horse": "12. Quality Miss",
+       "price": "$6.00 / pl $2.20",
+       "why": "GEM (WIN) 💎 10/12 points: placed top 3 in 4 of last 5 (+2); placed 4/7 at this distance (+1); finishing speed AFS rank 3 (+2); early speed rank 1 — settles top 4 on the map (+1); class drop (last start $38k race) (+1); fit: last run 22d ago (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.20 fixed (Sportsbet 5:25 AEST). Old-rule shadow (no stake): 12. Quality Miss $6.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3, course winner, distance winner).",
+       "fc": 10,
        "bet": "W",
-       "jk": "Shayleigh Ingelse",
-       "bar": 7,
-       "ff": "30x119",
+       "jk": "-",
+       "bar": 8,
+       "ff": "281212",
        "fl": [
-        11.0,
-        8.0,
-        "13:02"
+        6.0,
+        6.0,
+        "5:25"
        ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzgw/french-reign_64x64.png",
-       "silkc": "TURQUOISE, PINK BAND, PALE BLUE SLEEVES, WHITE CAP",
-       "res": "L"
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDQ5/quality-miss_64x64.png",
+       "silkc": "PINK, BROWN CHECKS, WHITE SLEEVES, CHECKED CAP, WHITE POM POM"
       },
-      "pl": 1.3,
-      "jk": "Nadia Daniels (a1.5)",
-      "bar": 4,
-      "ff": "0x7443",
+      "pl": 2.7,
+      "jk": "Isabel Jessop (a1.5)",
+      "bar": 6,
+      "ff": "861632",
       "fl": [
-       3.9,
-       2.45,
-       "13:02"
+       10.0,
+       8.5,
+       "5:25"
       ],
-      "map": [[3,"French Reign",16.7,17.2],[1,"Tempt The Gods",16.5,17.3],[2,"French Navy",16.5,17.2],[5,"Williamstown",16.3,16.6],[10,"Tauri",16.0,17.2],[11,"Belgian Chocolate",16.0,16.9],[13,"Queen Of The Surf",16.0,17.4,"em"],[8,"Two To Tango",15.9,18.0],[6,"Hard Liner",15.8,17.1],[7,"Hey Jessie",15.6,17.4]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/terang/race-5-17197056",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzgw/two-to-tango_64x64.png",
-      "silkc": "WHITE, GREEN AND ROYAL BLUE HORSE HEAD AND STRIPED SLEEVES, QUARTERED CAP",
-      "out": {
-       "st": "Final",
-       "t": "2:30pm",
-       "pl": [
-        [
-         1,
-         6,
-         "Hard Liner",
-         10,
-         2.8
-        ],
-        [
-         2,
-         1,
-         "Tempt The Gods",
-         null,
-         2.6
-        ],
-        [
-         3,
-         8,
-         "Two To Tango",
-         null,
-         1.35
-        ],
-        [
-         4,
-         13,
-         "Queen Of The Surf",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "P"
+      "map": [[3,"Airswing",16.0,17.0],[5,"Great Aspirations",16.0,15.0],[7,"Well Held",16.0,16.0],[1,"Shape Of Water",15.9,16.7],[9,"Taradale",15.9,16.8],[6,"Michifuku",15.6,16.8],[10,"Chance De Lune",15.6,17.1],[11,"Snugg",15.3,16.7],[8,"Ambassadors",15.0,16.0],[13,"Venturous",15.0,17.0],[2,"Mr Fabulous",14.6,17.2],[4,"Wittelsbach",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDQ5/airswing_64x64.png",
+      "silkc": "RED, BLACK STARS, BLACK SLEEVES WITH RED STARS, RED CAP WITH BLACK STARS",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/warwick/race-5-17225931"
      },
      {
       "no": 6,
-      "time": "3:00pm",
-      "horse": "10. Skydream",
+      "time": "3:42pm",
+      "horse": "5. Laurels",
       "price": "$2.80",
-      "gd": 6.64,
+      "gd": 7.76,
       "pace": "on",
-      "fc": 1,
+      "fc": 3,
       "flags": [],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (23% edge score): came in $4.60→$2.70, finishing speed #3. TOP: 70/30 price-weighted blend (24%). Model 13% (rank 3), Sportsbet 29%. Strongest inputs: early speed 8.5/10, finishing speed 8.1/10. Last starts 5-4-1-6-2 (latest first); 1 win from 11 starts, 1 from 8 on Good. Price $2.70 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $2.70 → $2.80 (steady).",
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (33% edge score): bad luck last start. TOP: 70/30 price-weighted blend (32%). Model 35% (rank 1), Sportsbet 28%. Strongest inputs: distance record 10.0/10, opening market 10.0/10. Last starts 5-1 (latest first); 1 win from 2 starts, 0 from 1 on Good. Model/market edge 1.25, so it carries the 🧠 EDGE tag. Price $2.80 pulled 5:25 AEST (Sportsbet).",
       "gem": {
-       "horse": "6. Girt By Sea",
-       "price": "$4.20 / pl $1.67",
-       "why": "GEM (WIN) 💎 9/12 points: placed top 3 in 3 of last 3 (+2); placed 2/2 at this distance (+1); finishing speed AFS rank 3 (+2); class drop (last start $35k race) (+1); bad luck last start (\"Raced wide without cover during the early stages before prog\") (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.70 fixed (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 6. Girt By Sea $4.40 (beaten <=2L last start, won in last 3, distance winner). Price update 13:02: win $4.40 → $4.20 (steady).",
+       "horse": "9. Aeropower",
+       "price": "$13.00 / pl $3.50",
+       "why": "GEM (WIN) 💎 9/12 points: placed top 3 in 3 of last 5 (+2); placed 1/2 at this distance (+1); finishing speed AFS rank 3 (+2); early speed rank 4 — settles top 4 on the map (+1); fit: 2U (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $3.50 fixed (Sportsbet 5:25 AEST). Old-rule shadow (no stake): 1. Sweet Hesitation $5.00 (Soft/Heavy winner, beaten <=2L last start, course winner, distance winner).",
        "fc": 9,
        "bet": "W",
-       "jk": "Nadia Daniels (a1.5)",
-       "bar": 10,
-       "ff": "212",
+       "jk": "Nozi Tomizawa",
+       "bar": 11,
+       "ff": "4215x2",
        "fl": [
-        2.9,
-        4.2,
-        "13:02"
+        14.0,
+        13.0,
+        "5:25"
        ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzcz/girt-by-sea_64x64.png",
-       "silkc": "AQUA, PALE BLUE DIAMONDS AND DIAMOND ARMBANDS",
-       "res": "L"
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDUw/aeropower_64x64.png",
+       "silkc": "WHITE, PURPLE SASH AND QUARTERED CAP"
       },
-      "pl": 1.4,
-      "jk": "Dean Yendall",
-      "bar": 8,
-      "ff": "x26145",
+      "pl": 1.33,
+      "jk": "Leslie Tilley",
+      "bar": 4,
+      "ff": "1x5",
       "fl": [
-       4.6,
        2.8,
-       "13:02"
+       2.8,
+       "5:25"
       ],
-      "map": [[2,"Diamond War",16.8,17.3],[10,"Skydream",16.7,17.4],[9,"Billie Bronx",16.6,16.5],[5,"Surfy Pete",16.1,17.7],[17,"She's Stargazing",16.1,17.0,"em"],[1,"Accuser",16.0,15.0],[4,"Romuald",16.0,17.0],[13,"High Altitude",16.0,17.2],[3,"Cashemcowboy",15.9,16.6],[14,"Tarshin",15.8,17.7],[15,"Spanish Snitzel",15.8,16.9,"em"],[6,"Girt By Sea",15.7,17.4],[8,"Winning Toast",15.4,16.5],[7,"Dobkins",15.1,16.9]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/terang/race-6-17197114",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzcz/skydream_64x64.png",
-      "silkc": "WHITE, GREEN HOOPS, GREY EPAULETTES, GREY AND GREEN HOOPED CAP",
-      "out": {
-       "st": "Final",
-       "t": "3:02pm",
-       "pl": [
-        [
-         1,
-         10,
-         "Skydream",
-         2.5,
-         1.35
-        ],
-        [
-         2,
-         9,
-         "Billie Bronx",
-         null,
-         6.5
-        ],
-        [
-         3,
-         4,
-         "Romuald",
-         null,
-         2.15
-        ],
-        [
-         4,
-         3,
-         "Cashemcowboy",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "W"
+      "map": [[5,"Laurels",18.0,18.0],[2,"Betterindanude",16.8,18.0],[10,"Crypto Miss",16.8,17.4],[9,"Aeropower",16.2,18.3],[3,"Toyger",16.0,18.0],[13,"Gunna Reign",16.0,17.3,"em"],[12,"King Of Geraldine",15.5,18.0],[7,"Command Approved",15.4,18.4],[1,"Sweet Hesitation",15.3,18.5],[4,"Just Plain Nuts",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDUw/laurels_64x64.png",
+      "silkc": "BLACK, WHITE CHECKS, PINK SLEEVES AND CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/warwick/race-6-17225932"
      },
      {
       "no": 7,
-      "time": "3:30pm",
-      "horse": "6. Tennessee Song",
-      "price": "$2.90",
-      "gd": 6.73,
+      "time": "4:17pm",
+      "horse": "12. Mishani Senorita",
+      "price": "$4.20",
+      "gd": 6.86,
       "pace": "on",
       "fc": 2,
       "flags": [],
       "value": false,
       "stake": false,
-      "why": "EDGE TOP (21% edge score): came in $3.50→$2.90. TOP: 70/30 price-weighted blend (23%). Model 15% (rank 3), Sportsbet 27%. Strongest inputs: opening market 10.0/10, going record 9.8/10. Last starts 7-3-6-4-6 (latest first); 2 wins from 10 starts, 1 from 2 on Good. Price $2.90 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $2.90 → $2.90 (steady).",
+      "why": "EDGE TOP (21% edge score): came in $6.50→$4.20, finishing speed #2, form points 9/12. Plain 70/30 blend pick would be 11. Scarlett Moda $3.60 (shadow). TOP: 70/30 price-weighted blend (19%). Model 17% (rank 3), Sportsbet 19%. Strongest inputs: early speed 8.2/10, finishing speed 8.2/10. Last starts 3-2-1-9-3 (latest first); 1 win from 18 starts, 0 from 9 on Good. Price $4.20 pulled 5:25 AEST (Sportsbet).",
       "gem": {
-       "horse": "7. Bee Admired",
-       "price": "$6.50 / pl $2.05",
-       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 2 of last 5 (+1); early speed rank 2 — settles top 4 on the map (+1); class drop (last start $27k race) (+1); bad luck last start (\"Bumped at the start and tightened shortly afterward between\") (+1); trainer-jockey strike 33% (6 rides) (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.38 fixed (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 11. Perfectly Fine $5.00 (Soft/Heavy winner, won in last 3, distance winner). Price update 13:02: win $8.00 → $6.50 (firmed).",
-       "fc": 7,
+       "horse": "8. Rowdash",
+       "price": "$9.50 / pl $2.75",
+       "why": "GEM (WIN) 💎 9/12 points: placed top 3 in 3 of last 5 (+2); finishing speed AFS rank 1 (+2); early speed rank 3 — settles top 4 on the map (+1); 2.0kg weight drop since last start (+1); fit: last run 12d ago (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.75 fixed (Sportsbet 5:25 AEST). Old-rule shadow (no stake): 8. Rowdash $9.50 (Soft/Heavy winner, won in last 3, distance winner).",
+       "fc": 9,
        "bet": "W",
-       "jk": "Valentin Le Boeuf",
-       "bar": 6,
-       "ff": "55x218",
+       "jk": "Frederick Larson",
+       "bar": 1,
+       "ff": "071163",
        "fl": [
-        12.0,
-        6.5,
-        "13:02"
+        11.0,
+        9.5,
+        "5:25"
        ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzc0/bee-admired_64x64.png",
-       "silkc": "DARK SEA BLUE AND PINK STRIPES, DARK SEA BLUE SLEEVES, STRIPED CAP",
-       "res": "L"
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDUx/rowdash_64x64.png",
+       "silkc": "BLUE, WHITE VEE AND SLEEVES, BLUE ARMBANDS, WHITE CAP"
       },
-      "pl": 1.33,
-      "jk": "Billy Egan",
-      "bar": 4,
-      "ff": "646x37",
+      "pl": 1.62,
+      "jk": "Olivia Kendal",
+      "bar": 5,
+      "ff": "339123",
       "fl": [
-       3.5,
-       2.9,
-       "13:02"
+       6.5,
+       4.2,
+       "5:25"
       ],
-      "map": [[13,"Frosty Night",17.1,17.3],[7,"Bee Admired",17.0,17.7],[6,"Tennessee Song",16.6,17.4],[9,"Racey Casey",16.3,17.9],[11,"Perfectly Fine",16.1,16.6],[1,"Flying Capital",16.0,17.1],[4,"Nostro Roccia",16.0,18.0],[2,"Hiney's Bar",15.5,17.7],[3,"Justa Cowboy",null,null],[12,"Heidi Dancer",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/terang/race-7-17197053",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzc0/tennessee-song_64x64.png",
-      "silkc": "NAVY, RED CHEVRON SLEEVES, STRIPED CAP, RED POM POM",
-      "out": {
-       "st": "Final",
-       "t": "3:31pm",
-       "pl": [
-        [
-         1,
-         12,
-         "Heidi Dancer",
-         8.5,
-         2.45
-        ],
-        [
-         2,
-         9,
-         "Racey Casey",
-         null,
-         1.7
-        ],
-        [
-         3,
-         13,
-         "Frosty Night",
-         null,
-         4.4
-        ],
-        [
-         4,
-         7,
-         "Bee Admired",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "L"
+      "map": [[11,"Scarlett Moda",17.6,17.6],[12,"Mishani Senorita",16.9,17.7],[8,"Rowdash",16.8,18.5],[2,"Lucky Man",16.7,17.4],[6,"Brave Horatius",16.6,17.4],[9,"Tuesday",16.6,16.6],[1,"Points For Effort",16.5,17.1],[13,"Split The Cash",16.1,15.9]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDUx/mishani-senorita_64x64.png",
+      "silkc": "SKY BLUE, WHITE SLEEVES AND CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/warwick/race-7-17225933"
      },
      {
       "no": 8,
-      "time": "4:00pm",
-      "horse": "4. Maya's Ace",
-      "price": "$4.60",
-      "gd": 7.88,
-      "pace": "back",
-      "fc": 2,
-      "flags": [
-       "🟢 FIRMED $6.00→$4.60"
-      ],
-      "value": true,
-      "stake": true,
-      "why": "EDGE TOP (26% edge score): drifted $3.80→$6.00, finishing speed #2, form points 9/12. TOP: 70/30 price-weighted blend (21%). Model 38% (rank 1), Sportsbet 13%. Strongest inputs: trainer-jockey 10.0/10, going record 10.0/10. Last starts 1-3-4-2-4 (latest first); 2 wins from 8 starts, 2 from 5 on Good. Model/market edge 2.91, so it carries the 🧠 EDGE tag. Price $6.00 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $6.00 → $4.60 (firmed).",
-      "gem": {
-       "horse": "10. Real Heir",
-       "price": "$10.00 / pl $3.00",
-       "why": "GEM (WIN) 💎 9/12 points: placed top 3 in 3 of last 5 (+2); placed 4/6 at this distance (+1); finishing speed AFS rank 4 (+1); early speed rank 1 — settles top 4 on the map (+1); fit: last run 21d ago (+1); trainer-jockey strike 21% (24 rides) (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $3.00 fixed (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 10. Real Heir $10.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3, distance winner).",
-       "fc": 9,
-       "bet": "W",
-       "jk": "Neil Farley",
-       "bar": 8,
-       "ff": "7x2102",
-       "fl": [
-        7.5,
-        10.0,
-        "7:52"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzc1/real-heir_64x64.png",
-       "silkc": "WHITE, BLUE STARS AND CAP",
-       "res": "L"
-      },
-      "pl": 1.91,
-      "jk": "Nadia Daniels (a1.5)",
-      "bar": 4,
-      "ff": "4243x1",
-      "fl": [
-       3.8,
-       4.6,
-       "13:02"
-      ],
-      "map": [[10,"Real Heir",17.1,18.2],[2,"Twister",16.9,16.4],[5,"Gaylord",16.9,17.9],[7,"Meisho",16.7,17.2],[14,"Starseatic",16.6,17.1],[9,"Makarim",16.5,18.1],[11,"The Kill Club",16.5,16.8],[3,"Close To Midnight",16.2,18.1],[8,"Strong Box",16.0,18.3],[16,"Crackle 'n' Burn",16.0,17.0,"em"],[15,"Pentonville Road",15.9,17.4,"em"],[4,"Maya's Ace",15.7,18.5],[13,"Gisella",15.0,19.0],[1,"Tommyess",14.0,16.0]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/terang/race-8-17197054",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzc1/maya-s-ace_64x64.png",
-      "silkc": "WHITE, AQUA DIAMOND BAND AND AQUA EPAULETTES, AQUA AND YELLOW BANDS AND ARMBANDS, WHITE CAP",
-      "out": {
-       "st": "Final",
-       "t": "4:02pm",
-       "pl": [
-        [
-         1,
-         4,
-         "Maya's Ace",
-         5.5,
-         2.15
-        ],
-        [
-         2,
-         11,
-         "The Kill Club",
-         null,
-         3.2
-        ],
-        [
-         3,
-         2,
-         "Twister",
-         null,
-         5
-        ],
-        [
-         4,
-         3,
-         "Close To Midnight",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "W"
-     }
-    ],
-    "multi": {
-     "legs": [
-      {
-       "no": 2,
-       "horse": "11. Orchid Sky",
-       "price": "$2.90"
-      },
-      {
-       "no": 3,
-       "horse": "17. Media Darling",
-       "price": "$1.90"
-      },
-      {
-       "no": 5,
-       "horse": "8. Two To Tango",
-       "price": "$2.45"
-      }
-     ],
-     "odds": "$13.50"
-    }
-   },
-   {
-    "id": "sco",
-    "track": "Scone",
-    "condition": "Good 4 (Sportsbet live race-day rating 7:52 AEST)",
-    "rail": "not fetched",
-    "direction": "clockwise",
-    "sigMax": 5,
-    "races": [
-     {
-      "no": 1,
-      "time": "12:50pm",
-      "horse": "6. Pepperina",
-      "price": "$3.90",
-      "gd": 7.31,
-      "pace": "mid",
-      "fc": 1,
-      "flags": [],
-      "value": true,
-      "stake": true,
-      "why": "EDGE TOP (26% edge score): bad luck last start, finishing speed #2. TOP: 70/30 price-weighted blend (22%). Model 26% (rank 1), Sportsbet 20%. Strongest inputs: opening market 10.0/10, finishing speed 8.2/10. Last starts 3-0-8-3-6 (latest first); 1 win from 10 starts, 1 from 7 on Good. Model/market edge 1.30, so it carries the 🧠 EDGE tag. Price $3.90 pulled 7:52 AEST (Sportsbet).",
-      "gem": {
-       "horse": "5. In Iso",
-       "price": "$31.00 / pl $7.25",
-       "why": "GEM (WIN) 💎 5/12 points: finishing speed AFS rank 1 (+2); early speed rank 2 — settles top 4 on the map (+1); 2.0kg weight drop since last start (+1); fit: last run 18d ago (+1). NO BET: $31.00 is outside the $4–$21 win band. 3 places paid. Place $7.25 fixed (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 9. Corpsman $14.00 (Soft/Heavy winner, course winner).",
-       "fc": 5,
-       "bet": "-",
-       "jk": "Jack Baker (a1.5)",
-       "bar": 7,
-       "ff": "775778",
-       "fl": [
-        23.0,
-        31.0,
-        "7:52"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzU2/in-iso_64x64.png",
-       "silkc": "LILAC, BLACK AND WHITE CHECKED BAND, CHECKED ARMBANDS AND CHECKED CAP",
-       "res": "L"
-      },
-      "pl": 1.57,
-      "jk": "Braith Nock",
-      "bar": 3,
-      "ff": "x63803",
-      "fl": [
-       3.7,
-       3.9,
-       "7:52"
-      ],
-      "map": [[3,"Coella",16.1,17.1],[1,"Mellencamp",15.8,17.6],[5,"In Iso",15.8,17.7],[6,"Pepperina",15.7,17.6],[9,"Corpsman",15.7,17.6],[4,"Pappiana",15.6,17.3],[7,"Frenchburg",15.6,17.2],[8,"Sigsaly",15.3,17.0],[2,"Rufus Winright",15.0,17.0]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/scone/race-1-17196725",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzU2/pepperina_64x64.png",
-      "silkc": "GREY, BLACK DIAMONDS, YELLOW SLEEVES AND CAP",
-      "out": {
-       "st": "Final",
-       "t": "12:52pm",
-       "pl": [
-        [
-         1,
-         7,
-         "Frenchburg",
-         6,
-         2
-        ],
-        [
-         2,
-         1,
-         "Mellencamp",
-         null,
-         2.1
-        ],
-        [
-         3,
-         4,
-         "Pappiana",
-         null,
-         2.45
-        ],
-        [
-         4,
-         3,
-         "Coella",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "L"
-     },
-     {
-      "no": 2,
-      "time": "1:25pm",
-      "horse": "4. Flaunter",
-      "price": "$4.40",
-      "gd": 7.78,
-      "pace": "on",
-      "fc": 0,
-      "flags": [
-       "🔴 DRIFTED $3.90→$4.40"
-      ],
-      "value": true,
-      "stake": true,
-      "why": "EDGE TOP (32% edge score): bad luck last start, finishing speed #3, form points 8/12. TOP: 70/30 price-weighted blend (26%). Model 36% (rank 1), Sportsbet 20%. Strongest inputs: trainer-jockey 10.0/10, opening market 10.0/10. Last starts 2-2-3-2-2 (latest first); 0 wins from 5 starts, 0 from 2 on Good. Model/market edge 1.79, so it carries the 🧠 EDGE tag. Price $3.90 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $3.90 → $4.40 (drifted).",
-      "gem": {
-       "horse": "9. Time For Speed",
-       "price": "$4.00 / pl $1.33",
-       "why": "GEM (WIN) 💎 5/12 points: finishing speed AFS rank 1 (+2); early speed rank 1 — settles top 4 on the map (+1); fit: 3U (+1); bad luck last start (\"Slow to begin. Shifted outside Oakfield Alabama approaching\") (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.57 fixed (Sportsbet 7:52 AEST). Old-rule shadow: no runner with 2+ signals. Price update 13:02: win $5.00 → $4.00 (firmed).",
-       "fc": 5,
-       "bet": "W",
-       "jk": "Lee Magorrian",
-       "bar": 6,
-       "ff": "3x84",
-       "fl": [
-        8.0,
-        4.0,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzU3/time-for-speed_64x64.png",
-       "silkc": "MAROON, WHITE BULLSEYE AND SLEEVES, QUARTERED CAP",
-       "res": "P"
-      },
-      "pl": 1.4,
-      "jk": "Mitchell Bell",
-      "bar": 7,
-      "ff": "22322x",
-      "fl": [
-       3.6,
-       4.4,
-       "13:02"
-      ],
-      "map": [[4,"Flaunter",16.2,17.0],[9,"Time For Speed",16.2,17.5],[11,"Bigbetterbest",16.0,17.1],[13,"Mr Packer",15.7,17.0],[1,"Albireo",null,null],[2,"Zecchini",null,null],[5,"Yasena",null,null],[6,"Zorko",null,null],[8,"Tassorts Pride",null,null],[10,"Kahina",null,null],[12,"Divine Harmony",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/scone/race-2-17196722",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzU3/flaunter_64x64.png",
-      "silkc": "BLACK, PINK HORSESHOES, QUARTERED CAP",
-      "out": {
-       "st": "Final",
-       "t": "1:26pm",
-       "pl": [
-        [
-         1,
-         8,
-         "Tassorts Pride",
-         9.5,
-         2.35
-        ],
-        [
-         2,
-         9,
-         "Time For Speed",
-         null,
-         1.55
-        ],
-        [
-         3,
-         6,
-         "Zorko",
-         null,
-         5
-        ],
-        [
-         4,
-         2,
-         "Zecchini",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "L"
-     },
-     {
-      "no": 3,
-      "time": "2:05pm",
-      "horse": "1. Crunch",
-      "price": "$1.50",
-      "gd": 7.07,
-      "pace": "on",
-      "fc": 1,
-      "flags": [
-       "🟢 FIRMED $2.00→$1.50"
-      ],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (30% edge score): bad luck last start. TOP: 70/30 price-weighted blend (34%). Model 21% (rank 1), Sportsbet 39%. Strongest inputs: opening market 10.0/10, prizemoney 9.0/10. Last starts 3-2-5-4 (latest first); 0 wins from 4 starts, unraced on Good. Price $2.00 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $2.00 → $1.50 (firmed).",
-      "gem": {
-       "horse": "14. Shasort",
-       "price": "$6.00 / pl $1.57",
-       "why": "GEM (WIN) 💎 4/12 points: finishing speed AFS rank 1 (+2); early speed rank 4 — settles top 4 on the map (+1); fit: last run 15d ago (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.57 fixed (Sportsbet 7:52 AEST). Old-rule shadow: no runner with 2+ signals. Price update 13:02: win $4.60 → $6.00 (drifted).",
-       "fc": 4,
-       "bet": "W",
-       "jk": "Heavelon Van Der Hoven",
-       "bar": 8,
-       "ff": "582",
-       "fl": [
-        4.8,
-        6.0,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzUx/shasort_64x64.png",
-       "silkc": "NAVY BLUE, GOLD AND WHITE CRESCENT, GOLD CAP",
-       "res": "P"
-      },
-      "pl": 1.05,
-      "jk": "Braith Nock",
-      "bar": 3,
-      "ff": "45x23",
-      "fl": [
-       1.9,
-       1.5,
-       "13:02"
-      ],
-      "map": [[3,"I Really Think So",17.0,16.0],[16,"Aerostern Bro",16.6,16.9,"em"],[10,"Extra Special",16.1,16.7],[1,"Crunch",16.0,16.0],[2,"The Yeti",16.0,16.0],[14,"Shasort",16.0,17.0],[7,"Reylegado",15.6,16.9],[15,"Oakfield Nevada",15.0,16.7,"em"],[4,"Saxon Empire",null,null],[5,"Jimmycrack'dcorn",null,null],[6,"Oakfield Alabama",null,null],[13,"Leppitsch",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/scone/race-3-17196738",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzUx/crunch_64x64.png",
-      "silkc": "ROYAL BLUE, LIGHT BLUE HALVES, HALVED SLEEVES, LIGHT BLUE CAP",
-      "out": {
-       "st": "Final",
-       "t": "2:06pm",
-       "pl": [
-        [
-         1,
-         1,
-         "Crunch",
-         1.7,
-         1.12
-        ],
-        [
-         2,
-         14,
-         "Shasort",
-         null,
-         1.95
-        ],
-        [
-         3,
-         3,
-         "I Really Think So",
-         null,
-         3
-        ],
-        [
-         4,
-         13,
-         "Leppitsch",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "W"
-     },
-     {
-      "no": 4,
-      "time": "2:40pm",
-      "horse": "3. Honniball Drive",
-      "price": "$1.60",
-      "gd": 7.96,
-      "pace": "on",
-      "fc": 1,
-      "flags": [
-       "🟢 FIRMED $1.75→$1.60"
-      ],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (50% edge score): came in $1.95→$1.75, bad luck last start, form points 9/12. TOP: 70/30 price-weighted blend (44%). Model 39% (rank 1), Sportsbet 44%. Strongest inputs: opening market 10.0/10, trainer-jockey 9.0/10. Last starts 1-2-4-6-3 (latest first); 1 win from 7 starts, 1 from 3 on Good. Price $1.75 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $1.75 → $1.60 (firmed).",
-      "gem": {
-       "horse": "2. Putinacall",
-       "price": "$4.20 / pl $1.33",
-       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 3 of last 5 (+2); finishing speed AFS rank 1 (+2); early speed rank 2 — settles top 4 on the map (+1); fit: last run 15d ago (+1); bad luck last start (\"Raced keenly in the early stages. Steadied near the 100m whe\") (+1). NO BET: $3.60 is outside the $4–$21 win band. 3 places paid. Place $1.30 fixed (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 6. Fortheo $27.00 (Soft/Heavy winner, won in last 3). Price update 13:02: win $3.60 → $4.20 (drifted).",
-       "fc": 7,
-       "bet": "-",
-       "jk": "Aaron Bullock",
-       "bar": 6,
-       "ff": "3x3246",
-       "fl": [
-        3.2,
-        4.2,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzUy/putinacall_64x64.png",
-       "silkc": "CERISE, BLACK DIAMONDS, CERISE CAP",
-       "res": "P"
-      },
-      "pl": 1.06,
-      "jk": "Mitchell Bell",
-      "bar": 4,
-      "ff": "3642x1",
-      "fl": [
-       1.95,
-       1.6,
-       "13:02"
-      ],
-      "map": [[3,"Honniball Drive",17.1,17.7],[2,"Putinacall",17.0,18.2],[1,"Perfect Force",16.9,18.0],[7,"Thirty Degrees",16.9,17.7],[9,"Zealands Princess",16.7,17.8],[11,"Maktabi",16.6,18.1],[4,"Twice Az Cool",16.4,17.6],[6,"Fortheo",16.0,17.0],[10,"Miss Dee Reign",16.0,17.0],[5,"Whittello Sun",15.9,18.0],[8,"Trois",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/scone/race-4-17196723",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzUy/honniball-drive_64x64.png",
-      "silkc": "BLACK, PINK HORSESHOES, QUARTERED CAP",
-      "out": {
-       "st": "Final",
-       "t": "2:41pm",
-       "pl": [
-        [
-         1,
-         3,
-         "Honniball Drive",
-         1.55,
-         1.07
-        ],
-        [
-         2,
-         2,
-         "Putinacall",
-         null,
-         1.35
-        ],
-        [
-         3,
-         11,
-         "Maktabi",
-         null,
-         9.5
-        ],
-        [
-         4,
-         10,
-         "Miss Dee Reign",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "W"
-     },
-     {
-      "no": 5,
-      "time": "3:20pm",
-      "horse": "11. Darling Mae",
-      "price": "$4.40",
-      "gd": 7.15,
-      "pace": "on",
-      "fc": 1,
-      "flags": [],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (24% edge score): came in $5.50→$4.20, bad luck last start, finishing speed #3. Plain 70/30 blend pick would be 13. Maryvale $3.70 (shadow). TOP: 70/30 price-weighted blend (21%). Model 23% (rank 3), Sportsbet 19%. Strongest inputs: trainer-jockey 9.0/10, opening market 8.4/10. Last starts 2 (latest first); 0 wins from 1 starts, unraced on Good. Price $4.20 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $4.20 → $4.40 (steady).",
-      "gem": {
-       "horse": "9. Astra Via",
-       "price": "$5.50 / pl $1.70",
-       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 2 of last 2 (+1); placed 2/2 at this distance (+1); finishing speed AFS rank 3 (+2); early speed rank 1 — settles top 4 on the map (+1); bad luck last start (\"Began awkwardly with its head up. Raced keenly in the early\") (+1); trainer-jockey strike 22% (130 rides) (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.70 fixed (Sportsbet 7:52 AEST). Old-rule shadow: no runner with 2+ signals. Price update 13:02: win $5.00 → $5.50 (drifted).",
-       "fc": 7,
-       "bet": "W",
-       "jk": "Mitchell Bell",
-       "bar": 4,
-       "ff": "33x",
-       "fl": [
-        6.5,
-        5.5,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzUz/astra-via_64x64.png",
-       "silkc": "BLACK, PINK HORSESHOES, QUARTERED CAP",
-       "res": "P"
-      },
-      "pl": 1.5,
-      "jk": "Mollie Fitzgerald",
-      "bar": 8,
-      "ff": "2",
-      "fl": [
-       5.5,
-       4.4,
-       "13:02"
-      ],
-      "map": [[9,"Astra Via",17.0,18.0],[4,"Apache Command",16.4,18.2],[11,"Darling Mae",16.0,18.0],[6,"Nordic Star",15.9,18.5],[1,"Alexios",15.0,18.0],[3,"Crimean General",null,null],[5,"Encipher Miss",null,null],[10,"Capital Lass",null,null],[12,"Invincible Beauty",null,null],[13,"Maryvale",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/scone/race-5-17196739",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzUz/darling-mae_64x64.png",
-      "silkc": "NAVY BLUE, GOLD, WHITE AND CERISE CRESCENT, CERISE CAP",
-      "out": {
-       "st": "Final",
-       "t": "3:21pm",
-       "pl": [
-        [
-         1,
-         3,
-         "Crimean General",
-         2.4,
-         1.25
-        ],
-        [
-         2,
-         13,
-         "Maryvale",
-         null,
-         1.8
-        ],
-        [
-         3,
-         9,
-         "Astra Via",
-         null,
-         1.85
-        ],
-        [
-         4,
-         11,
-         "Darling Mae",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "L"
-     },
-     {
-      "no": 6,
-      "time": "3:55pm",
-      "horse": "3. Dark Justice",
-      "price": "$3.10",
-      "gd": 6.92,
-      "pace": "mid",
-      "fc": 0,
-      "flags": [],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (24% edge score): came in $4.20→$3.10. TOP: 70/30 price-weighted blend (24%). Model 18% (rank 2), Sportsbet 25%. Strongest inputs: trainer-jockey 10.0/10, going record 9.8/10. Last starts 5-2-2-3-7 (latest first); 1 win from 7 starts, 1 from 2 on Good. Price $3.10 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $3.10 → $3.10 (steady).",
-      "gem": {
-       "horse": "2. All Too Sneaky",
-       "price": "$8.00 / pl $2.30",
-       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 3 of last 5 (+2); finishing speed AFS rank 5 (+1); early speed rank 1 — settles top 4 on the map (+1); trainer-jockey strike 33% (9 rides) (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.75 fixed (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 2. All Too Sneaky $10.00 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 13:02: win $10.00 → $8.00 (firmed).",
-       "fc": 7,
-       "bet": "W",
-       "jk": "Jack Baker (a1.5)",
-       "bar": 8,
-       "ff": "461931",
-       "fl": [
-        7.5,
-        8.0,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzU0/all-too-sneaky_64x64.png",
-       "silkc": "CERISE, SKY BLUE STAR, BLACK SLEEVES, CERISE ARMBANDS, BLACK CAP, SKY BLUE STARS",
-       "res": "L"
-      },
-      "pl": 1.4,
-      "jk": "Aaron Bullock",
-      "bar": 10,
-      "ff": "73225x",
-      "fl": [
-       4.2,
-       3.1,
-       "13:02"
-      ],
-      "map": [[2,"All Too Sneaky",16.8,17.4],[1,"Maid In Dubai",16.3,17.4],[5,"Mane Character",16.3,16.9],[13,"Sunday Bell",16.3,18.0],[3,"Dark Justice",16.1,16.6],[12,"Golden Cow",16.1,17.2],[6,"Mr Trackside",16.0,18.0],[7,"Devilish Sun",15.6,17.7],[4,"Rockbarton Spear",15.2,17.5],[10,"Souls Companion",15.2,17.1]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/scone/race-6-17196724",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzU0/dark-justice_64x64.png",
-      "silkc": "ROYAL BLUE, YELLOW LIGHTNING BOLT AND SLEEVES, ROYAL BLUE CAP",
-      "out": {
-       "st": "Final",
-       "t": "3:55pm",
-       "pl": [
-        [
-         1,
-         4,
-         "Rockbarton Spear",
-         3.5,
-         1.5
-        ],
-        [
-         2,
-         3,
-         "Dark Justice",
-         null,
-         1.4
-        ],
-        [
-         3,
-         5,
-         "Mane Character",
-         null,
-         1.8
-        ],
-        [
-         4,
-         7,
-         "Devilish Sun",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "P"
-     },
-     {
-      "no": 7,
-      "time": "4:30pm",
-      "horse": "8. Greyt Remlap",
-      "price": "$1.90",
-      "gd": 7.71,
-      "pace": "on",
-      "fc": 3,
-      "flags": [],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (43% edge score): came in $2.35→$1.85, finishing speed #3, form points 10/12. TOP: 70/30 price-weighted blend (40%). Model 34% (rank 1), Sportsbet 42%. Strongest inputs: distance record 10.0/10, opening market 10.0/10. Last starts 1-1-2-6 (latest first); 2 wins from 4 starts, 0 from 1 on Good. Price $1.85 pulled 7:53 AEST (Sportsbet). Price update 13:02: card $1.85 → $1.90 (steady).",
-      "gem": {
-       "horse": "9. Bonoyster",
-       "price": "$10.00 / pl $2.40",
-       "why": "GEM (WIN) 💎 9/12 points: placed top 3 in 4 of last 5 (+2); placed 4/7 at this track (+1); finishing speed AFS rank 1 (+2); early speed rank 2 — settles top 4 on the map (+1); 2.0kg weight drop since last start (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.25 fixed (Sportsbet 7:53 AEST). Old-rule shadow (no stake): 10. Del Lirenza $6.50 (Soft/Heavy winner, won in last 3, distance winner). Price update 13:02: win $9.00 → $10.00 (drifted).",
-       "fc": 9,
-       "bet": "W",
-       "jk": "Jake Pracey-Holmes",
-       "bar": 8,
-       "ff": "3x2251",
-       "fl": [
-        10.0,
-        10.0,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzU1/bonoyster_64x64.png",
-       "silkc": "RED, WHITE STAR, PALE BLUE SLEEVES AND QUARTERED CAP",
-       "res": "L"
-      },
-      "pl": 1.17,
-      "jk": "Mikayla Weir",
-      "bar": 2,
-      "ff": "6x21x1",
-      "fl": [
-       2.35,
-       1.9,
-       "13:02"
-      ],
-      "map": [[6,"Mr Cacciatore",17.4,18.1],[9,"Bonoyster",17.3,18.7],[2,"Giddy Girl",17.1,17.6],[8,"Greyt Remlap",17.1,18.1],[14,"Fake Fiction",17.0,17.4],[5,"Iknowyou",16.9,17.9],[1,"Vierville",16.8,18.6],[12,"Canamble",16.3,18.1],[10,"Del Lirenza",16.1,17.3],[3,"Antilocapra",null,null],[7,"Night Guard",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/scone/race-7-17196740",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzU1/greyt-remlap_64x64.png",
-      "silkc": "BLACK, YELLOW STRIPES, ARMBANDS AND CAP",
-      "out": {
-       "st": "Final",
-       "t": "4:33pm",
-       "pl": [
-        [
-         1,
-         8,
-         "Greyt Remlap",
-         1.7,
-         1.12
-        ],
-        [
-         2,
-         2,
-         "Giddy Girl",
-         null,
-         3.4
-        ],
-        [
-         3,
-         7,
-         "Night Guard",
-         null,
-         12
-        ],
-        [
-         4,
-         3,
-         "Antilocapra",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "W"
-     }
-    ],
-    "multi": {
-     "legs": [
-      {
-       "no": 2,
-       "horse": "4. Flaunter",
-       "price": "$4.40"
-      },
-      {
-       "no": 4,
-       "horse": "3. Honniball Drive",
-       "price": "$1.60"
-      },
-      {
-       "no": 7,
-       "horse": "8. Greyt Remlap",
-       "price": "$1.90"
-      }
-     ],
-     "odds": "$13.38"
-    }
-   },
-   {
-    "id": "kem",
-    "track": "Kempsey",
-    "condition": "Soft 6 (Sportsbet live race-day rating 7:52 AEST)",
-    "rail": "not fetched",
-    "direction": "clockwise",
-    "sigMax": 5,
-    "races": [
-     {
-      "no": 1,
-      "time": "1:10pm",
-      "horse": "4. Plume",
-      "price": "$3.00",
-      "gd": 6.79,
-      "pace": "mid",
-      "fc": 1,
-      "flags": [
-       "🟢 FIRMED $3.50→$3.00"
-      ],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (23% edge score): came in $4.40→$3.50, finishing speed #2. TOP: 70/30 price-weighted blend (21%). Model 16% (rank 4), Sportsbet 23%. Strongest inputs: opening market 9.6/10, trainer-jockey 8.0/10. Last starts 1-5-3-8-7 (latest first); 1 win from 10 starts, 0 from 6 on Soft. Price $3.50 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $3.50 → $3.00 (firmed).",
-      "gem": {
-       "horse": "5. Don't Tell Harry",
-       "price": "$7.00 / pl $3.00",
-       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 2 of last 5 (+1); finishing speed AFS rank 1 (+2); early speed rank 4 — settles top 4 on the map (+1); 5.5kg weight drop since last start (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 2 places paid (7-runner field). Place $3.10 fixed (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 5. Don't Tell Harry $7.00 (Soft/Heavy winner, won in last 3, distance winner). Price update 13:02: win $7.00 → $7.00 (steady).",
-       "fc": 7,
-       "bet": "W",
-       "jk": "Liberty Smyth (a2)",
-       "bar": 3,
-       "ff": "493501",
-       "fl": [
-        7.5,
-        7.0,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzcy/don-t-tell-harry_64x64.png",
-       "silkc": "BLACK, RED CHEVRONS, RED AND BLACK STARS SLEEVES AND CAP",
-       "res": "L"
-      },
-      "pl": 1.67,
-      "jk": "Daniel Smith",
-      "bar": 5,
-      "ff": "278351",
-      "fl": [
-       4.4,
-       3.0,
-       "13:02"
-      ],
-      "map": [[3,"Unalienable Right",16.8,17.2],[1,"Be Someone",16.5,16.8],[4,"Plume",16.4,17.5],[2,"Real Mccoy",16.1,17.4],[5,"Don't Tell Harry",16.1,17.6],[7,"Pongola",16.0,16.7],[6,"Sweet Enchantress",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/kempsey/race-1-17196755",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzcy/plume_64x64.png",
-      "silkc": "YELLOW, RED HOOPS, DARK BLUE CAP",
-      "out": {
-       "st": "Final",
-       "t": "1:10pm",
-       "pl": [
-        [
-         1,
-         2,
-         "Real Mccoy",
-         3.2,
-         1.8
-        ],
-        [
-         2,
-         4,
-         "Plume",
-         null,
-         1.85
-        ],
-        [
-         3,
-         3,
-         "Unalienable Right",
-         null,
-         null
-        ],
-        [
-         4,
-         5,
-         "Don't Tell Harry",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "P"
-     },
-     {
-      "no": 2,
-      "time": "1:45pm",
-      "horse": "4. Airburst",
-      "price": "$2.30",
-      "gd": 8.24,
-      "pace": "on",
-      "fc": 0,
-      "flags": [],
-      "value": true,
-      "stake": true,
-      "why": "EDGE TOP (53% edge score): came in $3.80→$2.20, bad luck last start, finishing speed #1, form points 9/12. TOP: 70/30 price-weighted blend (42%). Model 45% (rank 1), Sportsbet 36%. Strongest inputs: trainer-jockey 10.0/10, opening market 10.0/10. Last starts 3-3-2-4-2 (latest first); 0 wins from 12 starts, 0 from 3 on Soft. Model/market edge 1.26, so it carries the 🧠 EDGE tag. Price $2.20 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $2.20 → $2.30 (steady).",
-      "gem": {
-       "horse": "3. Truly Graphic",
-       "price": "$6.50 / pl $1.80",
-       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 2 of last 5 (+1); placed 1/2 at this track (+1); finishing speed AFS rank 2 (+2); early speed rank 3 — settles top 4 on the map (+1); fit: last run 17d ago (+1); trainer-jockey strike 21% (14 rides) (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.57 fixed (Sportsbet 7:52 AEST). Old-rule shadow: no runner with 2+ signals. Price update 13:02: win $5.50 → $6.50 (drifted).",
-       "fc": 7,
-       "bet": "W",
-       "jk": "Courtney Bellamy",
-       "bar": 1,
-       "ff": "93x204",
-       "fl": [
-        4.6,
-        6.5,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzY2/truly-graphic_64x64.png",
-       "silkc": "PURPLE, WHITE LIGHTNING BOLT, DIAMONDS SLEEVES, LIGHTNING BOLT CAP",
-       "res": "P"
-      },
-      "pl": 1.2,
-      "jk": "Ben Looker",
-      "bar": 6,
-      "ff": "2423x3",
-      "fl": [
-       3.8,
-       2.3,
-       "13:02"
-      ],
-      "map": [[4,"Airburst",16.5,17.7],[9,"Miss Como",16.5,17.0],[3,"Truly Graphic",16.1,17.1],[1,"Elton",15.8,16.8],[6,"Be Scene",15.5,15.2],[2,"Sideact",null,null],[5,"Angel Stella Belle",null,null],[7,"Ember Strike",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/kempsey/race-2-17196947",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzY2/airburst_64x64.png",
-      "silkc": "NAVY BLUE, PALE BLUE AND ORANGE NORTH BLOODSTOCK LOGO, ORANGE HOOPED SLEEVES AND POM POM",
-      "out": {
-       "st": "Final",
-       "t": "1:45pm",
-       "pl": [
-        [
-         1,
-         4,
-         "Airburst",
-         2.25,
-         1.18
-        ],
-        [
-         2,
-         3,
-         "Truly Graphic",
-         null,
-         1.75
-        ],
-        [
-         3,
-         2,
-         "Sideact",
-         null,
-         2.1
-        ],
-        [
-         4,
-         7,
-         "Ember Strike",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "W"
-     },
-     {
-      "no": 3,
-      "time": "2:25pm",
-      "horse": "7. Kiwi Harmony",
-      "price": "$5.50",
-      "gd": 7.91,
-      "pace": "mid",
-      "fc": 1,
-      "flags": [
-       "🔴 DRIFTED $5.00→$5.50"
-      ],
-      "value": true,
-      "stake": true,
-      "why": "EDGE TOP (31% edge score): came in $6.00→$5.00, bad luck last start, finishing speed #1. Plain 70/30 blend pick would be 3. Lonestar Liam $2.60 (shadow). TOP: 70/30 price-weighted blend (22%). Model 38% (rank 1), Sportsbet 16%. Strongest inputs: finishing speed 9.0/10, trainer-jockey 8.0/10. Last starts 3-0-4-5-5 (latest first); 0 wins from 19 starts, 0 from 9 on Soft. Model/market edge 2.37, so it carries the 🧠 EDGE tag. Price $5.00 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $5.00 → $5.50 (drifted).",
-      "gem": {
-       "horse": "8. Sunny Quarters",
-       "price": "$5.00 / pl $2.30",
-       "why": "GEM (WIN) 💎 4/12 points: placed top 3 in 2 of last 5 (+1); finishing speed AFS rank 4 (+1); early speed rank 1 — settles top 4 on the map (+1); fit: last run 14d ago (+1). WIN bet (inside the $4–$21 band). 2 places paid (7-runner field). Place $2.30 fixed (Sportsbet 7:52 AEST). Old-rule shadow: no runner with 2+ signals. Price update 13:02: win $4.80 → $5.00 (steady).",
-       "fc": 4,
-       "bet": "W",
-       "jk": "Teighan Worsnop",
-       "bar": 6,
-       "ff": "x37265",
-       "fl": [
-        5.0,
-        5.0,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzY3/sunny-quarters_64x64.png",
-       "silkc": "BLACK, RED STARS, SLEEVES AND CAP",
-       "res": "L"
-      },
-      "pl": 2.4,
-      "jk": "Daniel Smith",
-      "bar": 2,
-      "ff": "554x03",
-      "fl": [
-       6.0,
-       5.5,
-       "13:02"
-      ],
-      "map": [[8,"Sunny Quarters",16.6,16.9],[9,"Taverna",16.5,16.7],[2,"Matchless",16.0,17.0],[7,"Kiwi Harmony",16.0,17.3],[4,"Armoury",15.8,16.8],[6,"Cedar Dreams",15.5,16.8],[3,"Lonestar Liam",15.0,17.0]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/kempsey/race-3-17196756",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzY3/kiwi-harmony_64x64.png",
-      "silkc": "RED WITH BLUE V, WHITE SLEEVES AND CAP",
-      "out": {
-       "st": "Final",
-       "t": "2:25pm",
-       "pl": [
-        [
-         1,
-         2,
-         "Matchless",
-         5,
-         2.4
-        ],
-        [
-         2,
-         6,
-         "Cedar Dreams",
-         null,
-         7
-        ],
-        [
-         3,
-         7,
-         "Kiwi Harmony",
-         null,
-         null
-        ],
-        [
-         4,
-         8,
-         "Sunny Quarters",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "L"
-     },
-     {
-      "no": 4,
-      "time": "3:05pm",
-      "horse": "2. Mosgiel Crystal",
-      "price": "$2.50",
-      "gd": 8.19,
-      "pace": "mid",
-      "fc": 3,
-      "flags": [
-       "🔴 DRIFTED $2.35→$2.50"
-      ],
-      "value": true,
-      "stake": true,
-      "why": "EDGE TOP (40% edge score): drifted $1.80→$2.35, bad luck last start, finishing speed #3, form points 8/12. TOP: 70/30 price-weighted blend (38%). Model 44% (rank 1), Sportsbet 33%. Strongest inputs: opening market 10.0/10, going record 9.7/10. Last starts 2-4-3-1-4 (latest first); 2 wins from 10 starts, 2 from 6 on Soft. Model/market edge 1.31, so it carries the 🧠 EDGE tag. Price $2.35 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $2.35 → $2.50 (drifted).",
-      "gem": {
-       "horse": "3. Warm Front",
-       "price": "$9.00 / pl $2.30",
-       "why": "GEM (WIN) 💎 9/12 points: placed 1/2 at this distance (+1); finishing speed AFS rank 3 (+2); early speed rank 1 — settles top 4 on the map (+1); 3.5kg weight drop since last start (+1); fit: last run 15d ago (+1); bad luck last start (\"Crowded near the 1000m\") (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.10 fixed (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 4. Russian Escape $3.70 (course winner, distance winner). Price update 13:02: win $8.00 → $9.00 (drifted).",
-       "fc": 9,
-       "bet": "W",
-       "jk": "Gabrielle Johnston (a1.5)",
-       "bar": 5,
-       "ff": "x06614",
-       "fl": [
-        8.5,
-        9.0,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzY4/warm-front_64x64.png",
-       "silkc": "WHITE, PINK VEE, SLEEVES AND CAP",
-       "res": "L"
-      },
-      "pl": 1.25,
-      "jk": "Ben Looker",
-      "bar": 2,
-      "ff": "441342",
-      "fl": [
-       1.8,
-       2.5,
-       "13:02"
-      ],
-      "map": [[3,"Warm Front",16.9,17.3],[4,"Russian Escape",16.5,17.4],[5,"Parfumier",16.5,17.4],[2,"Mosgiel Crystal",16.3,17.3],[7,"Mr Villa",16.3,16.6],[6,"Tierra",16.1,16.9],[9,"Green Meadows",16.0,17.0],[8,"Outoftheoffice",15.8,16.8],[1,"Prince Of Prophets",15.7,17.1]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/kempsey/race-4-17196753",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzY4/mosgiel-crystal_64x64.png",
-      "silkc": "PURPLE, YELLOW STAR, WHITE AND PURPLE STARS SLEEVES AND CAP, YELLOW POM POM",
-      "out": {
-       "st": "Final",
-       "t": "3:07pm",
-       "pl": [
-        [
-         1,
-         2,
-         "Mosgiel Crystal",
-         2.6,
-         1.28
-        ],
-        [
-         2,
-         6,
-         "Tierra",
-         null,
-         1.9
-        ],
-        [
-         3,
-         4,
-         "Russian Escape",
-         null,
-         1.4
-        ],
-        [
-         4,
-         5,
-         "Parfumier",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "W"
-     },
-     {
-      "no": 5,
-      "time": "3:40pm",
-      "horse": "1. Class Revolution",
-      "price": "$6.50",
-      "gd": 7.41,
-      "pace": "back",
-      "fc": 5,
-      "flags": [
-       "🔴 DRIFTED $6.00→$6.50"
-      ],
-      "value": true,
-      "stake": true,
-      "why": "EDGE TOP (20% edge score), no bonus signals. Plain 70/30 blend pick would be 2. Dipierdomenico $5.00 (shadow). TOP: 70/30 price-weighted blend (17%). Model 28% (rank 1), Sportsbet 13%. Strongest inputs: distance record 10.0/10, recent form 8.2/10. Last starts 2-1-1-2-9 (latest first); 4 wins from 29 starts, 2 from 11 on Soft. Model/market edge 2.17, so it carries the 🧠 EDGE tag. Price $6.00 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $6.00 → $6.50 (drifted).",
-      "gem": {
-       "horse": "6. Prince Of Wants",
-       "price": "$9.00 / pl $2.88",
-       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 3 of last 5 (+2); early speed rank 4 — settles top 4 on the map (+1); class drop (last start $42k race) (+1); fit: last run 10d ago (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.50 fixed (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 2. Dipierdomenico $5.00 (Soft/Heavy winner, beaten <=2L last start, course winner, distance winner). Price update 13:02: win $7.50 → $9.00 (drifted).",
-       "fc": 7,
-       "bet": "W",
-       "jk": "Daniel Smith",
-       "bar": 5,
-       "ff": "562315",
-       "fl": [
-        5.5,
-        9.0,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzY5/prince-of-wants_64x64.png",
-       "silkc": "WHITE, RED CROSSED SASHES, HALVED SLEEVES, RED CAP",
-       "res": "P"
-      },
-      "pl": 2.38,
-      "jk": "Ben Looker",
-      "bar": 10,
-      "ff": "492112",
-      "fl": [
-       6.5,
-       6.5,
-       "13:02"
-      ],
-      "map": [[3,"Kid Billy",17.0,16.0],[11,"Turn Left",15.9,17.4],[7,"Contaldo",15.7,16.6],[5,"Farraige",15.5,17.6],[6,"Prince Of Wants",15.5,17.1],[2,"Dipierdomenico",15.1,17.0],[8,"Castel Trosino",15.1,17.0],[9,"Cosmic Coco",15.0,17.0],[13,"Cenotes",14.9,15.9,"em"],[1,"Class Revolution",14.4,17.0],[4,"Carmine",null,null],[12,"Mars Landing",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/kempsey/race-5-17196750",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3MzY5/class-revolution_64x64.png",
-      "silkc": "PINK AND BLACK QUARTERS, WHITE SLEEVES AND CAP",
-      "out": {
-       "st": "Final",
-       "t": "3:43pm",
-       "pl": [
-        [
-         1,
-         11,
-         "Turn Left",
-         8,
-         2.8
-        ],
-        [
-         2,
-         3,
-         "Kid Billy",
-         null,
-         3.1
-        ],
-        [
-         3,
-         2,
-         "Dipierdomenico",
-         null,
-         2.6
-        ],
-        [
-         3,
-         6,
-         "Prince Of Wants",
-         null,
-         3
-        ]
-       ]
-      },
-      "res": "L"
-     },
-     {
-      "no": 6,
-      "time": "4:15pm",
-      "horse": "11. Sweet Affairs",
-      "price": "$3.80",
-      "gd": 7.18,
-      "pace": "on",
-      "fc": 0,
-      "flags": [
-       "🔴 DRIFTED $3.00→$3.80"
-      ],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (24% edge score): came in $4.00→$3.00. TOP: 70/30 price-weighted blend (26%). Model 24% (rank 1), Sportsbet 26%. Strongest inputs: trainer-jockey 10.0/10, opening market 10.0/10. Last starts 9 (latest first); 0 wins from 1 starts, 0 from 1 on Soft. Price $3.00 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $3.00 → $3.80 (drifted).",
-      "gem": {
-       "horse": "3. Dirty Dani",
-       "price": "$3.20 / pl $1.40",
-       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 3 of last 5 (+2); finishing speed AFS rank 1 (+2); early speed rank 1 — settles top 4 on the map (+1); 2.0kg weight drop since last start (+1); fit: last run 14d ago (+1). NO BET: $3.90 is outside the $4–$21 win band. 3 places paid. Place $1.53 fixed (Sportsbet 7:52 AEST). Old-rule shadow: no runner with 2+ signals. Price update 13:02: win $3.90 → $3.20 (firmed).",
-       "fc": 7,
-       "bet": "-",
-       "jk": "Grady Spokes (a1.5)",
-       "bar": 1,
-       "ff": "3x3255",
-       "fl": [
-        5.5,
-        3.2,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzcw/dirty-dani_64x64.png",
-       "silkc": "BLACK, BLUE KIMALL PARK LOGO",
-       "res": "P"
-      },
-      "pl": 1.5,
-      "jk": "Ben Looker",
-      "bar": 4,
-      "ff": "9",
-      "fl": [
-       4.0,
-       3.8,
-       "13:02"
-      ],
-      "map": [[3,"Dirty Dani",17.1,18.3],[9,"Princess Rabble",17.0,18.0],[11,"Sweet Affairs",17.0,17.0],[1,"Probing",16.8,17.5],[10,"Sparrow",16.3,17.5],[12,"Womensworld",16.3,17.2],[13,"Shiny Diamond",16.0,17.0,"em"],[6,"Miss Exceptional",15.2,16.9],[8,"Roxolani",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/kempsey/race-6-17196754",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzcw/sweet-affairs_64x64.png",
-      "silkc": "NAVY BLUE, RED CHECKED BAND, NAVY BLUE CAP, RED STAR",
-      "out": {
-       "st": "Final",
-       "t": "4:19pm",
-       "pl": [
-        [
-         1,
-         13,
-         "Shiny Diamond",
-         15,
-         3.5
-        ],
-        [
-         2,
-         10,
-         "Sparrow",
-         null,
-         2.6
-        ],
-        [
-         3,
-         3,
-         "Dirty Dani",
-         null,
-         1.4
-        ],
-        [
-         4,
-         11,
-         "Sweet Affairs",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "L"
-     },
-     {
-      "no": 7,
-      "time": "4:50pm",
-      "horse": "5. Veecee",
-      "price": "$5.50",
-      "gd": 6.85,
-      "pace": "on",
-      "fc": 2,
-      "flags": [
-       "🔴 DRIFTED $4.60→$5.50"
-      ],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (20% edge score): came in $5.50→$4.60, bad luck last start, finishing speed #2. TOP: 70/30 price-weighted blend (18%). Model 17% (rank 2), Sportsbet 17%. Strongest inputs: prizemoney 9.0/10, opening market 8.5/10. Last starts 4-4-4-1-9 (latest first); 2 wins from 25 starts, 1 from 9 on Soft. Price $4.60 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $4.60 → $5.50 (drifted).",
-      "gem": {
-       "horse": "6. Come On Glamour",
-       "price": "$5.00 / pl $1.80",
-       "why": "GEM (WIN) 💎 9/12 points: placed top 3 in 3 of last 4 (+2); placed 6/7 at this distance (+1); early speed rank 4 — settles top 4 on the map (+1); 4.0kg weight drop since last start (+1); fit: 2U (+1); bad luck last start (\"Reared on jumping\") (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.75 fixed (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 10. She's A Wild One $8.00 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 13:02: win $5.00 → $5.00 (steady).",
-       "fc": 9,
-       "bet": "W",
-       "jk": "Ben Looker",
-       "bar": 8,
-       "ff": "11x3x5",
-       "fl": [
-        4.6,
-        5.0,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzcx/come-on-glamour_64x64.png",
-       "silkc": "HOT PINK, LIME GREEN AND BLACK CHECKED SLEEVES AND CAP",
-       "res": "W"
-      },
-      "pl": 1.91,
-      "jk": "Luke Rolls",
-      "bar": 2,
-      "ff": "914x44",
-      "fl": [
-       5.5,
-       5.5,
-       "13:02"
-      ],
-      "map": [[1,"Dis Is Heaven",17.7,18.2],[5,"Veecee",17.3,18.5],[10,"She's A Wild One",17.3,17.3],[4,"Ex Wife",17.1,18.1],[6,"Come On Glamour",17.1,17.8],[9,"Bullion Hunter",16.9,17.9],[7,"Telegraph",16.6,18.4],[2,"Grey Effects",16.3,18.8]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/kempsey/race-7-17196751",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzcx/veecee_64x64.png",
-      "silkc": "HOT PINK, BLACK CSR LOGO, BLACK SEAMS AND POM POM",
-      "out": {
-       "st": "Final",
-       "t": "4:51pm",
-       "pl": [
-        [
-         1,
-         6,
-         "Come On Glamour",
-         5.5,
-         1.9
-        ],
-        [
-         2,
-         1,
-         "Dis Is Heaven",
-         null,
-         2.7
-        ],
-        [
-         3,
-         2,
-         "Grey Effects",
-         null,
-         1.75
-        ],
-        [
-         4,
-         10,
-         "She's A Wild One",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "L"
-     }
-    ],
-    "multi": {
-     "legs": [
-      {
-       "no": 2,
-       "horse": "4. Airburst",
-       "price": "$2.30"
-      },
-      {
-       "no": 3,
-       "horse": "7. Kiwi Harmony",
-       "price": "$5.50"
-      },
-      {
-       "no": 4,
-       "horse": "2. Mosgiel Crystal",
-       "price": "$2.50"
-      }
-     ],
-     "odds": "$31.62"
-    }
-   },
-   {
-    "id": "tvl",
-    "track": "Townsville",
-    "condition": "Soft 5 (Sportsbet live race-day rating 7:52 AEST)",
-    "rail": "not fetched",
-    "direction": "clockwise",
-    "sigMax": 5,
-    "races": [
-     {
-      "no": 1,
-      "time": "1:34pm",
-      "horse": "7. Sixty Nine Grange",
-      "price": "$4.60",
-      "gd": 7.44,
-      "pace": "on",
-      "fc": 0,
-      "flags": [
-       "🔴 DRIFTED $3.00→$4.60"
-      ],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (30% edge score): bad luck last start. TOP: 70/30 price-weighted blend (29%). Model 29% (rank 1), Sportsbet 28%. Strongest inputs: trainer-jockey 10.0/10, opening market 10.0/10. Last starts 6-6-2-0-3 (latest first); 0 wins from 6 starts, 0 from 4 on Soft. Price $3.00 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $3.00 → $4.60 (drifted) (card price was early tote — no fixed market at 7:52).",
-      "gem": {
-       "horse": "5. Cryptic Mistress",
-       "price": "$3.80 / pl $1.50",
-       "why": "GEM (WIN) 💎 5/12 points: finishing speed AFS rank 4 (+1); early speed rank 3 — settles top 4 on the map (+1); fit: 3U (+1); bad luck last start (\"Shifted in on jumping and bumped Veretta. Negotiated the 100\") (+1); trainer-jockey strike 23% (536 rides) (+1). WIN bet (inside the $4–$21 band). 3 places paid. WIN-ONLY market, no place bet available (Sportsbet 7:52 AEST). Old-rule shadow: no runner with 2+ signals. Price update 13:02: win $5.40 → $3.80 (firmed) (card price was early tote — no fixed market at 7:52).",
-       "fc": 5,
-       "bet": "W",
-       "jk": "Ryan Wiggins",
-       "bar": 2,
-       "ff": "658x04",
-       "fl": [
-        5.4,
-        3.8,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzgy/cryptic-mistress_64x64.png",
-       "silkc": "TURQUOISE, RED CHECKED DIAMONDS, WHITE SLEEVES AND CAP",
-       "res": "L"
-      },
-      "pl": 1.67,
-      "jk": "Ben Kennedy",
-      "bar": 7,
-      "ff": "302x66",
-      "fl": [
-       3.0,
-       4.6,
-       "13:02"
-      ],
-      "map": [[7,"Sixty Nine Grange",17.0,17.0],[3,"Raar",16.1,17.1],[5,"Cryptic Mistress",16.0,17.0],[6,"Farhah",16.0,17.0],[8,"Veretta",16.0,17.0],[1,"Divine Soul",15.4,17.3],[9,"Wild Yarn",15.3,17.4],[2,"Metal Thief",15.0,17.0],[4,"Capter Le Vent",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/townsville/race-1-17197555",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzgy/sixty-nine-grange_64x64.png",
-      "silkc": "BLUE, AQUA AND WHITE CHECK, SLEEVES AND CAP",
-      "out": {
-       "st": "Final",
-       "t": "1:35pm",
-       "pl": [
-        [
-         1,
-         4,
-         "Capter Le Vent",
-         91,
-         9.5
-        ],
-        [
-         2,
-         8,
-         "Veretta",
-         null,
-         1.65
-        ],
-        [
-         3,
-         6,
-         "Farhah",
-         null,
-         2.15
-        ],
-        [
-         4,
-         1,
-         "Divine Soul",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "L"
-     },
-     {
-      "no": 2,
-      "time": "2:12pm",
-      "horse": "9. Hurkle Durkle",
-      "price": "$2.80",
-      "gd": 8.58,
-      "pace": "on",
-      "fc": 2,
-      "flags": [
-       "🟢 FIRMED $3.30→$2.80"
-      ],
-      "value": true,
-      "stake": true,
-      "why": "EDGE TOP (41% edge score): form points 9/12. TOP: 70/30 price-weighted blend (36%). Model 52% (rank 1), Sportsbet 25%. Strongest inputs: trainer-jockey 10.0/10, track record 9.8/10. Last starts 1-2-3-8-0 (latest first); 1 win from 9 starts, 0 from 3 on Soft. Model/market edge 2.04, so it carries the 🧠 EDGE tag. Price $3.30 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $3.30 → $2.80 (firmed) (card price was early tote — no fixed market at 7:52).",
-      "gem": {
-       "horse": "2. Canny Prospect",
-       "price": "$4.60 / pl $1.62",
-       "why": "GEM (WIN) 💎 6/12 points: placed top 3 in 3 of last 5 (+2); placed 4/8 at this track (+1); finishing speed AFS rank 2 (+2); bad luck last start (\"Raced wide with cover throughout\") (+1). WIN bet (inside the $4–$21 band). 3 places paid. WIN-ONLY market, no place bet available (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 6. Extra Free $1.90 (beaten <=2L last start, course winner, distance winner). Price update 13:02: win $16.40 → $4.60 (firmed) (card price was early tote — no fixed market at 7:52).",
-       "fc": 6,
-       "bet": "W",
-       "jk": "Ivo Fry",
-       "bar": 8,
-       "ff": "820236",
-       "fl": [
-        16.4,
-        4.6,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzgz/canny-prospect_64x64.png",
-       "silkc": "RED, YELLOW STRIPED SLEEVES AND CAP",
-       "res": "L"
-      },
-      "pl": 1.33,
-      "jk": "Ryan Wiggins",
-      "bar": 10,
-      "ff": "08x321",
-      "fl": [
-       3.3,
-       2.8,
-       "13:02"
-      ],
-      "map": [[4,"Snitzaroo",17.5,18.4],[8,"Sun Sister",17.3,17.6],[9,"Hurkle Durkle",17.2,17.8],[5,"Mashean",17.1,17.8],[10,"Without",17.1,17.1],[1,"Champonnet",17.0,17.0],[6,"Extra Free",16.7,18.8],[2,"Canny Prospect",16.5,18.7],[3,"Manic Light",16.0,17.0],[7,"Go Commando",16.0,17.0]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/townsville/race-2-17197559",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzgz/hurkle-durkle_64x64.png",
-      "silkc": "DARK GREEN, CERISE STARS, DARK GREEN CAP WITH CERISE STARS",
-      "out": {
-       "st": "Final",
-       "t": "2:12pm",
-       "pl": [
-        [
-         1,
-         6,
-         "Extra Free",
-         5.5,
-         1.95
-        ],
-        [
-         2,
-         3,
-         "Manic Light",
-         null,
-         7.5
-        ],
-        [
-         3,
-         4,
-         "Snitzaroo",
-         null,
-         3.1
-        ],
-        [
-         4,
-         2,
-         "Canny Prospect",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "L"
-     },
-     {
-      "no": 3,
-      "time": "2:47pm",
-      "horse": "2. Golden Octavian",
-      "price": "$2.70",
+      "time": "4:54pm",
+      "horse": "14. Strike Me Pink",
+      "price": "$17.00",
       "gd": 7.27,
-      "pace": "mid",
-      "fc": 4,
-      "flags": [],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (30% edge score): finishing speed #3. TOP: 70/30 price-weighted blend (30%). Model 25% (rank 2), Sportsbet 30%. Strongest inputs: opening market 10.0/10, track record 9.7/10. Last starts 3-4-9-4-5 (latest first); 3 wins from 16 starts, 1 from 8 on Soft. Price $2.80 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $2.80 → $2.70 (steady) (card price was early tote — no fixed market at 7:52).",
-      "gem": {
-       "horse": "9. Belinda's Rubi",
-       "price": "$16.00 / pl $3.75",
-       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 3 of last 5 (+2); early speed rank 4 — settles top 4 on the map (+1); bad luck last start (\"Blundered shortly after the start. Hung out rounding the hom\") (+1); trainer-jockey strike 21% (14 rides) (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. WIN-ONLY market, no place bet available (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 9. Belinda's Rubi $9.50 (Soft/Heavy winner, won in last 3, course winner). Price update 13:02: win $9.50 → $16.00 (drifted) (card price was early tote — no fixed market at 7:52).",
-       "fc": 7,
-       "bet": "W",
-       "jk": "Chris Whiteley",
-       "bar": 9,
-       "ff": "x33918",
-       "fl": [
-        9.5,
-        16.0,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzg0/belinda-s-rubi_64x64.png",
-       "silkc": "GREY, PINK HOOPS AND ARMBANDS, BLACK CAP",
-       "res": "L"
-      },
-      "pl": 1.3,
-      "jk": "Ryan Wiggins",
-      "bar": 6,
-      "ff": "549x43",
-      "fl": [
-       2.8,
-       2.7,
-       "13:02"
-      ],
-      "map": [[11,"Properleigh",17.9,18.7],[1,"Aegipan",17.7,18.3],[7,"Elie Joe",17.7,17.3],[9,"Belinda's Rubi",17.6,18.0],[2,"Golden Octavian",17.3,18.3],[5,"Future Soldier",16.2,18.1],[6,"Spirit Of Giving",16.2,18.5],[8,"Sir Lunchalots",16.0,17.0],[4,"Lucky Duck",14.3,18.3],[10,"Spring's Gift",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/townsville/race-3-17197115",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzg0/golden-octavian_64x64.png",
-      "silkc": "RED, BLACK LIGHTNING BOLTS VEE, BLACK WITH RED LIGHTNING BOLTS SLEEVES AND CAP",
-      "out": {
-       "st": "Final",
-       "t": "2:48pm",
-       "pl": [
-        [
-         1,
-         5,
-         "Future Soldier",
-         15,
-         3.6
-        ],
-        [
-         2,
-         2,
-         "Golden Octavian",
-         null,
-         1.5
-        ],
-        [
-         3,
-         10,
-         "Spring's Gift",
-         null,
-         8
-        ],
-        [
-         4,
-         4,
-         "Lucky Duck",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "P"
-     },
-     {
-      "no": 4,
-      "time": "3:27pm",
-      "horse": "2. Lean Eagle",
-      "price": "$2.80",
-      "gd": 7.26,
-      "pace": "mid",
-      "fc": 3,
-      "flags": [
-       "🟢 FIRMED $3.50→$2.80"
-      ],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (29% edge score): bad luck last start, finishing speed #3. TOP: 70/30 price-weighted blend (27%). Model 25% (rank 2), Sportsbet 24%. Strongest inputs: distance record 10.0/10, opening market 10.0/10. Last starts 6-5-4-3-7 (latest first); 7 wins from 20 starts, 3 from 11 on Soft. Price $3.50 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $3.50 → $2.80 (firmed) (card price was early tote — no fixed market at 7:52).",
-      "gem": {
-       "horse": "1. Turn Bird",
-       "price": "$4.40 / pl $1.62",
-       "why": "GEM (WIN) 💎 9/12 points: placed top 3 in 4 of last 5 (+2); placed 10/20 at this track (+1); finishing speed AFS rank 5 (+1); early speed rank 4 — settles top 4 on the map (+1); fit: last run 18d ago (+1); bad luck last start (\"Bounded in the air as the start was effected and lost ground\") (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. WIN-ONLY market, no place bet available (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 1. Turn Bird $5.10 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 13:02: win $5.10 → $4.40 (firmed) (card price was early tote — no fixed market at 7:52).",
-       "fc": 9,
-       "bet": "W",
-       "jk": "Ben Kennedy",
-       "bar": 9,
-       "ff": "242321",
-       "fl": [
-        5.1,
-        4.4,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzg1/turn-bird_64x64.png",
-       "silkc": "ORANGE, YELLOW \"H\" AND CAP",
-       "res": "W"
-      },
-      "pl": 1.3,
-      "jk": "Ryan Wiggins",
-      "bar": 6,
-      "ff": "7345x6",
-      "fl": [
-       3.5,
-       2.8,
-       "13:02"
-      ],
-      "map": [[4,"Outsmarted",17.4,18.2],[8,"Surfers Royale",17.4,17.9],[2,"Lean Eagle",16.4,17.9],[1,"Turn Bird",16.3,17.8],[3,"Going Nuclear",16.2,17.6],[9,"I Am A Marvel",15.0,18.0],[5,"Overlord",null,null],[7,"Hang Five",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/townsville/race-4-17197116",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzg1/lean-eagle_64x64.png",
-      "silkc": "ORANGE, YELLOW H",
-      "out": {
-       "st": "Final",
-       "t": "3:27pm",
-       "pl": [
-        [
-         1,
-         1,
-         "Turn Bird",
-         3.5,
-         1.45
-        ],
-        [
-         2,
-         2,
-         "Lean Eagle",
-         null,
-         1.4
-        ],
-        [
-         3,
-         9,
-         "I Am A Marvel",
-         null,
-         3.3
-        ],
-        [
-         4,
-         3,
-         "Going Nuclear",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "P"
-     },
-     {
-      "no": 5,
-      "time": "4:04pm",
-      "horse": "2. The Bear",
-      "price": "$1.75",
-      "gd": 6.88,
-      "pace": "on",
+      "pace": "back",
       "fc": 2,
-      "flags": [
-       "🟢 FIRMED $4.30→$1.75"
-      ],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (22% edge score): bad luck last start. TOP: 70/30 price-weighted blend (21%). Model 18% (rank 2), Sportsbet 20%. Strongest inputs: trainer-jockey 10.0/10, distance record 8.5/10. Last starts 1-5-7-7-8 (latest first); 3 wins from 21 starts, 0 from 6 on Soft. Price $4.30 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $4.30 → $1.75 (firmed) (card price was early tote — no fixed market at 7:52).",
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (11% edge score): drifted $15.00→$17.00, bad luck last start, finishing speed #3. Plain 70/30 blend pick would be 1. Mister Mighty $5.00 (shadow). TOP: 70/30 price-weighted blend (8%). Model 25% (rank 1), Sportsbet 4%. Strongest inputs: distance record 9.8/10, trainer-jockey 9.0/10. Last starts 9-1-4-5-4 (latest first); 1 win from 15 starts, 1 from 9 on Good. Model/market edge 6.06, so it carries the 🧠 EDGE tag. Price $17.00 pulled 5:25 AEST (Sportsbet).",
       "gem": {
-       "horse": "10. Khamis",
-       "price": "$51.00 / pl $9.50",
-       "why": "GEM (WIN) 💎 8/12 points: placed top 3 in 3 of last 5 (+2); finishing speed AFS rank 2 (+2); fit: last run 23d ago (+1); bad luck last start (\"Slow to begin. Laid in under pressure in the home straight\") (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. WIN-ONLY market, no place bet available (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 7. Khals $7.70 (Soft/Heavy winner, beaten <=2L last start, course winner, distance winner). Price update 13:02: win $11.90 → $51.00 (drifted) (card price was early tote — no fixed market at 7:52).",
+       "horse": "7. Chance With Wolves",
+       "price": "$15.00 / pl $4.33",
+       "why": "GEM (WIN) 💎 8/12 points: placed 2/4 at this distance (+1); finishing speed AFS rank 3 (+2); early speed rank 3 — settles top 4 on the map (+1); class drop (last start $40k race) (+1); fit: last run 20d ago (+1); bad luck last start (\"Raced wide throughout. Steadied near the 200m when placed in\") (+1); trainer-jockey strike 33% (6 rides) (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $4.33 fixed (Sportsbet 5:25 AEST). Old-rule shadow (no stake): 11. Flying Celica $6.00 (Soft/Heavy winner, beaten <=2L last start).",
        "fc": 8,
        "bet": "W",
-       "jk": "Anthony Allen",
-       "bar": 11,
-       "ff": "826126",
+       "jk": "Adin Thompson",
+       "bar": 15,
+       "ff": "70x406",
        "fl": [
-        11.9,
-        51.0,
-        "13:02"
+        17.0,
+        15.0,
+        "5:25"
        ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzg2/khamis_64x64.png",
-       "silkc": "ORANGE, BLACK DIAMOND, BLACK DIAMONDS ON SLEEVES",
-       "res": "L"
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDUy/chance-with-wolves_64x64.png",
+       "silkc": "PALE BLUE, WHITE DIAGONAL STRIPES, PALE BLUE SLEEVES, WHITE CAP"
       },
-      "pl": 1.13,
-      "jk": "Aidan Holt",
-      "bar": 9,
-      "ff": "x87751",
+      "pl": 4.75,
+      "jk": "Gary Geran",
+      "bar": 14,
+      "ff": "45x419",
       "fl": [
-       4.3,
-       1.75,
-       "13:02"
+       15.0,
+       17.0,
+       "5:25"
       ],
-      "map": [[6,"Indefinite",17.0,16.9],[2,"The Bear",16.7,16.9],[8,"Mr Sugar Daddy",16.7,17.3],[12,"Craicaro",16.7,17.1],[3,"Lady Potato Head",16.6,16.6],[9,"Whirlwind",16.4,17.6],[4,"Rashford",16.3,17.1],[10,"Khamis",16.3,17.7],[5,"Artful Persuasion",16.2,17.8],[11,"Chance",16.0,17.4],[7,"Khals",15.6,17.4],[1,"Pervade",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/townsville/race-5-17197117",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzg2/the-bear_64x64.png",
-      "silkc": "ORANGE AND RED DIAGONAL STRIPES, RED SLEEVES AND CAP",
-      "out": {
-       "st": "Final",
-       "t": "4:05pm",
-       "pl": [
-        [
-         1,
-         2,
-         "The Bear",
-         1.4,
-         1.05
-        ],
-        [
-         2,
-         7,
-         "Khals",
-         null,
-         2.3
-        ],
-        [
-         3,
-         4,
-         "Rashford",
-         null,
-         2.45
-        ],
-        [
-         4,
-         5,
-         "Artful Persuasion",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "W"
-     },
-     {
-      "no": 6,
-      "time": "4:40pm",
-      "horse": "5. Singular",
-      "price": "$2.15",
-      "gd": 7.13,
-      "pace": "on",
-      "fc": 5,
-      "flags": [
-       "🟢 FIRMED $3.80→$2.15"
-      ],
-      "value": false,
-      "stake": false,
-      "why": "EDGE TOP (24% edge score): form points 9/12. TOP: 70/30 price-weighted blend (23%). Model 23% (rank 1), Sportsbet 22%. Strongest inputs: opening market 10.0/10, trainer-jockey 9.0/10. Last starts 3-1-7-3-2 (latest first); 6 wins from 42 starts, 2 from 16 on Soft. Price $3.80 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $3.80 → $2.15 (firmed) (card price was early tote — no fixed market at 7:52).",
-      "gem": {
-       "horse": "12. Diamond Lucy",
-       "price": "$12.00 / pl $3.10",
-       "why": "GEM (WIN) 💎 9/12 points: placed top 3 in 3 of last 5 (+2); finishing speed AFS rank 2 (+2); early speed rank 1 — settles top 4 on the map (+1); 3.0kg weight drop since last start (+1); fit: last run 18d ago (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. WIN-ONLY market, no place bet available (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 12. Diamond Lucy $6.60 (Soft/Heavy winner, won in last 3, course winner, distance winner). Price update 13:02: win $6.60 → $12.00 (drifted) (card price was early tote — no fixed market at 7:52).",
-       "fc": 9,
-       "bet": "W",
-       "jk": "Chris Whiteley",
-       "bar": 9,
-       "ff": "417191",
-       "fl": [
-        6.6,
-        12.0,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzg3/diamond-lucy_64x64.png",
-       "silkc": "ORANGE, BLACK DIAMOND, BLACK DIAMONDS ON SLEEVES",
-       "res": "P"
-      },
-      "pl": 1.2,
-      "jk": "Ryan Wiggins",
-      "bar": 4,
-      "ff": "223713",
-      "fl": [
-       3.8,
-       2.15,
-       "13:02"
-      ],
-      "map": [[12,"Diamond Lucy",17.8,17.8],[5,"Singular",17.6,17.6],[13,"Russian Summer",17.4,18.0],[7,"Aspen Cowboy",17.0,16.9],[1,"Demitasse",16.8,17.8],[3,"Red Code",16.7,17.0],[4,"Pennypacker",16.4,16.7],[8,"Mister Doobee",16.4,17.8],[9,"First Man",16.0,17.0],[11,"Bovidae",15.0,16.0],[10,"The Kamikaze",null,null]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/townsville/race-6-17197554",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzg3/singular_64x64.png",
-      "silkc": "PURPLE, ORANGE DIAMONDS AND SLEEVES",
-      "out": {
-       "st": "Final",
-       "t": "4:40pm",
-       "pl": [
-        [
-         1,
-         13,
-         "Russian Summer",
-         5.5,
-         1.9
-        ],
-        [
-         2,
-         12,
-         "Diamond Lucy",
-         null,
-         2.9
-        ],
-        [
-         3,
-         3,
-         "Red Code",
-         null,
-         4
-        ],
-        [
-         4,
-         5,
-         "Singular",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "L"
-     },
-     {
-      "no": 7,
-      "time": "5:15pm",
-      "horse": "13. Towers Hill",
-      "price": "$19.00",
-      "gd": 7.61,
-      "pace": "on",
-      "fc": 4,
-      "flags": [
-       "🔴 DRIFTED $5.30→$19.00"
-      ],
-      "value": true,
-      "stake": true,
-      "why": "EDGE TOP (23% edge score): bad luck last start. TOP: 70/30 price-weighted blend (21%). Model 32% (rank 1), Sportsbet 16%. Strongest inputs: trainer-jockey 10.0/10, track record 10.0/10. Last starts 3-3-6-1-2 (latest first); 1 win from 18 starts, 1 from 6 on Soft. Model/market edge 2.01, so it carries the 🧠 EDGE tag. Price $5.30 pulled 7:52 AEST (Sportsbet). Price update 13:02: card $5.30 → $19.00 (drifted) (card price was early tote — no fixed market at 7:52).",
-      "gem": {
-       "horse": "7. Zoustrong",
-       "price": "$12.00 / pl $3.10",
-       "why": "GEM (WIN) 💎 10/12 points: placed top 3 in 3 of last 5 (+2); placed 2/2 at this distance (+1); finishing speed AFS rank 5 (+1); early speed rank 1 — settles top 4 on the map (+1); 2.5kg weight drop since last start (+1); fit: last run 22d ago (+1); bad luck last start (\"Began awkwardly. Laid in under pressure in the home straight\") (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. WIN-ONLY market, no place bet available (Sportsbet 7:52 AEST). Old-rule shadow (no stake): 4. Okay Zoomer $11.20 (Soft/Heavy winner, course winner, distance winner). Price update 13:02: win $9.90 → $12.00 (drifted) (card price was early tote — no fixed market at 7:52).",
-       "fc": 10,
-       "bet": "W",
-       "jk": "Anthony Allen",
-       "bar": 8,
-       "ff": "37x214",
-       "fl": [
-        9.9,
-        12.0,
-        "13:02"
-       ],
-       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzgx/zoustrong_64x64.png",
-       "silkc": "BLUE, ORANGE CHECKED HALF, SCHOFIELD RACING LOGO, ORANGE SLEEVES, CERISE ARMBANDS, ORANGE CHECKS CAP",
-       "res": "L"
-      },
-      "pl": 4.2,
-      "jk": "Aidan Holt",
-      "bar": 7,
-      "ff": "221633",
-      "fl": [
-       5.3,
-       19.0,
-       "13:02"
-      ],
-      "map": [[7,"Zoustrong",17.5,17.5],[17,"South Bullaway",17.3,16.8,"em"],[10,"Corpulent",17.1,17.0],[6,"Tarong",16.8,17.1],[13,"Towers Hill",16.8,16.6],[1,"Carpaccio",16.6,18.0],[9,"Aye Vee Aitch",16.5,17.6],[4,"Okay Zoomer",16.4,17.7],[12,"Prince Pier",16.4,17.6],[11,"Foxy Artist",16.3,17.2],[3,"Mr Ferrari",16.0,16.6],[8,"Aqua Storm",16.0,17.4]],
-      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/townsville/race-7-17197118",
-      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA3Mzgx/towers-hill_64x64.png",
-      "silkc": "WHITE, ROYAL BLUE SLEEVES AND SASH, WHITE CAP",
-      "out": {
-       "st": "Final",
-       "t": "5:15pm",
-       "pl": [
-        [
-         1,
-         8,
-         "Aqua Storm",
-         11,
-         2.8
-        ],
-        [
-         2,
-         10,
-         "Corpulent",
-         null,
-         1.3
-        ],
-        [
-         3,
-         1,
-         "Carpaccio",
-         null,
-         1.3
-        ],
-        [
-         4,
-         9,
-         "Aye Vee Aitch",
-         null,
-         null
-        ]
-       ]
-      },
-      "res": "L"
+      "map": [[4,"Mister Selfie",16.9,17.4],[12,"Do What I Say",16.5,16.3],[7,"Chance With Wolves",16.4,17.4],[11,"Flying Celica",16.4,16.8],[16,"Our Silver Linings",16.2,16.7,"em"],[1,"Mister Mighty",16.1,17.0],[13,"Flying Phoenix",16.1,17.1],[18,"Ilana The First",16.1,16.8,"em"],[15,"Razor's Magic",16.0,17.1,"em"],[6,"Inquisitor",15.9,17.6],[5,"Apollo Moon",15.8,16.5],[14,"Strike Me Pink",15.8,17.4],[9,"Key Component",15.7,16.9],[3,"Slugworth",15.6,17.5],[8,"Kemal",15.0,17.0]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDUy/strike-me-pink_64x64.png",
+      "silkc": "NAVY BLUE, PINK DISC WITH NAVY BLUE KO, PINK SLEEVES, HOOPED CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/warwick/race-8-17225934"
      }
     ],
     "multi": {
      "legs": [
       {
        "no": 1,
-       "horse": "7. Sixty Nine Grange",
-       "price": "$4.60"
+       "horse": "2. Tara's Reward",
+       "price": "$6.00"
+      },
+      {
+       "no": 4,
+       "horse": "8. Prince Phoenix",
+       "price": "$2.90"
+      },
+      {
+       "no": 6,
+       "horse": "5. Laurels",
+       "price": "$2.80"
+      }
+     ],
+     "odds": "$48.72"
+    }
+   },
+   {
+    "id": "qbn",
+    "track": "Queanbeyan",
+    "condition": "Soft 6 (Sportsbet live race-day rating 5:24 AEST)",
+    "rail": "True",
+    "direction": "clockwise",
+    "sigMax": 5,
+    "races": [
+     {
+      "no": 1,
+      "time": "1:10pm",
+      "horse": "1. Mandy Canrun",
+      "price": "$2.20",
+      "gd": 7.07,
+      "pace": "mid",
+      "fc": 0,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (30% edge score): drifted $2.00→$2.20, bad luck last start, finishing speed #1. TOP: 70/30 price-weighted blend (34%). Model 21% (rank 3), Sportsbet 36%. Strongest inputs: opening market 10.0/10, finishing speed 9.0/10. Last starts 4-3-2-5 (latest first); 0 wins from 4 starts, 0 from 3 on Soft. Price $2.20 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "4. Aquilino",
+       "price": "$6.00 / pl $1.67",
+       "why": "GEM (WIN) 💎 8/12 points: placed top 3 in 3 of last 5 (+2); placed 1/2 at this distance (+1); finishing speed AFS rank 1 (+2); early speed rank 1 — settles top 4 on the map (+1); class drop (last start $35k race) (+1); fit: last run 20d ago (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.67 fixed (Sportsbet 5:24 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 8,
+       "bet": "W",
+       "jk": "Deep Shanker",
+       "bar": 7,
+       "ff": "325324",
+       "fl": [
+        5.0,
+        6.0,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQz/aquilino_64x64.png",
+       "silkc": "RED, WHITE CHECKS SASH, GREEN SLEEVES, WHITE CHECKS ARMBANDS, TRI-COLORED CAP"
+      },
+      "pl": 1.2,
+      "jk": "Nick Heywood",
+      "bar": 8,
+      "ff": "523x4",
+      "fl": [
+       2.0,
+       2.2,
+       "5:24"
+      ],
+      "map": [[4,"Aquilino",16.6,17.6],[6,"Roselily",16.3,16.8],[1,"Mandy Canrun",16.1,17.6],[5,"Impending Charm",15.8,17.2],[3,"Bella D'argento",null,null],[8,"Sworn",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQz/mandy-canrun_64x64.png",
+      "silkc": "RED, BLACK DIAMOND, YELLOW SLEEVES, BLACK ARMBANDS AND CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/queanbeyan/race-1-17225517"
+     },
+     {
+      "no": 2,
+      "time": "1:45pm",
+      "horse": "1. Hard Grunt",
+      "price": "$3.30",
+      "gd": 7.76,
+      "pace": "mid",
+      "fc": 5,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (33% edge score): finishing speed #2, form points 10/12. TOP: 70/30 price-weighted blend (28%). Model 35% (rank 1), Sportsbet 24%. Strongest inputs: track record 10.0/10, trainer-jockey 9.0/10. Last starts 2-8-1-3-1 (latest first); 3 wins from 27 starts, 1 from 7 on Soft. Model/market edge 1.47, so it carries the 🧠 EDGE tag. Price $3.30 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "2. The Glen",
+       "price": "$6.00 / pl $1.91",
+       "why": "GEM (WIN) 💎 8/12 points: placed top 3 in 3 of last 5 (+2); placed 2/2 at this track (+1); 3.5kg weight drop since last start (+1); fit: last run 12d ago (+1); trainer-jockey strike 21% (19 rides) (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.91 fixed (Sportsbet 5:24 AEST). Old-rule shadow (no stake): 4. Bulla Vinaka $3.20 (won in last 3, distance winner).",
+       "fc": 8,
+       "bet": "W",
+       "jk": "Hannah Williams",
+       "bar": 5,
+       "ff": "x54312",
+       "fl": [
+        5.5,
+        6.0,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQ0/the-glen_64x64.png",
+       "silkc": "LILAC, RED SASH, WHITE CAP"
+      },
+      "pl": 1.4,
+      "jk": "Brodie Loy",
+      "bar": 2,
+      "ff": "713182",
+      "fl": [
+       3.6,
+       3.3,
+       "5:24"
+      ],
+      "map": [[4,"Bulla Vinaka",16.2,17.0],[8,"Solar Orbit",15.9,16.7],[3,"Queen Tavane",15.6,17.4],[1,"Hard Grunt",15.5,17.1],[5,"Splendid Magnus",15.0,17.0],[6,"Gwennybegg",15.0,16.0],[7,"Rasloc",15.0,16.0],[2,"The Glen",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQ0/hard-grunt_64x64.png",
+      "silkc": "ORANGE, GREY STRIPES",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/queanbeyan/race-2-17225518"
+     },
+     {
+      "no": 3,
+      "time": "2:20pm",
+      "horse": "9. Better Bloom",
+      "price": "$2.50",
+      "gd": 6.92,
+      "pace": "mid",
+      "fc": 0,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (29% edge score): came in $2.80→$2.50, finishing speed #1. TOP: 70/30 price-weighted blend (27%). Model 18% (rank 1), Sportsbet 30%. Strongest inputs: opening market 10.0/10, finishing speed 9.0/10. Last starts 3-7-3-4-6 (latest first); 0 wins from 9 starts, 0 from 4 on Soft. Price $2.50 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "3. Hellcat",
+       "price": "$26.00 / pl $6.00",
+       "why": "GEM (WIN) 💎 5/12 points: finishing speed AFS rank 5 (+1); early speed rank 1 — settles top 4 on the map (+1); class drop (last start $35k race) (+1); fit: 3U (+1); bad luck last start (\"Slightly slow to begin. Carried wider by Aquilino over the c\") (+1). NO BET: $26.00 is outside the $4–$21 win band. 3 places paid. Place $6.00 fixed (Sportsbet 5:24 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 5,
+       "bet": "-",
+       "jk": "Amy Mc Lucas",
+       "bar": 9,
+       "ff": "7x7x56",
+       "fl": [
+        13.0,
+        26.0,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQ1/hellcat_64x64.png",
+       "silkc": "LIGHT BLUE, DARK BLUE CHECKS, LIGHT BLUE SLEEVES, DARK BLUE CAP"
+      },
+      "pl": 1.4,
+      "jk": "Dale Cole (a1.5)",
+      "bar": 1,
+      "ff": "764373",
+      "fl": [
+       2.8,
+       2.5,
+       "5:24"
+      ],
+      "map": [[3,"Hellcat",17.0,17.0],[2,"Captain Smoker",16.5,16.6],[12,"Supido Secret",16.3,17.3],[4,"Kisembo",16.2,16.9],[6,"Risk And Famous",16.2,16.5],[8,"Tiger Tom",16.2,16.9],[5,"Malietoa",16.1,17.3],[7,"Son O' War",16.1,16.8],[9,"Better Bloom",16.0,17.5],[10,"Mane Angel",15.8,16.9],[11,"Rani Velu",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQ1/better-bloom_64x64.png",
+      "silkc": "LIME GREEN, PURPLE SASH, WHITE SLEEVES, PURPLE AND WHITE QUARTERED CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/queanbeyan/race-3-17225528"
+     },
+     {
+      "no": 4,
+      "time": "2:55pm",
+      "horse": "4. In Circles",
+      "price": "$2.60",
+      "gd": 8.23,
+      "pace": "on",
+      "fc": 4,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (44% edge score): came in $3.20→$2.60, bad luck last start, finishing speed #2, form points 10/12. TOP: 70/30 price-weighted blend (35%). Model 45% (rank 1), Sportsbet 30%. Strongest inputs: opening market 10.0/10, track record 9.8/10. Last starts 2-1-6-3-2 (latest first); 1 win from 9 starts, 0 from 2 on Soft. Model/market edge 1.49, so it carries the 🧠 EDGE tag. Price $2.60 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "12. Builtthiscity",
+       "price": "$71.00 / pl $13.25",
+       "why": "GEM (WIN) 💎 8/12 points: placed top 3 in 3 of last 5 (+2); finishing speed AFS rank 2 (+2); 6.0kg weight drop since last start (+1); fit: last run 12d ago (+1); won one of its last 3 starts (+2). NO BET: $71.00 is outside the $4–$21 win band. 3 places paid. Place $13.25 fixed (Sportsbet 5:24 AEST). Old-rule shadow (no stake): 1. Falstaffian $3.30 (Soft/Heavy winner, won in last 3, course winner, distance winner).",
+       "fc": 8,
+       "bet": "-",
+       "jk": "Rochelle Wedrat-Kroezen (a2)",
+       "bar": 3,
+       "ff": "657221",
+       "fl": [
+        61.0,
+        71.0,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQ2/builtthiscity_64x64.png",
+       "silkc": "EMERALD GREEN, HOT PINK HEART, HOT PINK SLEEVES, QUARTERED CAP"
+      },
+      "pl": 1.3,
+      "jk": "Coriah Keatings",
+      "bar": 1,
+      "ff": "323612",
+      "fl": [
+       3.2,
+       2.6,
+       "5:24"
+      ],
+      "map": [[4,"In Circles",17.4,17.5],[8,"Chairman's List",17.3,17.1],[1,"Falstaffian",16.9,17.0],[3,"Ole Miss",16.7,17.4],[2,"Benamera",16.0,17.7],[5,"O'hellyeah",16.0,17.0],[12,"Builtthiscity",14.9,17.5]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQ2/in-circles_64x64.png",
+      "silkc": "WHITE, RED SLEEVES AND CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/queanbeyan/race-4-17225529"
+     },
+     {
+      "no": 5,
+      "time": "3:35pm",
+      "horse": "8. Lavender Rose",
+      "price": "$2.25",
+      "gd": 6.53,
+      "pace": "mid",
+      "fc": 0,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (20% edge score): bad luck last start. TOP: 70/30 price-weighted blend (26%). Model 11% (rank 4), Sportsbet 35%. Strongest inputs: opening market 10.0/10, trainer-jockey 8.0/10. Last starts 4 (latest first); 0 wins from 1 starts, unraced on Soft. Price $2.25 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "11. Aerialize",
+       "price": "$5.50 / pl $1.75",
+       "why": "GEM (WIN) 💎 6/12 points: placed top 3 in 2 of last 5 (+1); finishing speed AFS rank 1 (+2); early speed rank 1 — settles top 4 on the map (+1); fit: last run 16d ago (+1); bad luck last start (\"Raced wide without cover throughout\") (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.75 fixed (Sportsbet 5:24 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 6,
+       "bet": "W",
+       "jk": "Glenn Cahill (a1.5)",
+       "bar": 1,
+       "ff": "364422",
+       "fl": [
+        3.9,
+        5.5,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQ3/aerialize_64x64.png",
+       "silkc": "GOLD, GREEN CHECKS, RED CAP"
+      },
+      "pl": 1.2,
+      "jk": "Brodie Loy",
+      "bar": 9,
+      "ff": "4x",
+      "fl": [
+       2.35,
+       2.25,
+       "5:24"
+      ],
+      "map": [[11,"Aerialize",17.1,18.2],[10,"Take Off",17.0,17.0],[1,"Eighteen Months",16.9,17.4],[3,"Highwire Artist",16.9,17.8],[6,"Cat's Eye",16.6,17.9],[8,"Lavender Rose",16.0,17.0],[9,"Real Soon",16.0,18.0],[2,"Cool Warrior",null,null],[4,"The Bodalla Flash",null,null],[5,"Villa Veloce",null,null],[7,"Charmzera",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQ3/lavender-rose_64x64.png",
+      "silkc": "LAVENDER, RED ROSE, WHITE SLEEVES AND CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/queanbeyan/race-5-17225523"
+     },
+     {
+      "no": 6,
+      "time": "4:10pm",
+      "horse": "2. Navajo Code",
+      "price": "$5.00",
+      "gd": 7.82,
+      "pace": "mid",
+      "fc": 2,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (26% edge score): bad luck last start. TOP: 70/30 price-weighted blend (21%). Model 36% (rank 1), Sportsbet 15%. Strongest inputs: trainer-jockey 9.0/10, prizemoney 9.0/10. Last starts 2-8-4-1-1 (latest first); 2 wins from 11 starts, 0 from 5 on Soft. Model/market edge 2.45, so it carries the 🧠 EDGE tag. Price $5.00 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "13. Walk Up Start",
+       "price": "$31.00 / pl $8.25",
+       "why": "GEM (WIN) 💎 8/12 points: placed top 3 in 3 of last 5 (+2); finishing speed AFS rank 2 (+2); early speed rank 3 — settles top 4 on the map (+1); 2.0kg weight drop since last start (+1); fit: last run 12d ago (+1); bad luck last start (\"Knuckled on jumping, shifted out and contacted Brass Monkeys\") (+1). NO BET: $31.00 is outside the $4–$21 win band. 3 places paid. Place $8.25 fixed (Sportsbet 5:24 AEST). Old-rule shadow (no stake): 8. Hell Of A Show $6.50 (Soft/Heavy winner, beaten <=2L last start, course winner, distance winner). ⚠️ EMERGENCY: only runs if a horse ahead of it is scratched.",
+       "fc": 8,
+       "bet": "-",
+       "jk": "-",
+       "bar": 12,
+       "ff": "021543",
+       "fl": [
+        35.0,
+        31.0,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQx/walk-up-start_64x64.png",
+       "silkc": "WHITE, GOLD SLEEVES AND CAP"
+      },
+      "pl": 2.0,
+      "jk": "Jordan Quince (a2)",
+      "bar": 3,
+      "ff": "x11482",
+      "fl": [
+       4.6,
+       5.0,
+       "5:24"
+      ],
+      "map": [[3,"Merchant Reign",17.7,17.7],[14,"I Iz Brilliant",17.2,17.0,"em"],[2,"Navajo Code",17.1,17.1],[9,"Nefradite",16.9,17.6],[5,"Very Sirius",16.8,17.2],[1,"Smashing Lulu",16.7,17.5],[7,"Kotaishi",16.6,16.9],[10,"Do Ya Head In",16.6,16.9],[8,"Hell Of A Show",16.5,17.0],[12,"Rosy Sue",null,null,"em"]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQx/navajo-code_64x64.png",
+      "silkc": "YELLOW, RED DIAMOND AND ARMBANDS, RED AND YELLOW SPOTS CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/queanbeyan/race-6-17225530"
+     },
+     {
+      "no": 7,
+      "time": "4:50pm",
+      "horse": "3. Folsomprisonhooves",
+      "price": "$6.50",
+      "gd": 8.11,
+      "pace": "mid",
+      "fc": 3,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (20% edge score): drifted $5.00→$6.50. TOP: 70/30 price-weighted blend (18%). Model 42% (rank 1), Sportsbet 10%. Strongest inputs: track record 10.0/10, opening market 10.0/10. Last starts 1-4-2-2-2 (latest first); 1 win from 6 starts, 1 from 2 on Soft. Model/market edge 4.04, so it carries the 🧠 EDGE tag. Price $6.50 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "13. Vainstream",
+       "price": "$5.50 / pl $2.30",
+       "why": "GEM (WIN) 💎 8/12 points: placed top 3 in 2 of last 5 (+1); placed 6/10 at this track (+1); finishing speed AFS rank 1 (+2); early speed rank 1 — settles top 4 on the map (+1); 2.0kg weight drop since last start (+1); fit: last run 13d ago (+1); bad luck last start (\"Hampered on jumping when crowded between Shoreman and Soho S\") (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.30 fixed (Sportsbet 5:24 AEST). Old-rule shadow (no stake): 13. Vainstream $5.50 (Soft/Heavy winner, course winner, distance winner). ⚠️ EMERGENCY: only runs if a horse ahead of it is scratched.",
+       "fc": 8,
+       "bet": "W",
+       "jk": "Deon Le Roux (a2)",
+       "bar": 9,
+       "ff": "226653",
+       "fl": [
+        7.5,
+        5.5,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQy/vainstream_64x64.png",
+       "silkc": "BLACK AND GOLD STRIPES, BLACK CAP, GOLD SPOTS, GOLD POM POM"
+      },
+      "pl": 2.5,
+      "jk": "Molly Bourke",
+      "bar": 1,
+      "ff": "722241",
+      "fl": [
+       5.0,
+       6.5,
+       "5:24"
+      ],
+      "map": [[13,"Vainstream",18.1,18.8,"em"],[15,"Our Lady Rockstar",17.3,17.4,"em"],[6,"Minks Written",17.2,17.7],[9,"Prince Of Love",17.2,18.2],[14,"Designed Spindle",17.2,18.0,"em"],[2,"Cosmic Attraction",17.0,17.0],[12,"Slay Queen",16.9,17.5],[11,"Zeema",16.5,17.8],[8,"Larkin",16.2,17.6],[4,"Bourbon Queen",16.0,18.0],[5,"Artful Lady",16.0,17.0],[3,"Folsomprisonhooves",null,null],[7,"Bella Piazza",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQy/folsomprisonhooves_64x64.png",
+      "silkc": "BROWN, YELLOW DIAMOND, YELLOW SLEEVES AND CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/queanbeyan/race-7-17225531"
+     }
+    ],
+    "multi": {
+     "legs": [
+      {
+       "no": 1,
+       "horse": "1. Mandy Canrun",
+       "price": "$2.20"
       },
       {
        "no": 2,
-       "horse": "9. Hurkle Durkle",
-       "price": "$2.80"
+       "horse": "1. Hard Grunt",
+       "price": "$3.30"
       },
       {
-       "no": 3,
-       "horse": "2. Golden Octavian",
-       "price": "$2.70"
+       "no": 4,
+       "horse": "4. In Circles",
+       "price": "$2.60"
       }
      ],
-     "odds": "$34.78"
+     "odds": "$18.88"
+    }
+   },
+   {
+    "id": "rok",
+    "track": "Rockhampton",
+    "condition": "Soft 6 (Sportsbet live race-day rating 5:24 AEST)",
+    "rail": "+4m entire",
+    "direction": "clockwise",
+    "sigMax": 5,
+    "races": [
+     {
+      "no": 1,
+      "time": "2:07pm",
+      "horse": "5. Sanderosa",
+      "price": "$1.65",
+      "gd": 7.93,
+      "pace": "on",
+      "fc": 1,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (53% edge score): came in $1.90→$1.65, bad luck last start, finishing speed #1. TOP: 70/30 price-weighted blend (47%). Model 39% (rank 1), Sportsbet 48%. Strongest inputs: opening market 10.0/10, early speed 9.0/10. Last starts 2 (latest first); 0 wins from 1 starts, unraced on Soft. Price $1.65 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "3. Canobie",
+       "price": "$6.50 / pl $2.50",
+       "why": "GEM (WIN) 💎 4/12 points: early speed rank 1 — settles top 4 on the map (+1); class drop (last start $35k race) (+1); fit: 2U (+1); bad luck last start (\"Laid inwards under pressure in the home straight. Bumped by\") (+1). WIN bet (inside the $4–$21 band). 2 places paid (6-runner field). Place $2.50 fixed (Sportsbet 5:24 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 4,
+       "bet": "W",
+       "jk": "Tahlia Fenlon",
+       "bar": 4,
+       "ff": "5",
+       "fl": [
+        5.5,
+        6.5,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDU1/canobie_64x64.png",
+       "silkc": "LIGHT BLUE, RED DIAMONDS"
+      },
+      "pl": 1.2,
+      "jk": "Ashley Butler",
+      "bar": 5,
+      "ff": "2",
+      "fl": [
+       1.9,
+       1.65,
+       "5:24"
+      ],
+      "map": [[3,"Canobie",17.0,17.0],[5,"Sanderosa",17.0,18.0],[7,"Golden Annie",16.2,16.8],[1,"Hold Your Line",null,null],[2,"Mad Fury",null,null],[6,"Wings Of Fire",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDU1/sanderosa_64x64.png",
+      "silkc": "TANGERINE, BOTTLE GREEN DIAMONDS ON SLEEVES, TANGERINE CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/rockhampton/race-1-17225938"
+     },
+     {
+      "no": 2,
+      "time": "2:42pm",
+      "horse": "3. Better Than Words",
+      "price": "$2.05",
+      "gd": 7.44,
+      "pace": "mid",
+      "fc": 3,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (35% edge score): bad luck last start, finishing speed #1. TOP: 70/30 price-weighted blend (36%). Model 29% (rank 1), Sportsbet 38%. Strongest inputs: opening market 10.0/10, finishing speed 9.0/10. Last starts 3-3-3-6-7 (latest first); 4 wins from 26 starts, 2 from 15 on Soft. Price $2.05 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "6. Always Delivers",
+       "price": "$6.00 / pl $2.63",
+       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 3 of last 5 (+2); placed 1/2 at this track (+1); early speed rank 3 — settles top 4 on the map (+1); 3.5kg weight drop since last start (+1); fit: last run 13d ago (+1); bad luck last start (\"Slow to begin. Raced wide throughout\") (+1). WIN bet (inside the $4–$21 band). 2 places paid (7-runner field). Place $2.63 fixed (Sportsbet 5:24 AEST). Old-rule shadow (no stake): 4. Neptune Legend $10.00 (Soft/Heavy winner, won in last 3, course winner, distance winner).",
+       "fc": 7,
+       "bet": "W",
+       "jk": "Tasha Chambers",
+       "bar": 3,
+       "ff": "10x330",
+       "fl": [
+        7.0,
+        6.0,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDU2/always-delivers_64x64.png",
+       "silkc": "ROYAL BLUE, WHITE VEE YOKE AND SLEEVES, ROYAL BLUE ARMBANDS, WHITE CAP"
+      },
+      "pl": 1.33,
+      "jk": "Tahlia Fenlon",
+      "bar": 7,
+      "ff": "x76333",
+      "fl": [
+       1.95,
+       2.05,
+       "5:24"
+      ],
+      "map": [[1,"Cash Artist",16.4,17.1],[7,"Enterprise Valour",16.0,16.0],[6,"Always Delivers",15.8,16.3],[3,"Better Than Words",15.6,17.5],[2,"Rajnish",15.5,17.2],[4,"Neptune Legend",15.0,17.0],[5,"Aloysius",15.0,16.9]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDU2/better-than-words_64x64.png",
+      "silkc": "CERISE, PURPLE SASH, QUARTERED CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/rockhampton/race-2-17225939"
+     },
+     {
+      "no": 3,
+      "time": "3:17pm",
+      "horse": "2. Pierata's Spirit",
+      "price": "$1.85",
+      "gd": 7.19,
+      "pace": "on",
+      "fc": 0,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (25% edge score): bad luck last start. TOP: 70/30 price-weighted blend (28%). Model 24% (rank 1), Sportsbet 28%. Strongest inputs: trainer-jockey 10.0/10, opening market 10.0/10. Last starts 5-4-5 (latest first); 0 wins from 3 starts, 0 from 2 on Soft. Price $1.85 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "15. Andhe's Brave",
+       "price": "$3.40 / pl $1.75",
+       "why": "GEM (WIN) 💎 6/12 points: finishing speed AFS rank 2 (+2); early speed rank 2 — settles top 4 on the map (+1); class drop (last start $42k race) (+1); bad luck last start (\"On jumping shifted out and bumped Markos Port\") (+1); trainer-jockey strike 29% (77 rides) (+1). NO BET: $3.40 is outside the $4–$21 win band. 3 places paid. Place $1.75 fixed (Sportsbet 5:24 AEST). Old-rule shadow: no runner with 2+ signals. ⚠️ EMERGENCY: only runs if a horse ahead of it is scratched.",
+       "fc": 6,
+       "bet": "-",
+       "jk": "Warwick Satherley",
+       "bar": 2,
+       "ff": "7x757x",
+       "fl": [
+        6.0,
+        3.4,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDU3/andhe-s-brave_64x64.png",
+       "silkc": "SILVER AND MAROON QUARTERS, SILVER SLEEVES, QUARTERED CAP"
+      },
+      "pl": 1.3,
+      "jk": "Ryan Wiggins",
+      "bar": 10,
+      "ff": "5x45",
+      "fl": [
+       1.7,
+       1.85,
+       "5:24"
+      ],
+      "map": [[16,"Balkan Melody",17.1,17.7,"em"],[2,"Pierata's Spirit",17.0,17.6],[6,"Cyclone Topboy",17.0,17.0],[15,"Andhe's Brave",17.0,17.9,"em"],[8,"Tiaki",16.8,17.0],[14,"Umpqua",16.8,17.2,"em"],[18,"Menacing Kaiser",16.7,16.5,"em"],[3,"Watch The Fort",16.2,18.1],[13,"Aureum Key",15.7,17.4],[1,"Tandar",null,null],[4,"Power Of Odusia",null,null],[5,"Trusty Wally",null,null],[7,"Obey The Law",null,null],[10,"Donna Susan",null,null],[11,"Zigenbine",null,null],[12,"Smart Barbie",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDU3/pierata-s-spirit_64x64.png",
+      "silkc": "GREY, ONE SYNDICATIONS LOGOS, NAVY BLUE DIAGONAL HALVED SLEEVES, NAVY BLUE CAP, GOLD SEAMS",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/rockhampton/race-3-17225940"
+     },
+     {
+      "no": 4,
+      "time": "3:57pm",
+      "horse": "4. Thebarberofseville",
+      "price": "$2.25",
+      "gd": 7.38,
+      "pace": "mid",
+      "fc": 3,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (30% edge score): came in $3.60→$2.25. TOP: 70/30 price-weighted blend (33%). Model 28% (rank 2), Sportsbet 35%. Strongest inputs: trainer-jockey 10.0/10, opening market 10.0/10. Last starts 2-3-7-8-6 (latest first); 4 wins from 37 starts, 2 from 13 on Soft. Price $2.25 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "8. Sport",
+       "price": "$6.50 / pl $2.88",
+       "why": "GEM (WIN) 💎 10/12 points: placed top 3 in 2 of last 5 (+1); placed 5/7 at this track (+1); finishing speed AFS rank 2 (+2); early speed rank 3 — settles top 4 on the map (+1); 5.0kg weight drop since last start (+1); fit: last run 21d ago (+1); bad luck last start (\"Began awkwardly. Raced ungenerously in the early and middle\") (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 2 places paid (6-runner field). Place $2.88 fixed (Sportsbet 5:25 AEST). Old-rule shadow (no stake): 6. Sujeed $3.60 (Soft/Heavy winner, beaten <=2L last start, course winner).",
+       "fc": 10,
+       "bet": "W",
+       "jk": "Amy Graham (a2)",
+       "bar": 6,
+       "ff": "19x481",
+       "fl": [
+        6.0,
+        6.5,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDU4/sport_64x64.png",
+       "silkc": "ROYAL BLUE, WHITE DIAMONDS, WHITE SLEEVES AND CAP"
+      },
+      "pl": 1.4,
+      "jk": "Ashley Butler",
+      "bar": 3,
+      "ff": "68x732",
+      "fl": [
+       3.6,
+       2.25,
+       "5:25"
+      ],
+      "map": [[2,"Deferential",17.3,17.8],[1,"Cosmic Beauty",17.0,16.0],[8,"Sport",16.5,18.1],[3,"Bayerische",16.3,17.7],[4,"Thebarberofseville",16.3,17.6],[6,"Sujeed",16.3,18.4]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDU4/thebarberofseville_64x64.png",
+      "silkc": "PINK, LIME SLEEVES AND CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/rockhampton/race-4-17225928"
+     },
+     {
+      "no": 5,
+      "time": "4:34pm",
+      "horse": "4. Four Leaf Wonder",
+      "price": "$1.95",
+      "gd": 8.33,
+      "pace": "on",
+      "fc": 3,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (47% edge score): came in $2.90→$1.95, form points 9/12. TOP: 70/30 price-weighted blend (43%). Model 47% (rank 1), Sportsbet 40%. Strongest inputs: trainer-jockey 10.0/10, opening market 10.0/10. Last starts 2-2-1-7-3 (latest first); 2 wins from 20 starts, 1 from 7 on Soft. Price $1.95 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "2. Mr Democrat",
+       "price": "$6.00 / pl $1.70",
+       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 3 of last 5 (+2); finishing speed AFS rank 4 (+1); fit: last run 12d ago (+1); bad luck last start (\"Began awkwardly. Laid in under pressure in the home straight\") (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.70 fixed (Sportsbet 5:25 AEST). Old-rule shadow (no stake): 2. Mr Democrat $6.00 (won in last 3, course winner, distance winner).",
+       "fc": 7,
+       "bet": "W",
+       "jk": "Tahlia Fenlon",
+       "bar": 3,
+       "ff": "921441",
+       "fl": [
+        6.0,
+        6.0,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDU5/mr-democrat_64x64.png",
+       "silkc": "GOLD, BLACK STRIPES, HOOPED SLEEVES AND CAP"
+      },
+      "pl": 1.17,
+      "jk": "Nikki Olzard (a2)",
+      "bar": 2,
+      "ff": "37x122",
+      "fl": [
+       2.9,
+       1.95,
+       "5:25"
+      ],
+      "map": [[4,"Four Leaf Wonder",17.5,17.5],[3,"Darling Clementine",17.4,18.1],[11,"Frosty's Gotcha",17.0,17.0],[7,"Royal Armada",16.6,17.1],[9,"Boom Boom Bella",16.6,17.7],[6,"Oh Pretty Emma",16.4,17.5],[1,"Itza Charmdeel",16.3,17.9],[2,"Mr Democrat",16.1,17.6]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDU5/four-leaf-wonder_64x64.png",
+      "silkc": "PURPLE, ORANGE STARS",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/rockhampton/race-5-17225941"
+     },
+     {
+      "no": 6,
+      "time": "5:10pm",
+      "horse": "7. Egyptian Thorn",
+      "price": "$2.80",
+      "gd": 7.35,
+      "pace": "back",
+      "fc": 0,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (28% edge score): came in $3.20→$2.80. TOP: 70/30 price-weighted blend (28%). Model 27% (rank 1), Sportsbet 28%. Strongest inputs: trainer-jockey 10.0/10, opening market 9.4/10. Last starts 2-6-5-6-4 (latest first); 0 wins from 7 starts, 0 from 2 on Soft. Price $2.80 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "9. Marellity",
+       "price": "$4.20 / pl $1.50",
+       "why": "GEM (WIN) 💎 8/12 points: placed top 3 in 3 of last 5 (+2); placed 2/3 at this distance (+1); finishing speed AFS rank 2 (+2); early speed rank 1 — settles top 4 on the map (+1); fit: last run 11d ago (+1); bad luck last start (\"Began awkwardly. Raced wide early before improving forward t\") (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.50 fixed (Sportsbet 5:25 AEST). Old-rule shadow (no stake): 10. Jardin De Lys $12.00 (Soft/Heavy winner, beaten <=2L last start, distance winner).",
+       "fc": 8,
+       "bet": "W",
+       "jk": "Ben Kennedy",
+       "bar": 7,
+       "ff": "3x3542",
+       "fl": [
+        5.0,
+        4.2,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDYw/marellity_64x64.png",
+       "silkc": "CERISE, PURPLE SASH, QUARTERED CAP"
+      },
+      "pl": 1.3,
+      "jk": "Tahlia Fenlon",
+      "bar": 2,
+      "ff": "4x6562",
+      "fl": [
+       3.2,
+       2.8,
+       "5:25"
+      ],
+      "map": [[9,"Marellity",17.9,18.0],[1,"Lonhy's Fabre",17.4,17.2],[10,"Jardin De Lys",17.4,17.0],[6,"Leica Flamingo",16.9,17.9],[2,"Flying Mean",16.4,18.3],[3,"Ohh Errol",16.2,17.3],[7,"Egyptian Thorn",15.8,17.7],[5,"I'm Not Grey",15.0,18.0]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDYw/egyptian-thorn_64x64.png",
+      "silkc": "WHITE, BLUE STARS, RED SLEEVES, WHITE CAP WITH BLUE AND RED STARS",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/rockhampton/race-6-17225929"
+     },
+     {
+      "no": 7,
+      "time": "5:42pm",
+      "horse": "5. Presocratics",
+      "price": "$3.80",
+      "gd": 8.2,
+      "pace": "on",
+      "fc": 5,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (38% edge score): came in $6.00→$3.80, bad luck last start, finishing speed #1, form points 10/12. TOP: 70/30 price-weighted blend (28%). Model 44% (rank 1), Sportsbet 21%. Strongest inputs: going record 10.0/10, distance record 10.0/10. Last starts 4-0-1-1-7 (latest first); 5 wins from 18 starts, 3 from 7 on Soft. Model/market edge 2.15, so it carries the 🧠 EDGE tag. Price $3.80 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "8. Saraqael",
+       "price": "$4.60 / pl $1.62",
+       "why": "GEM (WIN) 💎 8/12 points: placed top 3 in 5 of last 5 (+2); placed 12/15 at this track (+1); finishing speed AFS rank 2 (+2); early speed rank 1 — settles top 4 on the map (+1); fit: last run 19d ago (+1); family pairing (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.62 fixed (Sportsbet 5:24 AEST). Old-rule shadow (no stake): 1. Tizso Fab $16.00 (Soft/Heavy winner, won in last 3, course winner, distance winner).",
+       "fc": 8,
+       "bet": "W",
+       "jk": "Warwick Satherley",
+       "bar": 4,
+       "ff": "x12222",
+       "fl": [
+        5.5,
+        4.6,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDU0/saraqael_64x64.png",
+       "silkc": "ROYAL BLUE, WHITE FERN, BLACK SLEEVES, WHITE PORTUGUESE CROSSES"
+      },
+      "pl": 1.5,
+      "jk": "Adam Spinks",
+      "bar": 1,
+      "ff": "7110x4",
+      "fl": [
+       6.0,
+       3.8,
+       "5:24"
+      ],
+      "map": [[8,"Saraqael",18.0,18.6],[6,"Alloutatime",17.0,18.2],[1,"Tizso Fab",16.9,18.1],[2,"Astra Star",16.9,18.1],[5,"Presocratics",16.9,18.8],[4,"Craving Magic",16.8,18.1],[10,"Big Boy George",16.6,17.5],[9,"Horrible Hank",16.5,18.0],[7,"Bungarribee Lad",16.3,18.3]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjEwMDU0/presocratics_64x64.png",
+      "silkc": "BLACK, WHITE STRIPES, WHITE SLEEVES WITH BLACK HORSESHOES, QUARTERED CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/rockhampton/race-7-17225937"
+     }
+    ],
+    "multi": {
+     "legs": [
+      {
+       "no": 1,
+       "horse": "5. Sanderosa",
+       "price": "$1.65"
+      },
+      {
+       "no": 5,
+       "horse": "4. Four Leaf Wonder",
+       "price": "$1.95"
+      },
+      {
+       "no": 7,
+       "horse": "5. Presocratics",
+       "price": "$3.80"
+      }
+     ],
+     "odds": "$12.23"
+    }
+   },
+   {
+    "id": "sey",
+    "track": "Seymour",
+    "condition": "Good 4 (Sportsbet live race-day rating 5:24 AEST)",
+    "rail": "Out 7m entire circuit",
+    "direction": "anticlockwise",
+    "sigMax": 5,
+    "races": [
+     {
+      "no": 1,
+      "time": "2:25pm",
+      "horse": "9. Majestic Son",
+      "price": "$2.20",
+      "gd": 7.4,
+      "pace": "mid",
+      "fc": 1,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (33% edge score): came in $2.60→$2.20, bad luck last start. TOP: 70/30 price-weighted blend (34%). Model 28% (rank 1), Sportsbet 35%. Strongest inputs: opening market 10.0/10, prizemoney 9.0/10. Last starts 2-3 (latest first); 0 wins from 2 starts, unraced on Good. Price $2.20 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "4. The Old Man",
+       "price": "$13.00 / pl $3.10",
+       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 2 of last 4 (+1); placed 2/4 at this distance (+1); finishing speed AFS rank 3 (+2); early speed rank 3 — settles top 4 on the map (+1); fit: 2U (+1); bad luck last start (\"Raced four-wide without cover throughout\") (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $3.10 fixed (Sportsbet 5:24 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 7,
+       "bet": "W",
+       "jk": "Ryan Houston",
+       "bar": 6,
+       "ff": "737x2",
+       "fl": [
+        15.0,
+        13.0,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTU1/the-old-man_64x64.png",
+       "silkc": "WHITE, GREEN SPOTS, RED CAP"
+      },
+      "pl": 1.2,
+      "jk": "Beau Mertens",
+      "bar": 10,
+      "ff": "3x2",
+      "fl": [
+       2.6,
+       2.2,
+       "5:24"
+      ],
+      "map": [[11,"Spirit Of Omaha",16.5,16.6],[3,"Full Of Knowledge",16.4,17.5],[4,"The Old Man",15.6,17.0],[7,"Big Lap",15.6,17.7],[8,"Caxton Street",15.0,17.0],[1,"Code",null,null],[2,"Disorganised",null,null],[5,"Toronado Prince",null,null],[9,"Majestic Son",null,null],[10,"Altadena",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTU1/majestic-son_64x64.png",
+      "silkc": "WHITE, RED STRIPES",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/seymour/race-1-17225552"
+     },
+     {
+      "no": 2,
+      "time": "3:00pm",
+      "horse": "1. Aerial Wonder",
+      "price": "$1.65",
+      "gd": 7.12,
+      "pace": "mid",
+      "fc": 0,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (38% edge score): came in $2.60→$1.65. TOP: 70/30 price-weighted blend (40%). Model 22% (rank 2), Sportsbet 48%. Strongest inputs: opening market 9.3/10, trainer-jockey 9.0/10. First starter, so there are no form lines to judge. Price $1.65 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "6. Miss Sherlock",
+       "price": "$3.00 / pl $1.17",
+       "why": "GEM (WIN) 💎 3/12 points: fit: 2U (+1); bad luck last start (\"Raced keenly in the early stages. Raised its head when awkwa\") (+1); trainer-jockey strike 20% (958 rides) (+1). NO BET: $3.00 is outside the $4–$21 win band. 3 places paid. Place $1.17 fixed (Sportsbet 5:25 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 3,
+       "bet": "-",
+       "jk": "Jordan Childs",
+       "bar": 4,
+       "ff": "5",
+       "fl": [
+        2.4,
+        3.0,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQ4/miss-sherlock_64x64.png",
+       "silkc": "PINK AND PURPLE STRIPES, WHITE SLEEVES AND CAP"
+      },
+      "pl": 1.05,
+      "jk": "Jamie Melham",
+      "bar": 3,
+      "fl": [
+       2.6,
+       1.65,
+       "5:25"
+      ],
+      "map": [[6,"Miss Sherlock",16.0,17.0],[1,"Aerial Wonder",null,null],[2,"Artemis Too",null,null],[3,"Cindy Lou",null,null],[4,"Magna Peak",null,null],[5,"Mareenya",null,null],[7,"Spellbinding",null,null],[8,"The Cleaning Maid",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQ4/aerial-wonder_64x64.png",
+      "silkc": "RED, WHITE ACE BLOODSTOCK LOGO AND WORDING ON SIDES, WHITE SLEEVES, RED STRIPE, WHITE CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/seymour/race-2-17225557"
+     },
+     {
+      "no": 3,
+      "time": "3:30pm",
+      "horse": "12. Ottolenghi",
+      "price": "$2.80",
+      "gd": 6.71,
+      "pace": "on",
+      "fc": 1,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (20% edge score), no bonus signals. TOP: 70/30 price-weighted blend (24%). Model 14% (rank 2), Sportsbet 28%. Strongest inputs: opening market 10.0/10, early speed 9.0/10. Last starts 2-5-2-6 (latest first); 0 wins from 5 starts, 0 from 4 on Good. Price $2.80 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "7. Slugger",
+       "price": "$8.00 / pl $2.40",
+       "why": "GEM (WIN) 💎 4/12 points: early speed rank 3 — settles top 4 on the map (+1); fit: last run 14d ago (+1); bad luck last start (\"Slow to begin. Shifted in and away from Fram Strait approach\") (+1); trainer-jockey strike 23% (277 rides) (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.40 fixed (Sportsbet 5:25 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 4,
+       "bet": "W",
+       "jk": "Jamie Melham",
+       "bar": 6,
+       "ff": "543",
+       "fl": [
+        9.5,
+        8.0,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQ5/slugger_64x64.png",
+       "silkc": "ROYAL BLUE, RED DICE AND SEAMS"
+      },
+      "pl": 1.4,
+      "jk": "Daniel Stackhouse",
+      "bar": 2,
+      "ff": "6x25x2",
+      "fl": [
+       2.8,
+       2.8,
+       "5:25"
+      ],
+      "map": [[12,"Ottolenghi",16.6,16.3],[10,"Carry Trade",16.5,16.8],[7,"Slugger",16.2,16.9],[8,"Superwill",16.2,17.0],[11,"Jezebel Jenni",16.2,17.3],[9,"Tufflee",16.0,18.0],[6,"Gallantry",15.7,17.1],[14,"All Chips In",15.6,16.3,"em"],[1,"Achy Breaky Heart",14.8,17.5],[2,"Another Pothole",null,null],[3,"Ardrossi",null,null],[4,"Ariki",null,null],[5,"Big Hero",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTQ5/ottolenghi_64x64.png",
+      "silkc": "NAVY, GOLD SASH, SLEEVES AND CAP, WHITE POM POM",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/seymour/race-3-17225532"
+     },
+     {
+      "no": 4,
+      "time": "4:00pm",
+      "horse": "4. Seinfeld",
+      "price": "$2.50",
+      "gd": 6.64,
+      "pace": "on",
+      "fc": 1,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (24% edge score): bad luck last start, form points 8/12. TOP: 70/30 price-weighted blend (25%). Model 13% (rank 2), Sportsbet 29%. Strongest inputs: opening market 10.0/10, prizemoney 9.0/10. Last starts 2-0-3-2-4 (latest first); 0 wins from 5 starts, 0 from 1 on Good. Price $2.50 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "11. Asami",
+       "price": "$16.00 / pl $4.00",
+       "why": "GEM (WIN) 💎 4/12 points: finishing speed AFS rank 2 (+2); early speed rank 2 — settles top 4 on the map (+1); fit: 3U (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $4.00 fixed (Sportsbet 5:24 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 4,
+       "bet": "W",
+       "jk": "Brittany Button",
+       "bar": 11,
+       "ff": "69x43",
+       "fl": [
+        10.0,
+        16.0,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTUw/asami_64x64.png",
+       "silkc": "RED, PURPLE HOOPS, WHITE SLEEVES, PURPLE SPOTS"
+      },
+      "pl": 1.33,
+      "jk": "Jordan Childs",
+      "bar": 7,
+      "ff": "423x02",
+      "fl": [
+       2.3,
+       2.5,
+       "5:24"
+      ],
+      "map": [[9,"Stunning Kitty",16.2,16.6],[4,"Seinfeld",16.0,16.8],[11,"Asami",16.0,17.0],[3,"Scorpion",15.8,16.9],[15,"Grey Flyer",15.4,16.8,"em"],[10,"Angel Don't Cry",15.2,16.1],[16,"Irish Master",15.2,16.4,"em"],[6,"Frankel's Word",15.1,17.2],[8,"Street Smart Boy",15.0,16.0],[14,"Lake Moraine",15.0,16.0,"em"],[1,"Erupt",14.5,15.3],[2,"Just Stay",null,null],[7,"Snowpro",null,null],[12,"Jenni Valentina",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTUw/seinfeld_64x64.png",
+      "silkc": "NAVY BLUE, GOLD HOOPS, WHITE SLEEVES AND CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/seymour/race-4-17225554"
+     },
+     {
+      "no": 5,
+      "time": "4:30pm",
+      "horse": "6. Fullboardsupport",
+      "price": "$7.00",
+      "gd": 7.13,
+      "pace": "back",
+      "fc": 3,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (17% edge score): finishing speed #2, form points 9/12. Plain 70/30 blend pick would be 1. Montesquieu $4.00 (shadow). TOP: 70/30 price-weighted blend (13%). Model 23% (rank 1), Sportsbet 9%. Strongest inputs: distance record 9.8/10, trainer-jockey 9.0/10. Last starts 1-2-5 (latest first); 1 win from 3 starts, 0 from 1 on Good. Model/market edge 2.56, so it carries the 🧠 EDGE tag. Price $7.00 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "1. Montesquieu",
+       "price": "$4.00 / pl $2.00",
+       "why": "GEM (WIN) 💎 9/12 points: placed top 3 in 3 of last 5 (+2); placed 2/2 at this distance (+1); class drop (last start $45k race) (+1); fit: 2U (+1); bad luck last start (\"Bumped and carried in by Faro Lady shortly after the start\") (+1); trainer-jockey strike 20% (958 rides) (+1); won one of its last 3 starts (+2). NO BET: $4.00 is outside the $4–$21 win band. 3 places paid. Place $2.00 fixed (Sportsbet 5:24 AEST). Old-rule shadow (no stake): 1. Montesquieu $4.00 (Soft/Heavy winner, won in last 3, distance winner).",
+       "fc": 9,
+       "bet": "-",
+       "jk": "Jordan Childs",
+       "bar": 14,
+       "ff": "6335x1",
+       "fl": [
+        3.9,
+        4.0,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTUx/montesquieu_64x64.png",
+       "silkc": "ROYAL BLUE, WHITE HORSESHOE, BLACK AND WHITE CHECKED SLEEVES AND CAP"
+      },
+      "pl": 2.88,
+      "jk": "Billy Egan",
+      "bar": 15,
+      "ff": "521",
+      "fl": [
+       6.5,
+       7.0,
+       "5:24"
+      ],
+      "map": [[9,"Under The Hat",16.8,17.7],[13,"Fearless Monarch",16.3,17.0,"em"],[5,"San Marco",16.2,17.2],[8,"Watt On Earth",16.1,17.3],[7,"Subscription",16.0,17.0],[12,"Luvya Mumma",16.0,17.0],[3,"Late Harvest",15.8,17.2],[4,"French Gift",15.6,16.8],[6,"Fullboardsupport",15.5,17.4],[1,"Montesquieu",15.4,16.8],[10,"There Were Roses",15.4,17.1],[2,"Fisherman's Beach",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTUx/fullboardsupport_64x64.png",
+      "silkc": "ROYAL BLUE, WHITE AND RED BAND, WHITE SLEEVES, ROYAL BLUE AND RED ARMBANDS, QUARTERED CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/seymour/race-5-17225550"
+     },
+     {
+      "no": 6,
+      "time": "5:00pm",
+      "horse": "7. Circus Lights",
+      "price": "$3.80",
+      "gd": 6.83,
+      "pace": "mid",
+      "fc": 2,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (19% edge score): came in $4.60→$3.80. TOP: 70/30 price-weighted blend (19%). Model 17% (rank 2), Sportsbet 18%. Strongest inputs: trainer-jockey 10.0/10, opening market 10.0/10. Last starts 2-2-1-4 (latest first); 1 win from 4 starts, unraced on Good. Price $3.80 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "1. Heiwana Tamashi",
+       "price": "$7.00 / pl $2.63",
+       "why": "GEM (WIN) 💎 10/12 points: placed top 3 in 3 of last 4 (+2); placed 2/2 at this distance (+1); finishing speed AFS rank 4 (+1); early speed rank 2 — settles top 4 on the map (+1); 2.0kg weight drop since last start (+1); fit: 2U (+1); bad luck last start (\"Raced keenly in the early and middle stages. Carried wider n\") (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.63 fixed (Sportsbet 5:24 AEST). Old-rule shadow (no stake): 2. Doubtfree $13.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3, distance winner).",
+       "fc": 10,
+       "bet": "W",
+       "jk": "Changgyun Ma (a4)",
+       "bar": 11,
+       "ff": "1x31x5",
+       "fl": [
+        4.8,
+        7.0,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTUy/heiwana-tamashi_64x64.png",
+       "silkc": "GREEN, WHITE CAP"
+      },
+      "pl": 1.75,
+      "jk": "Ethan Brown",
+      "bar": 7,
+      "ff": "412x2",
+      "fl": [
+       4.6,
+       3.8,
+       "5:24"
+      ],
+      "map": [[12,"I'm Confused",17.0,17.0],[1,"Heiwana Tamashi",16.9,17.3],[2,"Doubtfree",16.9,17.2],[3,"Swing Your Magic",16.9,16.7],[11,"Perfect Night",16.3,17.9],[9,"Delta Sky",16.1,17.7],[15,"Coronation Turbo",16.0,17.2,"em"],[8,"Short Reply",15.9,17.2],[6,"Just Jenni",15.8,17.3],[7,"Circus Lights",15.8,16.8],[5,"Jazz Affair",15.5,18.0],[16,"Share The Music",15.5,17.1,"em"],[4,"Fyreline",14.9,16.6],[14,"Ole Daze",null,null,"em"]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTUy/circus-lights_64x64.png",
+      "silkc": "WHITE, NAVY BLUE HORSEHEAD WITH STAR, NAVY BLUE SLEEVES AND CAP, WHITE TASSEL",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/seymour/race-6-17225555"
+     },
+     {
+      "no": 7,
+      "time": "5:30pm",
+      "horse": "8. Invincible Lover",
+      "price": "$4.40",
+      "gd": 7.21,
+      "pace": "mid",
+      "fc": 2,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (20% edge score): drifted $4.00→$4.40, finishing speed #2. TOP: 70/30 price-weighted blend (18%). Model 24% (rank 2), Sportsbet 15%. Strongest inputs: trainer-jockey 10.0/10, finishing speed 8.6/10. Last starts 5-3-3-1-2 (latest first); 1 win from 8 starts, 0 from 6 on Good. Model/market edge 1.65, so it carries the 🧠 EDGE tag. Price $4.40 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "4. Long Island Oyster",
+       "price": "$5.50 / pl $2.25",
+       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 3 of last 3 (+2); class drop (last start $42k race) (+1); fit: 3U (+1); trainer-jockey strike 47% (15 rides) (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.25 fixed (Sportsbet 5:25 AEST). Old-rule shadow (no stake): 9. Over Shady $12.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3, distance winner).",
+       "fc": 7,
+       "bet": "W",
+       "jk": "Damien Thornton",
+       "bar": 13,
+       "ff": "3x31",
+       "fl": [
+        5.5,
+        5.5,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTUz/long-island-oyster_64x64.png",
+       "silkc": "LIME AND ROYAL BLUE CHECKS, LIME SLEEVES AND CAP"
+      },
+      "pl": 1.91,
+      "jk": "Billy Egan",
+      "bar": 11,
+      "ff": "21x335",
+      "fl": [
+       4.0,
+       4.4,
+       "5:25"
+      ],
+      "map": [[10,"Bronco Revolution",17.1,17.8],[5,"Flying Awasita",17.0,17.9],[6,"Prandium Tempus",17.0,17.9],[15,"Raging Monkey",17.0,18.0,"em"],[7,"Works Dirty",16.8,17.0],[8,"Invincible Lover",16.8,18.2],[4,"Long Island Oyster",16.6,17.4],[13,"El Salto",16.5,18.6,"em"],[2,"Just Think Twice",16.4,16.9],[9,"Over Shady",16.2,18.1],[3,"Up The Front",15.8,18.1],[1,"Eeny Meeny",15.6,17.6],[11,"Upinthecity",15.4,17.6]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTUz/invincible-lover_64x64.png",
+      "silkc": "ROYAL BLUE AND LIME GREEN DIAGONAL STRIPES, LIME GREEN CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/seymour/race-7-17225551"
+     },
+     {
+      "no": 8,
+      "time": "6:00pm",
+      "horse": "6. Yuki",
+      "price": "$3.70",
+      "gd": 6.72,
+      "pace": "mid",
+      "fc": 3,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (21% edge score): came in $6.00→$3.70, bad luck last start. Plain 70/30 blend pick would be 8. Layla $3.30 (shadow). TOP: 70/30 price-weighted blend (19%). Model 14% (rank 3), Sportsbet 20%. Strongest inputs: trainer-jockey 10.0/10, distance record 9.8/10. Last starts 5-2-1 (latest first); 1 win from 3 starts, unraced on Good. Price $3.70 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "10. Bonus Season",
+       "price": "$9.50 / pl $2.63",
+       "why": "GEM (WIN) 💎 7/12 points: placed top 3 in 3 of last 5 (+2); placed 2/3 at this distance (+1); bad luck last start (\"Bumped at the start\") (+1); trainer-jockey strike 20% (958 rides) (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.63 fixed (Sportsbet 5:25 AEST). Old-rule shadow (no stake): 5. Whiskey Joe $4.50 (Soft/Heavy winner, beaten <=2L last start, distance winner).",
+       "fc": 7,
+       "bet": "W",
+       "jk": "Jordan Childs",
+       "bar": 5,
+       "ff": "22109x",
+       "fl": [
+        6.0,
+        9.5,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTU0/bonus-season_64x64.png",
+       "silkc": "WHITE, RED STRIPES"
+      },
+      "pl": 1.53,
+      "jk": "Ethan Brown",
+      "bar": 11,
+      "ff": "125x",
+      "fl": [
+       6.0,
+       3.7,
+       "5:25"
+      ],
+      "map": [[8,"Layla",17.0,17.3],[2,"Yukaina",16.8,18.0],[3,"Mystic Reign",16.6,18.0],[4,"Shalailed",16.5,17.6],[15,"Oceanella",16.3,17.7,"em"],[12,"Shapenapit",16.2,17.8],[16,"Snappy Secret",16.1,17.2,"em"],[9,"Spirit Of Jo",16.0,18.0],[5,"Whiskey Joe",15.8,17.5],[6,"Yuki",15.8,16.7],[7,"Loving Mandy",15.7,17.7],[10,"Bonus Season",15.6,17.8]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5OTU0/yuki_64x64.png",
+      "silkc": "ROYAL BLUE",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/seymour/race-8-17225556"
+     }
+    ],
+    "multi": {
+     "legs": [
+      {
+       "no": 1,
+       "horse": "9. Majestic Son",
+       "price": "$2.20"
+      },
+      {
+       "no": 2,
+       "horse": "1. Aerial Wonder",
+       "price": "$1.65"
+      },
+      {
+       "no": 4,
+       "horse": "4. Seinfeld",
+       "price": "$2.50"
+      }
+     ],
+     "odds": "$9.07"
+    }
+   },
+   {
+    "id": "pin",
+    "track": "Pinjarra",
+    "condition": "Good 4 (Sportsbet live race-day rating 5:24 AEST)",
+    "rail": "+3m entire",
+    "direction": "anticlockwise",
+    "sigMax": 5,
+    "races": [
+     {
+      "no": 1,
+      "time": "4:42pm",
+      "horse": "9. Ginger Glitz",
+      "price": "$4.40",
+      "gd": 7.59,
+      "pace": "on",
+      "fc": 1,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (27% edge score): bad luck last start, finishing speed #2. Plain 70/30 blend pick would be 6. Karrakin $2.50 (shadow). TOP: 70/30 price-weighted blend (22%). Model 32% (rank 1), Sportsbet 18%. Strongest inputs: opening market 9.2/10, early speed 9.0/10. Last starts 3 (latest first); 0 wins from 1 starts, 0 from 1 on Good. Model/market edge 1.79, so it carries the 🧠 EDGE tag. Price $4.40 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "1. Magic Swoop",
+       "price": "$10.00 / pl $2.70",
+       "why": "GEM (WIN) 💎 4/12 points: early speed rank 3 — settles top 4 on the map (+1); 2.0kg weight drop since last start (+1); fit: 2U (+1); trainer-jockey strike 20% (5 rides) (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.70 fixed (Sportsbet 5:24 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 4,
+       "bet": "W",
+       "jk": "Jefferson Tsang (a2)",
+       "bar": 8,
+       "ff": "79x7",
+       "fl": [
+        16.0,
+        10.0,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5NDE0/magic-swoop_64x64.png",
+       "silkc": "GOLD, RED MALTESE CROSS AND CAP"
+      },
+      "pl": 1.62,
+      "jk": "Natasha Faithfull",
+      "bar": 2,
+      "ff": "3",
+      "fl": [
+       4.4,
+       4.4,
+       "5:24"
+      ],
+      "map": [[3,"The Mint Machine",16.0,17.0],[9,"Ginger Glitz",16.0,17.0],[1,"Magic Swoop",15.6,16.6],[2,"Rockfair",15.0,17.0],[10,"Splinterfly",15.0,18.0],[5,"Heaps 'n' Heaps",null,null],[6,"Karrakin",null,null],[7,"Ready To Smash",null,null],[8,"Victory Session",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5NDE0/ginger-glitz_64x64.png",
+      "silkc": "DARK BLUE, WHITE STAR, CHECKED SLEEVES AND CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/pinjarra/race-1-17219411"
+     },
+     {
+      "no": 2,
+      "time": "5:18pm",
+      "horse": "11. Lady Miranda",
+      "price": "$2.70",
+      "gd": 7.3,
+      "pace": "mid",
+      "fc": 0,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (26% edge score), no bonus signals. TOP: 70/30 price-weighted blend (30%). Model 26% (rank 1), Sportsbet 29%. Strongest inputs: opening market 10.0/10, trainer-jockey 9.0/10. First starter, so there are no form lines to judge. Price $2.70 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "2. Dance Of Dragons",
+       "price": "$3.50 / pl $1.33",
+       "why": "GEM (WIN) 💎 5/12 points: placed top 3 in 2 of last 4 (+1); finishing speed AFS rank 3 (+2); fit: 3U (+1); bad luck last start (\"Steadied when crowded approaching the 800m. Shifted in under\") (+1). NO BET: $3.50 is outside the $4–$21 win band. 3 places paid. Place $1.33 fixed (Sportsbet 5:24 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 5,
+       "bet": "-",
+       "jk": "Natasha Faithfull",
+       "bar": 7,
+       "ff": "36x93",
+       "fl": [
+        3.0,
+        3.5,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5NDE1/dance-of-dragons_64x64.png",
+       "silkc": "GOLD, BLACK FLEUR DE LYS, STRIPED SLEEVES, BLACK CAP, GOLD STAR"
+      },
+      "pl": 1.25,
+      "jk": "William Pike",
+      "bar": 5,
+      "fl": [
+       2.7,
+       2.7,
+       "5:24"
+      ],
+      "map": [[5,"Bigelsworth",16.0,17.0],[10,"Da Hinchi Belle",15.8,17.5],[8,"Mystic Empress",15.7,17.6],[7,"Diamond Choux",15.4,17.8],[1,"Bold Fight",15.3,17.0],[2,"Dance Of Dragons",15.2,17.6],[3,"Pride Of Omaha",15.0,17.0],[4,"Batcity",15.0,18.0],[9,"Tangle Foot",15.0,17.0],[6,"Awesome George",null,null],[11,"Lady Miranda",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5NDE1/lady-miranda_64x64.png",
+      "silkc": "CERISE, WHITE CROSSED SASHES, BLACK CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/pinjarra/race-2-17219414"
+     },
+     {
+      "no": 3,
+      "time": "5:49pm",
+      "horse": "6. Lotta Charm",
+      "price": "$4.00",
+      "gd": 7.12,
+      "pace": "on",
+      "fc": 0,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (22% edge score): bad luck last start. Plain 70/30 blend pick would be 10. Fulmine $4.20 (shadow). TOP: 70/30 price-weighted blend (21%). Model 22% (rank 2), Sportsbet 20%. Strongest inputs: opening market 10.0/10, early speed 8.2/10. Last starts 8-6 (latest first); 0 wins from 2 starts, 0 from 2 on Good. Price $4.00 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "9. Xelcimus",
+       "price": "$9.50 / pl $2.63",
+       "why": "GEM (WIN) 💎 6/12 points: placed 2/2 at this track (+1); finishing speed AFS rank 3 (+2); early speed rank 3 — settles top 4 on the map (+1); class drop (last start $30k race) (+1); fit: last run 15d ago (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.63 fixed (Sportsbet 5:25 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 6,
+       "bet": "W",
+       "jk": "Jason Li (a3)",
+       "bar": 6,
+       "ff": "x60007",
+       "fl": [
+        5.5,
+        9.5,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5NDE2/xelcimus_64x64.png",
+       "silkc": "PINK, LIGHT BLUE STRIPES, HOOPED SLEEVES"
+      },
+      "pl": 1.62,
+      "jk": "Brad Parnham",
+      "bar": 2,
+      "ff": "6x8",
+      "fl": [
+       4.2,
+       4.0,
+       "5:25"
+      ],
+      "map": [[8,"Zali's Gift",16.5,17.1],[6,"Lotta Charm",16.0,17.0],[9,"Xelcimus",15.5,17.1],[3,"Banffshire",15.2,16.9],[1,"Rocking In Broome",15.0,17.2],[10,"Fulmine",14.9,16.8],[2,"Bragging Rights",14.8,16.6],[5,"Fast Break",14.6,16.9],[11,"My Breanna",14.5,17.5],[4,"Douglah",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5NDE2/lotta-charm_64x64.png",
+      "silkc": "YELLOW, LIGHT BLUE ARMBANDS AND CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/pinjarra/race-3-17219367"
+     },
+     {
+      "no": 4,
+      "time": "6:19pm",
+      "horse": "4. Dune Runner",
+      "price": "$1.95",
+      "gd": 7.0,
+      "pace": "mid",
+      "fc": 1,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (27% edge score): came in $3.20→$1.95. TOP: 70/30 price-weighted blend (31%). Model 20% (rank 1), Sportsbet 34%. Strongest inputs: opening market 10.0/10, prizemoney 9.0/10. Last starts 2-5-4 (latest first); 0 wins from 3 starts, 0 from 2 on Good. Price $1.95 pulled 5:25 AEST (Sportsbet).",
+      "gem": {
+       "horse": "11. Palacio",
+       "price": "$23.00 / pl $6.00",
+       "why": "GEM (WIN) 💎 4/12 points: finishing speed AFS rank 1 (+2); 3.0kg weight drop since last start (+1); fit: last run 11d ago (+1). NO BET: $23.00 is outside the $4–$21 win band. 3 places paid. Place $6.00 fixed (Sportsbet 5:25 AEST). Old-rule shadow: no runner with 2+ signals.",
+       "fc": 4,
+       "bet": "-",
+       "jk": "Jason Li (a3)",
+       "bar": 8,
+       "ff": "60x004",
+       "fl": [
+        41.0,
+        23.0,
+        "5:25"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5NDE3/palacio_64x64.png",
+       "silkc": "GREEN, BLACK MALTESE CROSS, YELLOW SLEEVES AND CAP"
+      },
+      "pl": 1.3,
+      "jk": "Steven Parnham",
+      "bar": 2,
+      "ff": "452",
+      "fl": [
+       3.2,
+       1.95,
+       "5:25"
+      ],
+      "map": [[8,"Bambino Chino",16.8,17.3],[13,"Sippa Spritz",16.6,17.0],[1,"Finitto Web",16.4,18.1],[2,"Tijola",16.2,16.8],[10,"Air Terjun",16.2,17.8],[3,"Western Spirit",16.0,18.0],[11,"Palacio",16.0,19.0],[15,"Hoppy Clover",16.0,19.0],[16,"Insofaras",16.0,17.0],[17,"Coracao",16.0,17.0,"em"],[4,"Dune Runner",15.8,18.0],[9,"Majestic View",15.8,18.0],[5,"Chichester Lad",null,null],[6,"Li'l Snip",null,null],[7,"Nebula Force",null,null],[12,"Miss Patronic",null,null]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5NDE3/dune-runner_64x64.png",
+      "silkc": "RED, WHITE GATECRASHER",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/pinjarra/race-4-17219368"
+     },
+     {
+      "no": 5,
+      "time": "6:58pm",
+      "horse": "4. Brazen Butcher",
+      "price": "$2.50",
+      "gd": 7.51,
+      "pace": "on",
+      "fc": 4,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (27% edge score), no bonus signals. TOP: 70/30 price-weighted blend (31%). Model 30% (rank 1), Sportsbet 31%. Strongest inputs: trainer-jockey 10.0/10, track record 10.0/10. Last starts 3-5-0-1 (latest first); 2 wins from 8 starts, 1 from 6 on Good. Price $2.50 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "3. Anaballistic",
+       "price": "$5.50 / pl $1.75",
+       "why": "GEM (WIN) 💎 9/12 points: placed top 3 in 3 of last 5 (+2); placed 7/11 at this distance (+1); finishing speed AFS rank 2 (+2); class drop (last start $60k race) (+1); fit: last run 26d ago (+1); won one of its last 3 starts (+2). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.75 fixed (Sportsbet 5:24 AEST). Old-rule shadow (no stake): 7. Sesh $8.00 (Soft/Heavy winner, beaten <=2L last start, won in last 3, distance winner).",
+       "fc": 9,
+       "bet": "W",
+       "jk": "Jefferson Tsang (a2)",
+       "bar": 6,
+       "ff": "73x119",
+       "fl": [
+        7.5,
+        5.5,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5NDE4/anaballistic_64x64.png",
+       "silkc": "RED, BLACK MYRACEHORSE LOGO, TWO CHEVRONS AND BLACK CAP WITH RED MYRACEHORSE LOGO"
+      },
+      "pl": 1.3,
+      "jk": "William Pike",
+      "bar": 8,
+      "ff": "x1053x",
+      "fl": [
+       2.7,
+       2.5,
+       "5:24"
+      ],
+      "map": [[8,"Delicate Ruler",17.0,17.1],[9,"Lost Gravity",16.8,17.9],[4,"Brazen Butcher",16.5,17.6],[7,"Sesh",16.5,18.0],[10,"Blue Can Talk",16.5,18.3],[6,"Deepest Desire",16.4,17.3],[3,"Anaballistic",16.2,18.0],[1,"Aardvark",16.0,17.0],[2,"Just Saint James",16.0,18.0],[11,"My Lovely Pet",16.0,17.3]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5NDE4/brazen-butcher_64x64.png",
+      "silkc": "BLACK, RED AND WHITE STRIPES, HOOPED SLEEVES, STRIPED CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/pinjarra/race-5-17219369"
+     },
+     {
+      "no": 6,
+      "time": "7:31pm",
+      "horse": "8. Table Talk",
+      "price": "$5.50",
+      "gd": 7.64,
+      "pace": "on",
+      "fc": 3,
+      "flags": [],
+      "value": true,
+      "stake": true,
+      "why": "EDGE TOP (28% edge score): came in $6.50→$5.50, finishing speed #2, form points 9/12. TOP: 70/30 price-weighted blend (19%). Model 33% (rank 1), Sportsbet 14%. Strongest inputs: distance record 8.5/10, track record 8.5/10. Last starts 1-2-3-2-7 (latest first); 1 win from 8 starts, 1 from 7 on Good. Model/market edge 2.33, so it carries the 🧠 EDGE tag. Price $5.50 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "5. Kat Five",
+       "price": "$5.00 / pl $1.88",
+       "why": "GEM (WIN) 💎 6/12 points: placed top 3 in 3 of last 5 (+2); finishing speed AFS rank 3 (+2); early speed rank 2 — settles top 4 on the map (+1); fit: last run 15d ago (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $1.88 fixed (Sportsbet 5:24 AEST). Old-rule shadow (no stake): 6. Manhattan Rhythm $4.80 (beaten <=2L last start, won in last 3).",
+       "fc": 6,
+       "bet": "W",
+       "jk": "Troy Turner",
+       "bar": 6,
+       "ff": "34x292",
+       "fl": [
+        5.5,
+        5.0,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5NDE5/kat-five_64x64.png",
+       "silkc": "GREEN, BLACK MALTESE CROSS, YELLOW SLEEVES AND CAP"
+      },
+      "pl": 2.0,
+      "jk": "Holly Nottle",
+      "bar": 10,
+      "ff": "972321",
+      "fl": [
+       6.5,
+       5.5,
+       "5:24"
+      ],
+      "map": [[9,"Free To Fly",16.3,16.9],[5,"Kat Five",16.1,17.2],[2,"Sir Duskin",16.0,17.0],[3,"Heza Hellraiser",16.0,17.0],[8,"Table Talk",16.0,17.3],[6,"Manhattan Rhythm",15.8,17.2],[7,"Sayersitisn'tso",15.8,17.0],[10,"Milly's Clever Too",15.8,17.7],[4,"Ihtsaking",15.5,17.1],[1,"Arpione",15.3,16.5]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5NDE5/table-talk_64x64.png",
+      "silkc": "GREEN, WHITE CHEVRON AND THREE MALTESE CROSSES, WHITE AND GREEN CHEVRONS SLEEVES, WHITE CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/pinjarra/race-6-17219410"
+     },
+     {
+      "no": 7,
+      "time": "8:03pm",
+      "horse": "1. A Summer Fling",
+      "price": "$1.80",
+      "gd": 7.64,
+      "pace": "on",
+      "fc": 1,
+      "flags": [],
+      "value": false,
+      "stake": false,
+      "why": "EDGE TOP (38% edge score): bad luck last start, finishing speed #3. TOP: 70/30 price-weighted blend (41%). Model 33% (rank 1), Sportsbet 44%. Strongest inputs: opening market 10.0/10, track record 9.8/10. Last starts 4-4-3-8-6 (latest first); 2 wins from 9 starts, 2 from 8 on Good. Price $1.80 pulled 5:24 AEST (Sportsbet).",
+      "gem": {
+       "horse": "5. Can't Catch Me",
+       "price": "$12.00 / pl $2.88",
+       "why": "GEM (WIN) 💎 6/12 points: placed top 3 in 2 of last 5 (+1); placed 1/2 at this distance (+1); early speed rank 4 — settles top 4 on the map (+1); 2.0kg weight drop since last start (+1); fit: 2U (+1); bad luck last start (\"Raced keenly in the early stages. Raced wide throughout\") (+1). WIN bet (inside the $4–$21 band). 3 places paid. Place $2.88 fixed (Sportsbet 5:24 AEST). Old-rule shadow (no stake): 4. Leetron $6.00 (Soft/Heavy winner, beaten <=2L last start, course winner, distance winner).",
+       "fc": 6,
+       "bet": "W",
+       "jk": "Paul Harvey",
+       "bar": 1,
+       "ff": "1420x9",
+       "fl": [
+        14.0,
+        12.0,
+        "5:24"
+       ],
+       "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5NDEz/can-t-catch-me_64x64.png",
+       "silkc": "ORANGE AND YELLOW HOOPS, QUARTERED CAP"
+      },
+      "pl": 1.17,
+      "jk": "Brad Parnham",
+      "bar": 9,
+      "ff": "683x44",
+      "fl": [
+       1.7,
+       1.8,
+       "5:24"
+      ],
+      "map": [[9,"Universal Hotness",16.7,17.4],[1,"A Summer Fling",16.4,17.5],[2,"Agent Remington",16.4,16.9],[5,"Can't Catch Me",16.3,17.6],[10,"Be My Belle",16.3,17.4],[3,"Peanut Butter",16.2,17.1],[4,"Leetron",16.2,17.4],[8,"Slick",15.8,17.8],[6,"Tosen Impact",14.7,17.1]],
+      "silk": "https://cdn.prod.pricekinetics.com/silks/events/racing/betmakers-cmFjZToyMjA5NDEz/a-summer-fling_64x64.png",
+      "silkc": "RED, WHITE PEARCE RACING LOGO, ROYAL BLUE SLEEVES, QUARTERED CAP",
+      "sbu": "https://www.sportsbet.com.au/horse-racing/australia-nz/pinjarra/race-7-17219370"
+     }
+    ],
+    "multi": {
+     "legs": [
+      {
+       "no": 4,
+       "horse": "4. Dune Runner",
+       "price": "$1.95"
+      },
+      {
+       "no": 6,
+       "horse": "8. Table Talk",
+       "price": "$5.50"
+      },
+      {
+       "no": 7,
+       "horse": "1. A Summer Fling",
+       "price": "$1.80"
+      }
+     ],
+     "odds": "$19.30"
     }
    }
   ],
   "combined": {
    "legs": [
     {
-     "track": "Terang",
-     "no": 3,
-     "horse": "17. Media Darling",
-     "price": "$1.90"
+     "track": "Gosford",
+     "no": 1,
+     "horse": "7. Latest Flame",
+     "price": "$2.45"
     },
     {
-     "track": "Scone",
+     "track": "Warwick",
+     "no": 1,
+     "horse": "2. Tara's Reward",
+     "price": "$6.00"
+    },
+    {
+     "track": "Queanbeyan",
      "no": 4,
-     "horse": "3. Honniball Drive",
-     "price": "$1.60"
+     "horse": "4. In Circles",
+     "price": "$2.60"
     },
     {
-     "track": "Kempsey",
-     "no": 2,
-     "horse": "4. Airburst",
-     "price": "$2.30"
+     "track": "Rockhampton",
+     "no": 1,
+     "horse": "5. Sanderosa",
+     "price": "$1.65"
     },
     {
-     "track": "Townsville",
+     "track": "Seymour",
      "no": 2,
-     "horse": "9. Hurkle Durkle",
-     "price": "$2.80"
+     "horse": "1. Aerial Wonder",
+     "price": "$1.65"
+    },
+    {
+     "track": "Pinjarra",
+     "no": 7,
+     "horse": "1. A Summer Fling",
+     "price": "$1.80"
     }
    ],
-   "odds": "$19.58"
+   "odds": "$187.30"
   }
  },
  "nrl": {

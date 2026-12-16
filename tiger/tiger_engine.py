@@ -117,7 +117,9 @@ def rank_scores(vals, higher_better=True):
     """Shared ranks for ties (28 Nov tie-rule fix). Returns {key: (rank, score 3-9)}."""
     have = {k: v for k, v in vals.items() if v is not None}
     out = {}
-    if not have:
+    # 17 Dec 2026: a rank needs at least 2 runners with a figure. SEY R2 had ONE of 8, and it was scored
+    # 'finishing speed #1' against nobody, which flipped the TOP. One figure now counts as no figures.
+    if len(have) < 2:
         return out
     srt = sorted(set(have.values()), reverse=higher_better)
     n = len(have)

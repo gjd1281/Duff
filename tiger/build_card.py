@@ -20,18 +20,22 @@ import tiger_engine as E
 ALL_MEETINGS = [  # id, R&S slug, Sportsbet slug (sb), display name, going band (None = read from the live
                   # Sportsbet header), tz = hours local time is AHEAD of AEST (halves allowed: SA = 0.5, NT = -0.5),
                   # metro = locked v14 metro weights + jockey-only COMBO, rail, direction
-    # ---- Tue 15 Dec 2026 ("Run FULL TIGER", 07:19 AEST, Sportsbet screenshot): every Australian thoroughbred
-    #      meeting on the live Sportsbet schedule = Terang, Scone, Kempsey, Townsville. No metro meeting, so the
-    #      country set everywhere. Going: Sportsbet race headers (07:21-07:22 AEST). Direction from R&S form lines.
-    #      Rails: not fetched.
-    dict(id='ter', slug='terang', sb='terang', track='Terang', band=None, tz=1, metro=False,
-         rail='not fetched', direction='anticlockwise'),
-    dict(id='sco', slug='scone', sb='scone', track='Scone', band=None, tz=1, metro=False,
-         rail='not fetched', direction='clockwise'),
-    dict(id='kem', slug='kempsey', sb='kempsey', track='Kempsey', band=None, tz=1, metro=False,
-         rail='not fetched', direction='clockwise'),
-    dict(id='tvl', slug='townsville', sb='townsville', track='Townsville', band=None, tz=0, metro=False,
-         rail='not fetched', direction='clockwise'),
+    # ---- Thu 17 Dec 2026 ("Run tiger", 05:22 AEST, Sportsbet screenshot): every Australian thoroughbred meeting
+    #      on the live Sportsbet schedule = Gosford, Warwick, Queanbeyan, Rockhampton, Seymour, Pinjarra. No metro
+    #      meeting, so the country set everywhere. Going: Sportsbet race headers (Ladbrokes agrees at all six).
+    #      Rail + direction: Ladbrokes Affiliate API race pages (direction also matches the R&S form lines).
+    dict(id='gos', slug='gosford', sb='gosford', track='Gosford', band=None, tz=1, metro=False,
+         rail='+3m 1100m to winning post, true remainder', direction='clockwise'),
+    dict(id='war', slug='warwick', sb='warwick', track='Warwick', band=None, tz=0, metro=False,
+         rail='True', direction='clockwise'),
+    dict(id='qbn', slug='queanbeyan', sb='queanbeyan', track='Queanbeyan', band=None, tz=1, metro=False,
+         rail='True', direction='clockwise'),
+    dict(id='rok', slug='rockhampton', sb='rockhampton', track='Rockhampton', band=None, tz=0, metro=False,
+         rail='+4m entire', direction='clockwise'),
+    dict(id='sey', slug='seymour', sb='seymour', track='Seymour', band=None, tz=1, metro=False,
+         rail='Out 7m entire circuit', direction='anticlockwise'),
+    dict(id='pin', slug='pinjarra', sb='pinjarra', track='Pinjarra', band=None, tz=-2, metro=False,
+         rail='+3m entire', direction='anticlockwise'),
 ]
 # ---- run selection ----
 #   python3 build_card.py                      -> every meeting above
@@ -195,6 +199,10 @@ for m in card:
             gwhy = 'GEM (WIN) 💎 %d/12 points: %s. %s %s. %s %s' % (
                 g_pts, '; '.join('%s (+%d)' % (t, p) for t, p in pts) or 'no points (best of a weak set)',
                 bet_txt, places[0].upper() + places[1:], pl_txt, shadow)
+            # 17 Dec 2026: card built 05:30, before race-morning scratchings, and 4 GEMs landed on emergencies.
+            # Scoring is unchanged (priced Ems are scored, 5 Dec rule); the why text now says so. Text only.
+            if g['sr'].get('em'):
+                gwhy += ' ⚠️ EMERGENCY: only runs if a horse ahead of it is scratched.'
             gem = {'horse': '%d. %s' % (g['no'], g['name']),
                    'price': ('%s / pl %s' % (money(g['sr']['win']), money(g['sr']['place']))) if has_pl else ('%s / no place mkt' % money(g['sr']['win'])),
                    'why': gwhy, 'fc': g_pts, 'bet': 'W' if in_band else '-'}
@@ -245,7 +253,7 @@ data = {'meta': {'engine': 'TIGER v14 locked (metro set at metro tracks, country
                  'sample': ('gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. '
                             'Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). '
                             'Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at %s; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at %s. K set so top-rated averages 30%% (K %.2f). '
-                            'Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a PLACE bet.') % (
+                            'Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a WIN bet at $4.01–$21 (15 Dec).') % (
                             ', '.join(m['M']['track'] for m in card if m['M'].get('metro')) or 'none',
                             ', '.join(m['M']['track'] for m in card if not m['M'].get('metro')) or 'none', K)},
         'racing': {'meetings': out_meetings, 'combined': comb},
