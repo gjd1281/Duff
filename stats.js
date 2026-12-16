@@ -49,7 +49,10 @@
      send the plain path only (e.g. "/Duff/"). Shift Engine's shared-roster links
      use "#r=…", which is never sent anyway (hash isn't part of the path). */
   window.goatcounter = window.goatcounter || {};
-  window.goatcounter.path = function () { return location.pathname || '/'; };
+  // 17 Dec 2026, Gavin: "Fix" -> also drop a trailing "index.html". Shift Engine's
+  // Home Screen icon opens /shift-engine/index.html (manifest start_url), so those
+  // opens were counted on a separate row and the panel showed 0 visitors.
+  window.goatcounter.path = function () { return (location.pathname || '/').replace(/index\.html$/, ''); };
 
   /* ---- 2. Hidden "don't count my phone" switch ---------------------------
      So Gavin's own opens don't pad the numbers. Tap the app's TITLE 5 times
@@ -148,11 +151,13 @@
        - numbers come formatted ("1,234") -> we strip everything but digits.
      Only fetched when the panel is opened (no background fetching). */
   var DASH = 'https://duffsway.goatcounter.com';
-  var ROWS = [            // [label, GoatCounter path, unit word]
-    ['Duffs Way', '/Duff/', 'visitors'],
-    ['Shift Engine', '/shift-engine/', 'visitors'],
+  // A row may list several paths: their counts are added up. The /index.html ones
+  // hold the opens counted before the 17 Dec fix above (nothing new lands there).
+  // No "both apps" row: GoatCounter's TOTAL mixes button taps in with visitors.
+  var ROWS = [            // [label, GoatCounter path or list of paths, unit word]
+    ['Duffs Way', ['/Duff/', '/Duff/index.html'], 'visitors'],
+    ['Shift Engine', ['/shift-engine/', '/shift-engine/index.html'], 'visitors'],
     ['Shift Engine launch page', '/shift-engine/get/', 'visitors'],
-    ['Both apps (all pages)', 'TOTAL', 'visitors'],
     ['Duffs Way: Home tab', 'duff-tab-home', 'taps'],
     ['Duffs Way: Racing tab', 'duff-tab-racing', 'taps'],
     ['Duffs Way: NRL tab', 'duff-tab-nrl', 'taps'],
@@ -187,6 +192,15 @@
     }).catch(function () { return 'ERR'; });
   }
 
+  // One row: adds up its paths. If any path fails, show the problem, not a part-total.
+  function getRow(paths, start) {
+    return Promise.all([].concat(paths).map(function (p) { return getCount(p, start); })).then(function (ns) {
+      if (ns.indexOf('OFF') > -1) return 'OFF';
+      if (ns.indexOf('ERR') > -1) return 'ERR';
+      return ns.reduce(function (a, b) { return a + b; }, 0);
+    });
+  }
+
   function openPanel() {
     var old = document.getElementById('gcStats');
     if (old) { old.parentNode.removeChild(old); return; }       // tap 📈 again = close
@@ -198,7 +212,7 @@
       'border:1px solid #2c3340;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.6);overflow:auto;' +
       '-webkit-overflow-scrolling:touch;font:14px/1.35 system-ui,-apple-system,sans-serif;padding:14px';
     var rows = ROWS.map(function (r, i) {
-      return '<tr' + ((i === 4 || i === 11 || i === 16) ? ' style="border-top:1px solid #2c3340"' : '') + '><td style="padding:7px 4px">' + esc(r[0]) +
+      return '<tr' + ((i === 3 || i === 10 || i === 15) ? ' style="border-top:1px solid #2c3340"' : '') + '><td style="padding:7px 4px">' + esc(r[0]) +
         '<div style="color:#8a93a3;font-size:11px">' + esc(r[2]) + '</div></td>' +
         '<td data-k="' + i + '-week" style="text-align:right;padding:7px 4px;font-weight:700">…</td>' +
         '<td data-k="' + i + '-month" style="text-align:right;padding:7px 4px;font-weight:700">…</td></tr>';
@@ -219,7 +233,7 @@
     var off = false, err = false;
     ROWS.forEach(function (r, i) {
       ['week', 'month'].forEach(function (start) {
-        getCount(r[1], start).then(function (n) {
+        getRow(r[1], start).then(function (n) {
           var cell = p.querySelector('[data-k="' + i + '-' + start + '"]');
           if (n === 'OFF') { off = true; if (cell) cell.textContent = '–'; }
           else if (n === 'ERR') { err = true; if (cell) cell.textContent = '?'; }
