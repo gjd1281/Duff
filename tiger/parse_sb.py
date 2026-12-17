@@ -19,9 +19,11 @@ def parse_sb(text):
     out['going'] = f'{m.group(1)} {m.group(2)}' if m else None
     m = re.search(r'\n## (\d+)m R(\d+) ([^\n]+)', t)
     if m: out['dist'], out['race'], out['title'] = int(m.group(1)), int(m.group(2)), m.group(3).strip()
-    m = re.search(r'Session: [^\n]*?(\d\d):(\d\d):\d\d AEDT', t)
-    if m:   # page clock is AEDT; Gavin reads AEST (one hour behind)
-        hh = (int(m.group(1)) - 1) % 24
+    # The page clock is usually AEDT, but some fetches come back in AEST (18 Dec 2026 defect: those pages gave
+    # no pull time, so the card showed "pulled ?"). Gavin reads AEST, so only an AEDT clock loses an hour.
+    m = re.search(r'Session: [^\n]*?(\d\d):(\d\d):\d\d (AEDT|AEST)', t)
+    if m:
+        hh = (int(m.group(1)) - (m.group(3) == 'AEDT')) % 24
         out['pulled'] = f'{hh}:{m.group(2)} AEST'
     out['jumped'] = ('Final Results' in t) or ('Interim Results' in t)
     body = t.split('### Expert Tips')[0]

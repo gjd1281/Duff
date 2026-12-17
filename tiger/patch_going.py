@@ -6,23 +6,35 @@ WHAT: re-scores ONE shipped meeting on a new official band (skill rule 23 Nov: r
       only replaced if the going change itself moves them (it is reported, never silent).
 WHY:  a full rebuild would re-solve K over the whole card and could shift other meetings'
       lines, and fresh prices would re-ship picks on race morning (26 Nov lesson).
-USE:  python3 patch_going.py <meeting id> <rs slug> <sb slug> <Band> <rating> <note>
+USE:  python3 patch_going.py <meeting id> <rs slug> <sb slug> <Band> <rating> <note> [K] [--dry-run] [--card=PATH]
+      --dry-run prints what would change and writes nothing (12 Dec defect: a look-see used to edit the card).
+18 Dec 2026 fixes: (1) country meetings are re-scored on the COUNTRY weights (metro=True was hard-coded, so every
+      country patch used the wrong set); (2) --dry-run and --card; (3) the condition text names the old rating
+      instead of a fixed "7:32 AEST overnight 5".
 """
 import json, sys, re
 sys.path.insert(0, '/home/claude/duff/tiger')
 from parse_rs import parse_race
 from parse_sb import parse_sb
 import tiger_engine as E
+from tiger_log import METRO_TRACKS          # one list of metro tracks, shared with the Log tab
 
 # ---- inputs ----
-MID, RS, SB, BAND, RATING, NOTE = sys.argv[1:7]
-CARD = '/home/claude/work/out/data.json'
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+DRY = '--dry-run' in sys.argv
+MID, RS, SB, BAND, RATING, NOTE = ARGS[:6]
+CARD = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--card=')), '/home/claude/work/out/data.json')
 d = json.load(open(CARD))
 # card K at FULL precision — never round it (2 Dec: 1.4977 v 1.4977285… moved gd by 0.01).
 # New cards carry meta.k_full (build_card.py); older cards: pass it as the 7th argument
 # (check_card.py check 8b prints it in full).
-K = float(sys.argv[7]) if len(sys.argv) > 7 else d['meta']['k_full']
+K = float(ARGS[6]) if len(ARGS) > 6 else d['meta']['k_full']
 M = [m for m in d['racing']['meetings'] if m['id'] == MID][0]
+# Which weight set the card used. The builder lists its metro tracks in meta.sample ("SECTIONALS .08) at X, Y;"),
+# so read it from there; the track list is only the fallback for a card without that text.
+ms = re.search(r'SECTIONALS \.08\) at (.*?); country set', d['meta'].get('sample', ''))
+METRO = (M['track'] in [t.strip() for t in ms.group(1).split(',')]) if ms else M['track'].lower() in METRO_TRACKS
+WAS = ' '.join(M.get('condition', '').split()[:2]) or 'not recorded'          # e.g. "Soft 6"
 
 # ---- re-score each race on the new band ----
 for r in M['races']:
@@ -31,7 +43,7 @@ for r in M['races']:
                     open(f'/home/claude/work/raw/sm/{RS}_R{n:02d}.txt').read())
     sb = parse_sb(open(f'/home/claude/work/raw/sbp/{SB}_R{n:02d}.txt').read())   # shipped price pull
     hcp = any(k in sb.get('title', '') for k in ('Hcp', '(Bm', 'Bm', 'Benchmark', 'Rating'))
-    rows = E.score_race(rs, sb, BAND, M['track'], hcp, metro=True)
+    rows = E.score_race(rs, sb, BAND, M['track'], hcp, metro=METRO)
     E.model_probs(rows, K); E.blend(rows)
     top = max(rows, key=lambda x: x['blend'])
     if '%d. %s' % (top['no'], top['name']) != r['horse']:
@@ -51,8 +63,9 @@ for r in M['races']:
     r['gd'] = round(6 + 5 * top['p'], 2); r['value'] = r['stake'] = edge; r['why'] = w
     print('R%d %s gd %s->%s edge %s->%s' % (n, r['horse'], old[0], r['gd'], old[1], edge))
 
-M['condition'] = '%s %s (Sportsbet live race-day rating %s; upgraded from the 7:32 AEST overnight 5 rating)' % (BAND, RATING, NOTE)
+M['condition'] = '%s %s (Sportsbet live race-day rating %s; was %s)' % (BAND, RATING, NOTE, 'rated wetter' if BAND == 'Good' and not WAS.startswith('Good') else WAS)   # never name a wet band on a Good track
 assert not re.search(r'soft|heavy', M['condition'], re.I) or BAND != 'Good'   # app.js wet() keys off these words
 d['meta']['generated'] = d['meta']['generated'] + ' · %s patch %s' % (M['track'], NOTE)
-json.dump(d, open(CARD, 'w'), ensure_ascii=False, indent=1)
+if not DRY: json.dump(d, open(CARD, 'w'), ensure_ascii=False, indent=1)
+print('%s weights%s' % ('metro' if METRO else 'country', ' · DRY RUN, nothing written' if DRY else ''))
 print(M['condition'])
