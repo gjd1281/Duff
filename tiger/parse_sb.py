@@ -19,12 +19,13 @@ def parse_sb(text):
     out['going'] = f'{m.group(1)} {m.group(2)}' if m else None
     m = re.search(r'\n## (\d+)m R(\d+) ([^\n]+)', t)
     if m: out['dist'], out['race'], out['title'] = int(m.group(1)), int(m.group(2)), m.group(3).strip()
-    # The page clock is usually AEDT, but some fetches come back in AEST (18 Dec 2026 defect: those pages gave
-    # no pull time, so the card showed "pulled ?"). Gavin reads AEST, so only an AEDT clock loses an hour.
-    m = re.search(r'Session: [^\n]*?(\d\d):(\d\d):\d\d (AEDT|AEST)', t)
+    # The page clock follows wherever the fetch came out: AEDT, AEST, ACDT, ACST or AWST (18 Dec 2026 defect: only
+    # AEDT was read, so other pages gave no pull time and the card showed "pulled ?"). Gavin reads AEST, so convert.
+    m = re.search(r'Session: [^\n]*?(\d\d):(\d\d):\d\d (AEDT|AEST|ACDT|ACST|AWST)', t)
     if m:
-        hh = (int(m.group(1)) - (m.group(3) == 'AEDT')) % 24
-        out['pulled'] = f'{hh}:{m.group(2)} AEST'
+        to_aest = {'AEDT': -60, 'ACDT': -30, 'AEST': 0, 'ACST': 30, 'AWST': 120}[m.group(3)]      # minutes
+        hh, mi = divmod((int(m.group(1)) * 60 + int(m.group(2)) + to_aest) % 1440, 60)
+        out['pulled'] = f'{hh}:{mi:02d} AEST'
     out['jumped'] = ('Final Results' in t) or ('Interim Results' in t)
     body = t.split('### Expert Tips')[0]
     # 29 Nov defect fix: 4-or-fewer-runner races are WIN-ONLY (no "Fixed Place" column).

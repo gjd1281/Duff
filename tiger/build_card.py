@@ -20,22 +20,15 @@ import tiger_engine as E
 ALL_MEETINGS = [  # id, R&S slug, Sportsbet slug (sb), display name, going band (None = read from the live
                   # Sportsbet header), tz = hours local time is AHEAD of AEST (halves allowed: SA = 0.5, NT = -0.5),
                   # metro = locked v14 metro weights + jockey-only COMBO, rail, direction
-    # ---- Thu 17 Dec 2026 ("Run tiger", 05:22 AEST, Sportsbet screenshot): every Australian thoroughbred meeting
-    #      on the live Sportsbet schedule = Gosford, Warwick, Queanbeyan, Rockhampton, Seymour, Pinjarra. No metro
-    #      meeting, so the country set everywhere. Going: Sportsbet race headers (Ladbrokes agrees at all six).
-    #      Rail + direction: Ladbrokes Affiliate API race pages (direction also matches the R&S form lines).
-    dict(id='gos', slug='gosford', sb='gosford', track='Gosford', band=None, tz=1, metro=False,
-         rail='+3m 1100m to winning post, true remainder', direction='clockwise'),
-    dict(id='war', slug='warwick', sb='warwick', track='Warwick', band=None, tz=0, metro=False,
+    # ---- Fri 18 Dec 2026 ("Run a tiger card for 3 meets today", 09:14 AEST): Yarra Valley, Lismore, Kilcoy = the
+    #      three Sportsbet day meetings that finish before Gavin's 6:30pm shift. No metro, so the country set everywhere.
+    #      Going: Sportsbet race headers (Ladbrokes agrees at all three). Rail + direction: Ladbrokes Affiliate API.
+    dict(id='yvl', slug='yarra-valley', sb='yarra-valley', track='Yarra Valley', band=None, tz=1, metro=False,
+         rail='True entire circuit', direction='anticlockwise'),
+    dict(id='lis', slug='lismore', sb='lismore', track='Lismore', band=None, tz=1, metro=False,
+         rail='+2.5m 950m-300m, +1.5m 300m-WP, true remainder', direction='clockwise'),
+    dict(id='kil', slug='kilcoy', sb='kilcoy', track='Kilcoy', band=None, tz=0, metro=False,
          rail='True', direction='clockwise'),
-    dict(id='qbn', slug='queanbeyan', sb='queanbeyan', track='Queanbeyan', band=None, tz=1, metro=False,
-         rail='True', direction='clockwise'),
-    dict(id='rok', slug='rockhampton', sb='rockhampton', track='Rockhampton', band=None, tz=0, metro=False,
-         rail='+4m entire', direction='clockwise'),
-    dict(id='sey', slug='seymour', sb='seymour', track='Seymour', band=None, tz=1, metro=False,
-         rail='Out 7m entire circuit', direction='anticlockwise'),
-    dict(id='pin', slug='pinjarra', sb='pinjarra', track='Pinjarra', band=None, tz=-2, metro=False,
-         rail='+3m entire', direction='anticlockwise'),
 ]
 # ---- run selection ----
 #   python3 build_card.py                      -> every meeting above
@@ -173,6 +166,12 @@ for m in card:
                    (': ' + ', '.join(top['edge_sig'])) if top['edge_sig'] else ', no bonus signals')) + \
                   (('Plain 70/30 blend pick would be %d. %s %s (shadow). ' % (blend1['no'], blend1['name'], money(blend1['sr']['win'])))
                    if blend1['no'] != top['no'] else '') + why.replace('TOP: highest 70/30 price-weighted blend', 'TOP: 70/30 price-weighted blend', 1)
+        # 18 Dec 2026: the GEM text already warned about emergencies; a TOP can be one too. Text only, pick unchanged.
+        if top['sr'].get('em'):
+            nxt = next((x for x in rows if x['no'] != top['no'] and not x['sr'].get('em')), None)
+            why += ' ⚠️ EMERGENCY: only runs if enough horses ahead of it are scratched.' + \
+                   ((' Next in line: %d. %s %s.' % (nxt['no'], nxt['name'], money(nxt['sr']['win']))) if nxt else '')
+            summary.append('   (⚠️ %s R%d TOP is an EMERGENCY)' % (M['id'].upper(), R['no']))
         # 🌧️ WET EDGE shadow (15 Oct rule): official Soft 7+ only, unstaked. Model's highest-prob
         # runner priced $6–$21, model rank top 3, prob floor Soft 7 12% / Heavy 8 10% / Heavy 9-10 8%.
         if M.get('rating', 0) >= 7:

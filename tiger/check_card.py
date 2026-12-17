@@ -116,8 +116,14 @@ def read_sb(path):
         if l.startswith('# '):
             nxt = [x for x in L[i + 1:] if x]; out['going'] = nxt[0] if nxt else None; break
     # page clock: AEDT in summer (AEST = AEDT - 1h); a page already in AEST needs no shift
-    m = re.search(r'Session: .*?(\d\d):(\d\d):\d\d (AEDT|AEST)', t)
-    out['clock_aest'] = ('%d:%s AEST' % ((int(m.group(1)) - (1 if m.group(3) == 'AEDT' else 0)) % 24, m.group(2))) if m else None
+    # 18 Dec 2026: the clock can be in any Australian zone. UTC offsets in minutes; AEST = UTC+600.
+    m = re.search(r'Session: .*?(\d\d):(\d\d):\d\d (AEDT|AEST|ACDT|ACST|AWST)', t)
+    if m:
+        utc = int(m.group(1)) * 60 + int(m.group(2)) - dict(AEDT=660, ACDT=630, AEST=600, ACST=570, AWST=480)[m.group(3)]
+        aest = (utc + 600) % 1440
+        out['clock_aest'] = '%d:%02d AEST' % (aest // 60, aest % 60)
+    else:
+        out['clock_aest'] = None
     start = next((i for i, l in enumerate(L) if l.startswith('Open Fluc')), None)
     if start is None: return out
     nz = [l for l in L[start:] if l]
