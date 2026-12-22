@@ -20,15 +20,13 @@ import tiger_engine as E
 ALL_MEETINGS = [  # id, R&S slug, Sportsbet slug (sb), display name, going band (None = read from the live
                   # Sportsbet header), tz = hours local time is AHEAD of AEST (halves allowed: SA = 0.5, NT = -0.5),
                   # metro = locked v14 metro weights + jockey-only COMBO, rail, direction
-    # ---- Fri 18 Dec 2026 ("Run a tiger card for 3 meets today", 09:14 AEST): Yarra Valley, Lismore, Kilcoy = the
-    #      three Sportsbet day meetings that finish before Gavin's 6:30pm shift. No metro, so the country set everywhere.
-    #      Going: Sportsbet race headers (Ladbrokes agrees at all three). Rail + direction: Ladbrokes Affiliate API.
-    dict(id='yvl', slug='yarra-valley', sb='yarra-valley', track='Yarra Valley', band=None, tz=1, metro=False,
-         rail='True entire circuit', direction='anticlockwise'),
-    dict(id='lis', slug='lismore', sb='lismore', track='Lismore', band=None, tz=1, metro=False,
-         rail='+2.5m 950m-300m, +1.5m 300m-WP, true remainder', direction='clockwise'),
-    dict(id='kil', slug='kilcoy', sb='kilcoy', track='Kilcoy', band=None, tz=0, metro=False,
-         rail='True', direction='clockwise'),
+    # ---- Tue 22 Dec 2026 ("Run tiger for orange and Mackay", 12:05 AEST): Gavin named both meetings.
+    #      No metro, so the country set at both. Going: Ladbrokes Affiliate API track_condition (Orange Good 4,
+    #      Mackay Heavy 8) cross-checked with the Sportsbet race headers at build time. Rail not fetched.
+    dict(id='ora', slug='orange', sb='orange', track='Orange', band=None, tz=1, metro=False,
+         rail='', direction='clockwise'),
+    dict(id='mky', slug='mackay', sb='mackay', track='Mackay', band=None, tz=0, metro=False,
+         rail='', direction='clockwise'),
 ]
 # ---- run selection ----
 #   python3 build_card.py                      -> every meeting above
