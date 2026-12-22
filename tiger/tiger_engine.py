@@ -10,7 +10,7 @@ WHAT IT DOES, PER RACE
   2. Weighted score S -> model probability p = exp(K*S) / sum; K is set once for the
      whole card so the top-rated runner averages 30% (11 Sep K rule).
   3. Stage 2: market prob from live Sportsbet win prices (de-overrounded);
-     TOP = highest 70/30 log blend toward price. EDGE tag when model/market >= 1.25.
+     TOP = highest 60/40 log blend toward price. EDGE tag when model/market >= 1.25.
   4. GEM = own form-only points (max 12), a PLACE bet, never the TOP; tiebreak model p.
      Old GEM rule runs as an unstaked shadow (2+ of 5 signals, most signals wins).
 WHY THESE RULES: see memory tiger-playbook / tiger-v18-log. Engine FROZEN 23 Nov —
@@ -213,11 +213,17 @@ def solve_K(all_races, target=0.30):
         else: hi = K
     return K
 
+# ---- blend weights (23 Dec 2026, Gavin: "Change blend to 60/40") ----
+# 60% Sportsbet price + 40% Tiger's own model, on a log scale. Was 70/30 from Sep to 22 Dec 2026.
+# Roll back: BLEND_PRICE = 0.7. check_card.py keeps its own copy of these numbers on purpose (independent check).
+BLEND_PRICE = 0.6
+BLEND_MODEL = round(1 - BLEND_PRICE, 2)
+
 def blend(rows):
     inv = {r['no']: 1 / r['sr']['win'] for r in rows}; s = sum(inv.values())
     for r in rows:
         r['mkt'] = inv[r['no']] / s
-    lb = [math.exp(0.3 * math.log(r['p']) + 0.7 * math.log(r['mkt'])) for r in rows]; s2 = sum(lb)
+    lb = [math.exp(BLEND_MODEL * math.log(r['p']) + BLEND_PRICE * math.log(r['mkt'])) for r in rows]; s2 = sum(lb)
     for r, b in zip(rows, lb):
         r['blend'] = b / s2
         r['edge'] = r['p'] / r['mkt']

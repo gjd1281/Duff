@@ -57,7 +57,7 @@ def rows_from_card(path):
             mm = re.search(r'Model (\d+)% \(rank (\d+)\), Sportsbet (\d+)%', w)
             # which rule picked the TOP (see build_card.py history): EDGE override = the EDGE score picked a
             # different horse from the plain 70/30 blend; LOW swap = 5 Dec LOW rule; BLEND = before 5 Dec and again from 18 Dec.
-            rule = ('EDGE override' if 'Plain 70/30 blend pick would be' in w else 'LOW swap' if w.startswith('LOW RULE')
+            rule = ('EDGE override' if ('Plain 70/30 blend pick would be' in w or 'Plain 60/40 blend pick would be' in w) else 'LOW swap' if w.startswith('LOW RULE')
                     else 'EDGE' if w.startswith('EDGE TOP') else 'BLEND')
             fl = r.get('fl') or [None]
             op = fl[0] if isinstance(fl[0], (int, float)) else None

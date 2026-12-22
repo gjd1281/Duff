@@ -14,7 +14,7 @@ WHAT: reads a shipped/built Tiger card (data.json) and the raw pages it was buil
         5b GEM recompute with tiger_engine.gem_points (highest points, tiebreak model p)
         6  going: card condition = Sportsbet header of every page; no soft/heavy in Good text
         7  gd = 6 + 5 x model p of the TOP (raw), in 6..11
-        8  TOP = highest 70/30 blend (engine re-run + my own blend from page prices)
+        8  TOP = highest 60/40 blend (engine re-run + my own blend from page prices)
         8b K used matches the K written in meta.sample
         9  meeting MULTIs (top-3 blends) and COMBINED (best of each meeting), odds = products
         10 unique ids/race nos, flags are emoji, race times = R&S local time - tz (minutes)
@@ -407,8 +407,8 @@ rep('7', ok, ev)
 # 22 Dec 2026: under TOP_RULE 'MODEL' the TOP must be the engine's highest MODEL chance (no price), and multis
 # rank TOPs by model chance. The rule is read from build_card.py in --root, so the checker can't drift from it.
 _RULE = re.search(r"^TOP_RULE = '(\w+)'", open(os.path.join(A_.root, 'build_card.py')).read(), re.M).group(1)
-# Must agree three ways: card TOP, engine blend on parse_sb prices, and MY OWN 70/30 log-blend
-# (0.3 model + 0.7 normalised 1/price over all live page runners, page win prices).
+# Must agree three ways: card TOP, engine blend on parse_sb prices, and MY OWN 60/40 log-blend (70/30 before 23 Dec 2026)
+# (0.4 model + 0.6 normalised 1/price over all live page runners, page win prices).
 ev, ok = [f'K builder-inputs {K1:.3f} (solved {K1s:.3f}), K my-prices {K2:.3f} (solved {K2s:.3f}), over {len(A)} carded races'], True
 for key in CARDED:
     rows = A[key][0]
@@ -418,7 +418,7 @@ for key in CARDED:
     if miss: ok = False; ev.append(f'{key} live page runners missing from engine rows (no R&S form): {miss}')
     p = {x['no']: x['p'] for x in rows}
     inv = {n: 1 / SB[key]['runners'][n]['win'] for n in live_pg}; s = sum(inv.values())
-    bl = {n: math.exp(.3 * math.log(p[n]) + .7 * math.log(inv[n] / s)) for n in live_pg if n in p}
+    bl = {n: math.exp(.4 * math.log(p[n]) + .6 * math.log(inv[n] / s)) for n in live_pg if n in p}
     mytop = max(bl, key=bl.get) if bl else None
     cardtop = horse_no(r['horse'])[0]
     atop = max(rows, key=lambda x: x['blend'])['no']

@@ -20,13 +20,21 @@ import tiger_engine as E
 ALL_MEETINGS = [  # id, R&S slug, Sportsbet slug (sb), display name, going band (None = read from the live
                   # Sportsbet header), tz = hours local time is AHEAD of AEST (halves allowed: SA = 0.5, NT = -0.5),
                   # metro = locked v14 metro weights + jockey-only COMBO, rail, direction
-    # ---- Tue 22 Dec 2026 ("Run tiger for orange and Mackay", 12:05 AEST): Gavin named both meetings.
-    #      No metro, so the country set at both. Going: Ladbrokes Affiliate API track_condition (Orange Good 4,
-    #      Mackay Heavy 8) cross-checked with the Sportsbet race headers at build time. Rail not fetched.
-    dict(id='ora', slug='orange', sb='orange', track='Orange', band=None, tz=1, metro=False,
-         rail='', direction='clockwise'),
-    dict(id='mky', slug='mackay', sb='mackay', track='Mackay', band=None, tz=0, metro=False,
-         rail='', direction='clockwise'),
+    # ---- Wed 23 Dec 2026 ("Run tiger for today": Sandown, Canterbury, Ipswich, Ascot, "Strathpine").
+    #      No Strathpine meeting exists; read as Strathalbyn (SA). Metro weights at Sandown/Canterbury/Ascot.
+    #      Rail + direction: Ladbrokes Affiliate API. Strathalbyn going is FORCED to Soft 5 (Racing SA +
+    #      Ladbrokes) because the Sportsbet header still showed Good (4) at 07:37 AEST.
+    dict(id='san', slug='sandown-lakeside', sb='sandown', track='Sandown', band=None, tz=1, metro=True,
+         rail='Out 8m entire circuit', direction='anticlockwise'),
+    dict(id='can', slug='canterbury', sb='canterbury', track='Canterbury', band=None, tz=1, metro=True,
+         rail='+6m entire', direction='clockwise'),
+    dict(id='ips', slug='ipswich', sb='ipswich', track='Ipswich', band=None, tz=0, metro=False,
+         rail='True', direction='clockwise'),
+    dict(id='str', slug='strathalbyn', sb='strathalbyn', track='Strathalbyn', band='Soft', rating=5, going='Soft 5',
+         going_src='Racing SA and Ladbrokes race-morning rating; Sportsbet header still Good (4)', tz=0.5, metro=False,
+         rail='+3m post to 400m and in the 1350m/1600m chutes, true remainder', direction='anticlockwise'),
+    dict(id='asc', slug='ascot', sb='ascot', track='Ascot', band=None, tz=-2, metro=True,
+         rail='+15m with a cutaway', direction='anticlockwise'),
 ]
 # ---- run selection ----
 #   python3 build_card.py                      -> every meeting above
@@ -51,7 +59,7 @@ def band_of(going):
     return ('Good' if w in ('Good', 'Firm') else w), int(n)
 
 # ---- TOP rule switch (18 Dec 2026, Gavin: "If you can see a problem I want it fixed") ----
-# 'BLEND' = TOP is the plain 70/30 price-weighted blend #1; the EDGE pick is only tracked, as a no-stake shadow.
+# 'BLEND' = TOP is the plain 60/40 (70/30 before 23 Dec 2026) price-weighted blend #1; the EDGE pick is only tracked, as a no-stake shadow.
 # 'EDGE'  = the 5 Dec rule: the highest edge score takes the TOP and blend #1 is the shadow. Set this to roll back.
 # WHY: where the two disagreed (5-17 Dec, 49 races, card prices) EDGE won 8 (-36%) and blend #1 won 14 (-18%).
 # Under 200 races, so keep settling the shadow. GEM is worked out from the non-TOP runners, so it can move too.
@@ -60,7 +68,7 @@ def band_of(going):
 #           The 70/30 blend #1 is then a no-stake shadow named in the why. Multis use model chance order.
 #           WHY: on 22 Dec Mackay (Heavy 8) the price weighting took the TOP off Tiger's #1 in 4 of 8 races.
 #           Caution logged: on Good/Soft 2-15 Dec, model #1 did no better than the blend (260 races).
-TOP_RULE = 'MODEL'
+TOP_RULE = 'BLEND'   # 23 Dec 2026: back to the default after the one-day MODEL trial (22 Dec: MODEL 1/7 v BLEND 3/7 where they differed)
 
 # ---------------------------------------------------------------- score every race
 card = []
@@ -154,7 +162,7 @@ for m in card:
         mrank = 1 + sum(1 for x in R['rows'] if x['p'] > top['p'])
         strong = sorted(top['v'].items(), key=lambda kv: -kv[1])[:2]
         edge = top['edge'] >= 1.25
-        why = ('TOP: highest 70/30 price-weighted blend (%d%%). Model %d%% (rank %d), Sportsbet %d%%. '
+        why = ('TOP: highest 60/40 price-weighted blend (%d%%). Model %d%% (rank %d), Sportsbet %d%%. '
                'Strongest inputs: %s. %s%s Price %s pulled %s (Sportsbet).') % (
             round(top['blend'] * 100), round(top['p'] * 100), mrank, round(top['mkt'] * 100),
             ', '.join('%s %.1f/10' % (NICE[k], v) for k, v in strong), form_line(top),
@@ -162,7 +170,7 @@ for m in card:
             money(top['sr']['win']), pulled)
         if TOP_RULE == 'MODEL':
             # ---- MODEL rule text: say it is Tiger's own pick, and name the blend pick as the shadow ----
-            why = why.replace('TOP: highest 70/30 price-weighted blend (%d%%). ' % round(top['blend'] * 100),
+            why = why.replace('TOP: highest 60/40 price-weighted blend (%d%%). ' % round(top['blend'] * 100),
                               "TOP: Tiger's own #1 (highest model win chance, no price in the pick). ", 1)
             if blend1['no'] != top['no']:
                 why += ' BLEND shadow (no stake): %d. %s %s.' % (blend1['no'], blend1['name'], money(blend1['sr']['win']))
@@ -174,8 +182,8 @@ for m in card:
         else:
             why = ('EDGE TOP (%d%% edge score)%s. ' % (round(top['edge_p'] * 100),
                    (': ' + ', '.join(top['edge_sig'])) if top['edge_sig'] else ', no bonus signals')) + \
-                  (('Plain 70/30 blend pick would be %d. %s %s (shadow). ' % (blend1['no'], blend1['name'], money(blend1['sr']['win'])))
-                   if blend1['no'] != top['no'] else '') + why.replace('TOP: highest 70/30 price-weighted blend', 'TOP: 70/30 price-weighted blend', 1)
+                  (('Plain 60/40 blend pick would be %d. %s %s (shadow). ' % (blend1['no'], blend1['name'], money(blend1['sr']['win'])))
+                   if blend1['no'] != top['no'] else '') + why.replace('TOP: highest 60/40 price-weighted blend', 'TOP: 60/40 price-weighted blend', 1)
         # 18 Dec 2026: the GEM text already warned about emergencies; a TOP can be one too. Text only, pick unchanged.
         if top['sr'].get('em'):
             nxt = next((x for x in rows if x['no'] != top['no'] and not x['sr'].get('em')), None)
@@ -257,7 +265,7 @@ for m in card:
     combined_pool.append((M['track'], tops[0]))
     summary.append('%s MULTI %s = %s' % (M['id'].upper(), ' × '.join('R%d %s %s' % (l['no'], l['horse'], l['price']) for l in multi['legs']), multi['odds']))
     pulled_any = m['races'][0]['sb'].get('pulled', '?') if m['races'] else '?'
-    cond = '%s (Sportsbet live race-day rating %s%s)' % (M['going'], pulled_any, '; wet band, Wet Edge shadow on' if M.get('rating', 0) >= 7 else '')
+    cond = '%s (%s %s%s)' % (M['going'], M.get('going_src', 'Sportsbet live race-day rating'), pulled_any, '; wet band, Wet Edge shadow on' if M.get('rating', 0) >= 7 else '')
     if M['band'] == 'Good':
         assert 'soft' not in cond.lower() and 'heavy' not in cond.lower()   # app.js wet() keys off these words
     out_meetings.append({'id': M['id'], 'track': M['track'], 'condition': cond, 'rail': M['rail'],
