@@ -403,7 +403,10 @@ for m in meets:
 ev.append('gd range: %s..%s' % (min(r['gd'] for m in meets for r in m['races']), max(r['gd'] for m in meets for r in m['races'])))
 rep('7', ok, ev)
 
-# ================================================================ 8 TOP = highest blend
+# ================================================================ 8 TOP = highest blend (or model #1)
+# 22 Dec 2026: under TOP_RULE 'MODEL' the TOP must be the engine's highest MODEL chance (no price), and multis
+# rank TOPs by model chance. The rule is read from build_card.py in --root, so the checker can't drift from it.
+_RULE = re.search(r"^TOP_RULE = '(\w+)'", open(os.path.join(A_.root, 'build_card.py')).read(), re.M).group(1)
 # Must agree three ways: card TOP, engine blend on parse_sb prices, and MY OWN 70/30 log-blend
 # (0.3 model + 0.7 normalised 1/price over all live page runners, page win prices).
 ev, ok = [f'K builder-inputs {K1:.3f} (solved {K1s:.3f}), K my-prices {K2:.3f} (solved {K2s:.3f}), over {len(A)} carded races'], True
@@ -420,6 +423,9 @@ for key in CARDED:
     cardtop = horse_no(r['horse'])[0]
     atop = max(rows, key=lambda x: x['blend'])['no']
     btop = max(B[key][0], key=lambda x: x['blend'])['no']
+    if _RULE == 'MODEL':
+        mytop = atop = max(rows, key=lambda x: (x['p'], x['blend']))['no']
+        btop = max(B[key][0], key=lambda x: (x['p'], x['blend']))['no']
     flag = '' if mytop == cardtop == atop else '  <-- DIFFERS'
     if flag: ok = False
     if flag or btop != cardtop:   # B differing alone is evidence (parse_sb vs line reader), not a fail
@@ -448,7 +454,7 @@ for m in meets:
     tops = []
     for r in m['races']:
         t = eng((m['id'], r['no']), r['horse'])
-        if t: tops.append((t['blend'], r['no'], r))
+        if t: tops.append((t['p'] if _RULE == 'MODEL' else t['blend'], r['no'], r))
     tops.sort(key=lambda z: -z[0])
     legs = m['multi'].get('legs', [])
     want = sorted(z[1] for z in tops[:3]); got = [l['no'] for l in legs]

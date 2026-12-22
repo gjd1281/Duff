@@ -55,7 +55,12 @@ def band_of(going):
 # 'EDGE'  = the 5 Dec rule: the highest edge score takes the TOP and blend #1 is the shadow. Set this to roll back.
 # WHY: where the two disagreed (5-17 Dec, 49 races, card prices) EDGE won 8 (-36%) and blend #1 won 14 (-18%).
 # Under 200 races, so keep settling the shadow. GEM is worked out from the non-TOP runners, so it can move too.
-TOP_RULE = 'BLEND'
+# 'MODEL' = Tiger's own #1: the runner with the highest MODEL win chance (form only, no price in the pick).
+#           (22 Dec 2026, Gavin: "you just back favs and not applying our engine" -> "Always tigers own".)
+#           The 70/30 blend #1 is then a no-stake shadow named in the why. Multis use model chance order.
+#           WHY: on 22 Dec Mackay (Heavy 8) the price weighting took the TOP off Tiger's #1 in 4 of 8 races.
+#           Caution logged: on Good/Soft 2-15 Dec, model #1 did no better than the blend (260 races).
+TOP_RULE = 'MODEL'
 
 # ---------------------------------------------------------------- score every race
 card = []
@@ -143,7 +148,8 @@ for m in card:
             x['edge_p'] = x['edge_sc'] / tot
         blend1 = rows[0]
         edge1 = max(R['rows'], key=lambda x: x['edge_sc'])
-        top = edge1 if TOP_RULE == 'EDGE' else blend1
+        model1 = max(R['rows'], key=lambda x: (x['p'], x['blend']))   # Tiger's own #1 (ties: higher blend)
+        top = edge1 if TOP_RULE == 'EDGE' else (model1 if TOP_RULE == 'MODEL' else blend1)
         low_swap = None
         mrank = 1 + sum(1 for x in R['rows'] if x['p'] > top['p'])
         strong = sorted(top['v'].items(), key=lambda kv: -kv[1])[:2]
@@ -154,7 +160,13 @@ for m in card:
             ', '.join('%s %.1f/10' % (NICE[k], v) for k, v in strong), form_line(top),
             (' Model/market edge %.2f, so it carries the 🧠 EDGE tag.' % top['edge']) if edge else '',
             money(top['sr']['win']), pulled)
-        if TOP_RULE == 'BLEND':
+        if TOP_RULE == 'MODEL':
+            # ---- MODEL rule text: say it is Tiger's own pick, and name the blend pick as the shadow ----
+            why = why.replace('TOP: highest 70/30 price-weighted blend (%d%%). ' % round(top['blend'] * 100),
+                              "TOP: Tiger's own #1 (highest model win chance, no price in the pick). ", 1)
+            if blend1['no'] != top['no']:
+                why += ' BLEND shadow (no stake): %d. %s %s.' % (blend1['no'], blend1['name'], money(blend1['sr']['win']))
+        elif TOP_RULE == 'BLEND':
             # name the EDGE pick when it is a different horse, so every settle can keep scoring it (no stake)
             if edge1['no'] != top['no']:
                 why += ' EDGE shadow (no stake): %d. %s %s%s.' % (edge1['no'], edge1['name'], money(edge1['sr']['win']),
@@ -227,7 +239,7 @@ for m in card:
                            # Race card 2.0: show win AND place for TOP like the GEM). Display only; None
                            # when Sportsbet has no place market (4 or fewer runners).
                            'pl': top['sr'].get('place')})
-        tops.append((top['edge_p'] if TOP_RULE == 'EDGE' else top['blend'], R['no'], top))   # multi legs follow the same rule as the TOP
+        tops.append((top['edge_p'] if TOP_RULE == 'EDGE' else (top['p'] if TOP_RULE == 'MODEL' else top['blend']), R['no'], top))   # multi legs follow the same rule as the TOP
         we = R.get('wet_edge')
         summary.append('%s R%d %s %s%s · GEM %s %s (%d/12)%s · pulled %s' % (
             M['id'].upper(), R['no'], races_json[-1]['horse'], money(top['sr']['win']), '🧠' if edge else '',
@@ -235,7 +247,7 @@ for m in card:
             (' · 🌧️ %d. %s %s' % (we['no'], we['name'], money(we['sr']['win']))) if we else '', pulled))
         # 15 Dec defect fix: the EDGE note now prints UNDER its own race line (it used to print above it,
         # so it read as the previous race's note — SCO R5's note showed under SCO R4).
-        if blend1['no'] != top['no']: summary.append('   (EDGE: blend #1 was %d. %s %s)' % (blend1['no'], blend1['name'], money(blend1['sr']['win'])))
+        if blend1['no'] != top['no']: summary.append('   (%s TOP: blend #1 was' % TOP_RULE + ' %d. %s %s)' % (blend1['no'], blend1['name'], money(blend1['sr']['win'])))
         elif edge1['no'] != top['no']: summary.append('   (EDGE shadow, no stake: %d. %s %s)' % (edge1['no'], edge1['name'], money(edge1['sr']['win'])))
     tops.sort(key=lambda t: -t[0])
     legs = sorted(tops[:3], key=lambda t: t[1])
