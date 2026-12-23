@@ -59,18 +59,18 @@ function byGd(a,b){return b.gd-a.gd}function byPrice(a,b){return a.win-b.win}
 
 /* ---- plan definitions ---- */
 var PLANS=[
- ["1","Bankers","Highest GD score TOPs, win bets. Record: none logged yet for this band.",function(P){return P.T.slice().sort(byGd)}],
- ["2","Short TOPs ⭐","Shortest TOPs first, win bets. Record: 30 of 48 won to 29 Nov (app notes, the only band in profit); 4 of 8 on 2 Dec (−21%).",function(P){return P.T.slice().sort(byPrice)}],
- ["3","GEM places","Most GEM points, place bets (place under $1.30 skipped). Record: 16 of 37 placed on 2 Dec (−7.7%).",function(P){return P.G.filter(function(g){return g.pl>=1.3}).sort(function(a,b){return b.pts-a.pts||a.win-b.win})}],
- ["4","Mixed","Best TOP to win and best GEM to place, taking turns.",function(P){var a=P.T.slice().sort(byGd),b=P.G.filter(function(g){return g.pl>=1.3}).sort(function(x,y){return y.pts-x.pts}),o=[];for(var i=0;i<Math.max(a.length,b.length);i++){if(a[i])o.push(a[i]);if(b[i])o.push(b[i])}return o}],
- ["5","Model edge 🧠","TOPs the model rates above their price. Weakest record: the value line went 1 of 26 (−46%) on 21 Nov.",function(P){return P.T.filter(function(t){return t.edge}).sort(byGd)}],
- ["6","GEM winners","GEMs backed to WIN, most points first. Record: 7 GEM winners from 37 on 2 Dec, backed to win that day +17% (Tiger log). Bigger prices, longer losing runs.",function(P){return P.G.filter(function(g){return g.win>0}).sort(function(a,b){return b.pts-a.pts||a.win-b.win})},"W"],
- ["7","GEM each-way","GEMs each-way: half the bet to win, half to place, most points first. Pays something on a 2nd or 3rd, more on a win.",function(P){return P.G.filter(function(g){return g.pl>0&&g.win>0}).sort(function(a,b){return b.pts-a.pts||a.win-b.win})},"E"]];
+ ["1","Bankers","Engine picks with the highest engine score, win bets. New from 24 Dec, no record yet.",function(P){return P.T.slice().sort(byGd)}],
+ ["2","Short engine picks","Shortest engine picks first, win bets. The old short-TOP record was mostly favourites, so it does not carry over.",function(P){return P.T.slice().sort(byPrice)}],
+ ["3","Market places","Market picks to place, shortest first (place under $1.30 skipped). New from 24 Dec, no record yet.",function(P){return P.G.filter(function(g){return g.pl>=1.3}).sort(function(a,b){return b.pts-a.pts||a.win-b.win})}],
+ ["4","Mixed","Best engine pick to win and best market pick to place, taking turns.",function(P){var a=P.T.slice().sort(byGd),b=P.G.filter(function(g){return g.pl>=1.3}).sort(function(x,y){return y.pts-x.pts}),o=[];for(var i=0;i<Math.max(a.length,b.length);i++){if(a[i])o.push(a[i]);if(b[i])o.push(b[i])}return o}],
+ ["5","Model edge 🧠","Engine picks the engine rates well above their price. Old record: the value line went 1 of 26 (−46%) on 21 Nov.",function(P){return P.T.filter(function(t){return t.edge}).sort(byGd)}],
+ ["6","Market winners","Market picks backed to WIN, shortest first. New from 24 Dec, no record yet.",function(P){return P.G.filter(function(g){return g.win>0}).sort(function(a,b){return b.pts-a.pts||a.win-b.win})},"W"],
+ ["7","Market each-way","Market picks each-way: half the bet to win, half to place, shortest first. Pays something on a 2nd or 3rd, more on a win.",function(P){return P.G.filter(function(g){return g.pl>0&&g.win>0}).sort(function(a,b){return b.pts-a.pts||a.win-b.win})},"E"]];
 var MULTIS=[
- ["A","Conservative","2 shortest TOPs",function(P){return P.T.slice().sort(byPrice).slice(0,2)}],
- ["B","Steady","3 shortest TOPs",function(P){return P.T.slice().sort(byPrice).slice(0,3)}],
- ["C","Bold","4 highest-GD TOPs",function(P){return P.T.slice().sort(byGd).slice(0,4)}],
- ["D","Risky","C + the best TOP at $3 or more",function(P){var c=P.T.slice().sort(byGd).slice(0,4),x=P.T.filter(function(t){return t.win>=3&&c.indexOf(t)<0}).sort(byGd)[0];return x?c.concat([x]):c}]];
+ ["A","Conservative","2 shortest engine picks",function(P){return P.T.slice().sort(byPrice).slice(0,2)}],
+ ["B","Steady","3 shortest engine picks",function(P){return P.T.slice().sort(byPrice).slice(0,3)}],
+ ["C","Bold","4 highest-scored engine picks",function(P){return P.T.slice().sort(byGd).slice(0,4)}],
+ ["D","Risky","C + the best engine pick at $3 or more",function(P){var c=P.T.slice().sort(byGd).slice(0,4),x=P.T.filter(function(t){return t.win>=3&&c.indexOf(t)<0}).sort(byGd)[0];return x?c.concat([x]):c}]];
 
 /* spread n units over a ranked list: 1 each down the list; if the list is shorter, extras stack round robin from the top */
 function units(list,n){var u=[];if(!list.length||n<1)return u;for(var i=0;i<n;i++){var k=i%list.length;if(!u[k])u[k]={p:list[k],n:0};u[k].n++}return u}
@@ -81,19 +81,19 @@ function draw(){var box=$("#planBox");if(!box||!D||!D.racing)return;var P=picks(
   var pl=PLANS.filter(function(x){return x[0]==ST.plan})[0],mu=MULTIS.filter(function(x){return x[0]==ST.plan})[0];
   if(pl){var u=units(pl[3](P),n);fill=u;
     out='<div class="pn">'+esc(pl[2])+'</div>'+(u.length?u.map(function(x){var p=x.p,amt=x.n*sz,isG=p.kind=="gem",gm=isG?(pl[4]||"P"):"",pr=isG?(gm=="W"?p.win:p.pl):p.win;staked+=amt;
-      return'<div class="prow"><span class="pw">'+esc(p.track)+' R'+p.no+' · '+esc(p.time)+'</span><b>'+esc(p.horse)+'</b><span>'+(!isG?'WIN '+money(pr):gm=='W'?'GEM WIN '+money(p.win):gm=='E'?'E-W '+money(p.win)+' / pl '+money(p.pl):'PLACE pl '+money(pr))+'</span>'+'<span class="pa">'+money(amt)+(x.n>1?' ('+x.n+'×)':'')+' → '+(gm=='E'?money(amt/2*p.win+amt/2*p.pl)+' win / '+money(amt/2*p.pl)+' place':money(amt*pr))+'</span></div>'   /* E-W: the bet is split half win, half place; shows what a win and a place return */}).join(""):'<div class="pn">No open races for this plan right now.</div>')}
+      return'<div class="prow"><span class="pw">'+esc(p.track)+' R'+p.no+' · '+esc(p.time)+'</span><b>'+esc(p.horse)+'</b><span>'+(!isG?'WIN '+money(pr):gm=='W'?'MKT WIN '+money(p.win):gm=='E'?'E-W '+money(p.win)+' / pl '+money(p.pl):'PLACE pl '+money(pr))+'</span>'+'<span class="pa">'+money(amt)+(x.n>1?' ('+x.n+'×)':'')+' → '+(gm=='E'?money(amt/2*p.win+amt/2*p.pl)+' win / '+money(amt/2*p.pl)+' place':money(amt*pr))+'</span></div>'   /* E-W: the bet is split half win, half place; shows what a win and a place return */}).join(""):'<div class="pn">No open races for this plan right now.</div>')}
   else if(mu){var legs=mu[3](P),o=1,c=1;legs.forEach(function(l){o*=l.win;c*=1/l.win});staked=legs.length>1?sz:0;
     out='<div class="pn">'+mu[0]+' '+esc(mu[1])+' — '+esc(mu[2])+'. One '+money(sz)+' multi on Sportsbet (not in the tally). Record: card multis 1 of 6 won on 2 Dec.</div>'
     +(legs.length>1?legs.map(function(l){return'<div class="prow"><span class="pw">'+esc(l.track)+' R'+l.no+' · '+esc(l.time)+'</span><b>'+esc(l.horse)+'</b><span>WIN '+money(l.win)+'</span></div>'}).join("")
       +'<div class="prow tot"><b>Multi odds '+money(o)+'</b><span>'+money(sz)+' returns '+money(sz*o)+'</span><span>market chance '+Math.round(c*100)+'%</span></div>':'<div class="pn">Not enough open races for this multi.</div>')}
   else{var q=P.T.map(function(t){var g=P.G.filter(function(x){return x.id==t.id+"-g"})[0];return g?{t:t,g:g,s:t.gd+g.pts/2}:null}).filter(Boolean).sort(function(a,b){return b.s-a.s}).slice(0,n);staked=q.length*sz;
-    out='<div class="pn">Quinella: TOP + GEM fill the first two places (either order), one '+money(sz)+' bet per race, strongest pairs first. Price on Sportsbet (not on the card, not in the tally). Record: TOP+GEM ran 1–2 in 2 of 37 races on 2 Dec.</div>'
+    out='<div class="pn">Quinella: engine pick + market pick fill the first two places (either order), one '+money(sz)+' bet per race, strongest pairs first. Price on Sportsbet (not on the card, not in the tally). New pairing from 24 Dec, no record yet.</div>'
     +(q.length?q.map(function(x){return'<div class="prow"><span class="pw">'+esc(x.t.track)+' R'+x.t.no+' · '+esc(x.t.time)+'</span><b>'+esc(x.t.horse)+' + '+esc(x.g.horse)+'</b><span class="pa">'+money(sz)+' quinella</span></div>'}).join(""):'<div class="pn">No open races right now.</div>')}
   box.innerHTML='<article class="card plan"><div class="ph">💵 BET PLAN</div>'
   +'<div class="pin"><label>Bankroll $<input id="pBank" inputmode="decimal" value="'+esc(ST.bank)+'"></label><label>Bet size $<input id="pSize" inputmode="decimal" value="'+esc(ST.size)+'"></label><span class="pn">'+(n>0?n+' bets':'set both')+'</span></div>'
   +'<div class="pgrp"><span>SINGLES</span>'+PLANS.map(function(x){return btn(x[0],x[0]+' '+x[1])}).join("")+'</div>'
   +'<div class="pgrp"><span>MULTIS — safe → risky</span>'+MULTIS.map(function(x){return btn(x[0],x[0]+' '+x[1])}).join("")+'</div>'
-  +'<div class="pgrp"><span>QUINELLA</span>'+btn("Q","Q TOP + GEM")+'</div>'
+  +'<div class="pgrp"><span>QUINELLA</span>'+btn("Q","Q Engine + Market")+'</div>'
   +out
   +'<div class="prow tot"><b>Staked '+money(staked)+'</b><span>left '+money(Math.max(0,(+ST.bank||0)-staked))+'</span></div>'
   +(fill&&fill.length?'<button id="pFill" class="pfill">Fill stakes on the card</button><div class="pn">Replaces the $ stake on races still to run. You can still change any box.</div>':'')
