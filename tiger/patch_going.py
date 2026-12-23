@@ -17,6 +17,8 @@ sys.path.insert(0, '/home/claude/duff/tiger')
 from parse_rs import parse_race
 from parse_sb import parse_sb
 import tiger_engine as E
+import glob, sect as S6
+SECT = S6.figures(sorted(glob.glob('/home/claude/work/raw/ef/*_R*.txt')))
 from tiger_log import METRO_TRACKS          # one list of metro tracks, shared with the Log tab
 
 # ---- inputs ----
@@ -43,6 +45,7 @@ for r in M['races']:
                     open(f'/home/claude/work/raw/sm/{RS}_R{n:02d}.txt').read())
     sb = parse_sb(open(f'/home/claude/work/raw/sbp/{SB}_R{n:02d}.txt').read())   # shipped price pull
     hcp = any(k in sb.get('title', '') for k in ('Hcp', '(Bm', 'Bm', 'Benchmark', 'Rating'))
+    rs['sect'] = SECT.get(f'/home/claude/work/raw/ef/{RS}_R{n:02d}.txt', {})      # same last-600m figures as the card
     rows = E.score_race(rs, sb, BAND, M['track'], hcp, metro=METRO)
     E.model_probs(rows, K); E.blend(rows)
     top = max(rows, key=lambda x: x['blend'])

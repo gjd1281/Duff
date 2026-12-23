@@ -348,12 +348,15 @@ sys.path.insert(0, ENGINE_DIR)
 import tiger_engine as E
 from parse_rs import parse_race
 from parse_sb import parse_sb
+import sect as S6                                     # 24 Dec 2026: real last-600m figures feed the SECTIONALS input
+SECT = S6.figures(sorted(glob.glob(f'{ROOT}/raw/ef/*_R*.txt')))
 CARDED = [(m['id'], r['no']) for m in meets for r in m['races']]
 def run(fix_prices):
     allr = {}
     for (mid, rno) in CARDED:
         mine = SB[(mid, rno)]
         rs = parse_race(open(f'{ROOT}/raw/ef/{RSSLUG[mid]}_R{rno:02d}.txt').read(), open(f'{ROOT}/raw/sm/{RSSLUG[mid]}_R{rno:02d}.txt').read())
+        rs['sect'] = SECT.get(f'{ROOT}/raw/ef/{RSSLUG[mid]}_R{rno:02d}.txt', {})
         sb = parse_sb(open(f'{ROOT}/raw/sbp/{SLUG[mid]}_R{rno:02d}.txt').read())
         if fix_prices:
             for n, x in sb['runners'].items():

@@ -128,6 +128,13 @@ def rank_scores(vals, higher_better=True):
         out[k] = (rank, 9 - 6 * (rank - 1) / max(1, n - 1))
     return out
 
+# ---- SECTIONALS input switch (24 Dec 2026, Gavin: "Get sectionals for scoring") ----
+# 'L600' = the horse's own last-600m figure from its recent runs (sect.py: distance, going, track and tempo allowed for).
+# 'AFS'  = R&S's average finishing-speed rank, used up to 23 Dec. Set this to roll back.
+# Same weight either way (.05 country, .08 metro), same 3-9 rank scale, no figure = neutral 5.0.
+# The GEM points and the EDGE shadow still use the AFS rank.
+SECTIONALS_RULE = 'L600'
+
 BAD_LUCK = ['held up', 'checked', 'steadied', 'steadying', 'slow to begin', 'slowly away', 'slow into stride',
             'began awkwardly', 'began only fairly', 'blundered', 'wide without cover', 'raced wide', 'crowded',
             'hampered', 'inconvenienced', 'tightened', 'lost ground', 'buffeted', 'impeded', 'restricted',
@@ -162,6 +169,9 @@ def score_race(rs, sb, going_band, track_name, handicap, metro=False):
     mean_c = sum(carried.values()) / n
     pace = rank_scores({x: rs['speed'].get(x, {}).get('aes') for x in live})
     fin = rank_scores({x: rs['speed'].get(x, {}).get('afs') for x in live})
+    sect = rs.get('sect') or {}
+    l600 = rank_scores({x: sect.get(x) for x in live})        # figure in seconds v normal, bigger = faster
+    sec_in = l600 if SECTIONALS_RULE == 'L600' else fin
     opens = {x: 1 / sb['runners'][x]['open'] for x in live}
     mo = max(opens.values())
     pm = {x: (rs['runners'].get(x, {}).get('carpm', 0) / max(1, rs['runners'].get(x, {}).get('Car', {'s': 0})['s'])) for x in live}
@@ -185,7 +195,7 @@ def score_race(rs, sb, going_band, track_name, handicap, metro=False):
             'GOING': rate_score(rr[going_band]),
             'DIST': rate_score(rr['Dist']),
             'PACE': p_sc,
-            'SECTIONALS': fin[no][1] if no in fin else 5.0,
+            'SECTIONALS': sec_in[no][1] if no in sec_in else 5.0,
             'FRESHNESS': s_fresh(rr, stage),
             'COURSE': rate_score(rr['Crs']),
             'PRIZE': pm_rank[no][1] if no in pm_rank else 5.0,
@@ -194,7 +204,7 @@ def score_race(rs, sb, going_band, track_name, handicap, metro=False):
         wts = dict(W_METRO if metro else W); wts['WEIGHT'] = w_weight
         S = sum(wts[k] * v[k] for k in v) / sum(wts.values())
         rows.append({'no': no, 'name': sr['name'], 'S': S, 'v': v, 'sr': sr, 'rr': rr, 'stage': stage,
-                     'aes_rank': pace.get(no, (None,))[0], 'afs_rank': fin.get(no, (None,))[0], 'n': n})
+                     'aes_rank': pace.get(no, (None,))[0], 'afs_rank': fin.get(no, (None,))[0], 'sect_fig': sect.get(no), 'n': n})
     return rows
 
 def model_probs(rows, K):

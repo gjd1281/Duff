@@ -16,25 +16,19 @@ import json, glob, math, sys, datetime
 from parse_rs import parse_race
 from parse_sb import parse_sb
 import tiger_engine as E
+import sect as S6
 
 ALL_MEETINGS = [  # id, R&S slug, Sportsbet slug (sb), display name, going band (None = read from the live
                   # Sportsbet header), tz = hours local time is AHEAD of AEST (halves allowed: SA = 0.5, NT = -0.5),
                   # metro = locked v14 metro weights + jockey-only COMBO, rail, direction
-    # ---- Wed 23 Dec 2026 ("Run tiger for today": Sandown, Canterbury, Ipswich, Ascot, "Strathpine").
-    #      No Strathpine meeting exists; read as Strathalbyn (SA). Metro weights at Sandown/Canterbury/Ascot.
-    #      Rail + direction: Ladbrokes Affiliate API. Strathalbyn going is FORCED to Soft 5 (Racing SA +
-    #      Ladbrokes) because the Sportsbet header still showed Good (4) at 07:37 AEST.
-    dict(id='san', slug='sandown-lakeside', sb='sandown', track='Sandown', band=None, tz=1, metro=True,
-         rail='Out 8m entire circuit', direction='anticlockwise'),
-    dict(id='can', slug='canterbury', sb='canterbury', track='Canterbury', band=None, tz=1, metro=True,
-         rail='+6m entire', direction='clockwise'),
-    dict(id='ips', slug='ipswich', sb='ipswich', track='Ipswich', band=None, tz=0, metro=False,
+    # ---- Thu 24 Dec 2026 ("Tiger Werribee Wagga beudesert"). No metro meeting: country weights at all three.
+    #      Rail + direction: Ladbrokes Affiliate API. Going: live Sportsbet header, Ladbrokes agrees.
+    dict(id='wer', slug='werribee', sb='werribee', track='Werribee', band=None, tz=1, metro=False,
+         rail='Out 5m entire circuit', direction='anticlockwise'),
+    dict(id='wag', slug='wagga', sb='wagga', track='Wagga', band=None, tz=1, metro=False,
          rail='True', direction='clockwise'),
-    dict(id='str', slug='strathalbyn', sb='strathalbyn', track='Strathalbyn', band='Soft', rating=5, going='Soft 5',
-         going_src='Racing SA and Ladbrokes race-morning rating; Sportsbet header still Good (4)', tz=0.5, metro=False,
-         rail='+3m post to 400m and in the 1350m/1600m chutes, true remainder', direction='anticlockwise'),
-    dict(id='asc', slug='ascot', sb='ascot', track='Ascot', band=None, tz=-2, metro=True,
-         rail='+15m with a cutaway', direction='anticlockwise'),
+    dict(id='bea', slug='beaudesert', sb='beaudesert', track='Beaudesert', band=None, tz=0, metro=False,
+         rail='+2m 1000m to 225m, true remainder', direction='clockwise'),
 ]
 # ---- run selection ----
 #   python3 build_card.py                      -> every meeting above
@@ -70,6 +64,10 @@ def band_of(going):
 #           Caution logged: on Good/Soft 2-15 Dec, model #1 did no better than the blend (260 races).
 TOP_RULE = 'BLEND'   # 23 Dec 2026: back to the default after the one-day MODEL trial (22 Dec: MODEL 1/7 v BLEND 3/7 where they differed)
 
+# ---------------------------------------------------------------- real sectionals (24 Dec 2026)
+# One model for the whole card: every past run on every page sets what a "normal" last 600m is.
+SECT = S6.figures(sorted(glob.glob('raw/ef/*_R*.txt')))
+
 # ---------------------------------------------------------------- score every race
 card = []
 for M in MEETINGS:
@@ -80,6 +78,7 @@ for M in MEETINGS:
         if not (os.path.exists(f"raw/sm/{M['slug']}_R{rn}.txt") and os.path.exists(f"raw/sbp/{M.get('sb', M['slug'])}_R{rn}.txt")):
             print('DROPPED %s R%s: speedmap or Sportsbet page missing' % (M['id'], rn)); continue
         rs = parse_race(open(f).read(), open(f"raw/sm/{M['slug']}_R{rn}.txt").read())
+        rs['sect'] = SECT.get(f, {})
         sb = parse_sb(open(f"raw/sbp/{M.get('sb', M['slug'])}_R{rn}.txt").read())
         if M['band'] is None:
             M['band'], M['rating'] = band_of(sb['going'])
@@ -286,7 +285,7 @@ data = {'meta': {'engine': 'TIGER v14 locked (metro set at metro tracks, country
                  'sample': ('gd = 6 + model×5 (raw). Prices: live Sportsbet win/place fixed, pull time in each why. '
                             'Going: Sportsbet live race-day rating (cache-busted race header; RA scratchings page not reachable this run). '
                             'Weights = locked v14: metro set (COMBO .15 jockey strike, FORM .15, SECTIONALS .08) at %s; country set (COMBO .20 pairing, FORM .13, SECTIONALS .05) at %s. K set so top-rated averages 30%% (K %.2f). '
-                            'Out of divisor: SPEED, GEAR. SECTIONALS = R&S AFS rank, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a WIN bet at $4.01–$21 (15 Dec).') % (
+                            'Out of divisor: SPEED, GEAR. SECTIONALS = own last-600m figure over the last 3 usable runs, PACE = R&S AES rank. SIG = old GEM signals /5. GEM is a WIN bet at $4.01–$21 (15 Dec).') % (
                             ', '.join(m['M']['track'] for m in card if m['M'].get('metro')) or 'none',
                             ', '.join(m['M']['track'] for m in card if not m['M'].get('metro')) or 'none', K)},
         'racing': {'meetings': out_meetings, 'combined': comb},
