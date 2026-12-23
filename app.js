@@ -122,7 +122,7 @@ function mv2(p){var f=p.fl;if(!f||!f[0]||!f[1])return"";var ch=(f[1]-f[0])/f[0];
 /* one pick row — used for BOTH the TOP and the GEM ("do exact for top and gem") */
 function pick2(kind,p,id,price,place,score,cx){   /* cx = {m,r}: meeting + race, for the ⭐ Bet in <my app> button (bookies.js, 5 Dec 2026) */var cu=R[id]||"",isG=kind=="gem";
   return'<div class="pk2 '+(isG?'g2':'t2')+'">'
-  +'<div class="ph2"><span class="lb2">'+(isG?'\uD83D\uDC8E GEM \u00b7 '+glab(id):'\uD83C\uDFAF TOP \u00b7 win bet')+'</span>'+(score||'')+'</div>'
+  +'<div class="ph2"><span class="lb2">'+(isG?'\uD83D\uDCB2 MARKET PICK \u00b7 '+glab(id):'\uD83D\uDC2F ENGINE PICK \u00b7 win bet')   /* 24 Dec 2026 Gavin: engine pick on top, market pick below, no GEM */+'</span>'+(score||'')+'</div>'
   +'<div class="pr2">'+silk2(p)
   +'<div class="nm2"><div class="hn2">'+E(p.horse)+'<span class="gwon" data-gid="'+id+'"'+(cu=="W"?'':' hidden')+' style="margin-left:6px;vertical-align:middle;white-space:nowrap;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;color:var(--ink);background:var(--neon);border-radius:20px;padding:3px 7px">🏆 WON</span></div>'
   +'<div class="jk2">'+(p.jk?E(p.jk):'')+(p.bar?' · B'+p.bar:'')+(p.ff?' · form '+E(p.ff):'')+slw(p)+'</div></div>'
@@ -142,7 +142,7 @@ function slat2(r,m,lbl){var a=adj(r,m),id=m.id+"-"+r.no+(r.alt?"-a":""),g=r.gem,
   +'<span class="tg2">'+E((r.pace||"mid").toUpperCase())+' PACE</span>'+((r.stake||r.value)?'<span class="tg2" data-emo>🧠 EDGE</span>':'')+'<span class="tg2">SIG '+(r.fc||0)+'/'+sx+'</span></div>'
   +(hf?'<div class="flagpanel" id="fp-'+id+'" hidden style="margin:8px 12px 0;padding:9px 11px;background:rgba(0,0,0,.25);border-top:1px dashed rgba(var(--cyr),.25);font:400 12.5px/1.6 -apple-system,sans-serif;color:var(--txt2)">'
     +(fl.length?'<div style="margin-bottom:6px">'+fl.slice(0,4).map(function(f){return'<span data-emo style="display:inline-block;margin:0 4px 4px 0;font:600 10px/1.4 ui-monospace,monospace;color:var(--cy);border:1px solid rgba(var(--cyr),.3);border-radius:20px;padding:2px 8px">'+E(f)+'</span>'}).join("")+'</div>':'')
-    +(r.why?'<div><b style="color:var(--top)">TOP</b> — '+E(String(r.why).replace(/^TOP:\s*/,''))+'</div>':'')+(g&&g.why?'<div style="margin-top:6px"><b style="color:var(--gem)">GEM</b> — '+E(String(g.why).replace(/^GEM \((PLACE|WIN)\)\s*/,''))+'</div>':'')   /* drop the repeated TOP: / GEM (PLACE) label */
+    +(r.why?'<div><b style="color:var(--top)">ENGINE PICK</b> — '+E(String(r.why).replace(/^TOP:\s*/,''))+'</div>':'')+(g&&g.why?'<div style="margin-top:6px"><b style="color:var(--gem)">MARKET PICK</b> — '+E(String(g.why).replace(/^GEM \((PLACE|WIN)\)\s*/,''))+'</div>':'')   /* drop the repeated TOP: / GEM (PLACE) label */
     +'<div style="margin-top:6px;font:500 9.5px/1.45 ui-monospace,monospace;color:var(--dim)">Why these, in our words — not a promise they win.</div></div>':'')
   +outl(r)+mapbox(r,m)+'</article>'}
 /* one-line meeting strip for the new layout: going chip (green Good / amber Soft / red Heavy), rail, direction, pace */
@@ -209,7 +209,7 @@ function outl(r){var o=r.out;if(!o||!o.pl||!o.pl.length)return"";var ord=["","1s
   +' <span style="color:var(--dim)">('+E(o.st)+(o.t?' '+E(o.t):'')+')</span></div>'}
 function gemrow(r,m){var g=r.gem;if(!g)return"";var id=m.id+"-"+r.no+"-g",cu=R[id]||"";
 return'<div style="margin-top:10px;padding:9px 11px;border-top:1px dashed rgba(var(--gemr),.35);background:rgba(var(--gemr),.06)">'
-+'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div><span data-emo style="font:800 10px/1 ui-monospace,monospace;letter-spacing:.08em;color:var(--gem)">\uD83D\uDC8E GEM</span> '
++'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><div><span data-emo style="font:800 10px/1 ui-monospace,monospace;letter-spacing:.08em;color:var(--gem)">\uD83D\uDCB2 MARKET</span> '
 +sbig(g,28)+'<b style="font-size:15px">'+E(g.horse)+'</b>'
 +'<span class="gwon" data-gid="'+id+'"'+(cu=="W"?'':' hidden')+' style="margin-left:6px;white-space:nowrap;font:800 10px/1 ui-monospace,monospace;letter-spacing:.06em;color:var(--ink);background:var(--neon);border-radius:20px;padding:3px 7px">\uD83C\uDFC6 WON</span>'
 +'</div><span class="pr">'+E(g.price)+'</span></div>'
@@ -557,4 +557,4 @@ if(vw=="top5"){top5()}else{racing()}};
 
 /* 3 Dec: GEM label on Race card 2.0 follows its BET switch (place bet / win bet / each-way) */
 document.addEventListener("click",function(e){var b=e.target.closest(".pk2 .gbt button");if(!b)return;
-  setTimeout(function(){var pk=b.closest(".pk2"),lb=pk&&pk.querySelector(".lb2"),id=b.parentNode.dataset.id;if(lb)lb.textContent="\uD83D\uDC8E GEM \u00b7 "+glab(id)   /* 15 Dec: label from glab() (win-bet cards) */},0)});
+  setTimeout(function(){var pk=b.closest(".pk2"),lb=pk&&pk.querySelector(".lb2"),id=b.parentNode.dataset.id;if(lb)lb.textContent="\uD83D\uDCB2 MARKET PICK \u00b7 "+glab(id)   /* 15 Dec: label from glab() (win-bet cards) */},0)});

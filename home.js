@@ -103,7 +103,7 @@ function home(){var h=$("#hb");if(!h)return;var now=Date.now(),L=all(),legs={};
     +'<span class="pr" style="color:'+(red?'var(--red)':'var(--dim)')+'">'+left(ms)+'</span></div>'
     +'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px"><span class="hn" style="font-size:17px">'+E(r.horse)+'</span>'
     +'<span class="pr">'+E(r.price)+' '+mv(r)+'</span></div>'
-    +(g?'<div class="sub" style="margin-top:2px"><span class="tag">💎 GEM</span><span style="font-size:13px">'+E(g.horse)+'</span><span class="pr" style="font-size:12px">'+(g.bet=="W"?'win $'+wpr(g.price).toFixed(2):'pl $'+plc(g.price).toFixed(2))+'</span></div>':'')
+    +(g?'<div class="sub" style="margin-top:2px"><span class="tag">💲 MARKET</span><span style="font-size:13px">'+E(g.horse)+'</span><span class="pr" style="font-size:12px">'+(g.bet=="W"?'win $'+wpr(g.price).toFixed(2):'pl $'+plc(g.price).toFixed(2))+'</span></div>':'')
     +(legs[x.m.track+"|"+r.no]?'<div class="sub"><span class="tag" style="color:var(--bulb)">💰 in your multi</span></div>':'')
     +'</article>'}).join("")||'<p style="color:var(--dim);font-size:13px">No more races on this card today.</p>';
   // 3. my multis
@@ -123,7 +123,7 @@ function home(){var h=$("#hb");if(!h)return;var now=Date.now(),L=all(),legs={};
     +'<div class="sec" style="margin-top:4px">Next to jump</div>'+nj
     +'<div class="sec">My multis</div>'+mb
     +'<div class="sec">Today</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">'
-    +tile("TOPs won",tw+" / "+tn)+(gwin()?tile("GEMs won",gw+" / "+gn+'<span style="display:block;font-size:12px;color:var(--dim);margin-top:2px">'+gp+' in the top 3</span>'):tile("GEMs placed",gp+" / "+gn+(gw?'<span style="display:block;font-size:12px;color:var(--neon);margin-top:2px">\uD83C\uDFC6 '+gw+' won</span>':'')))
+    +tile("Engine picks won",tw+" / "+tn)+(gwin()?tile("Market picks won",gw+" / "+gn+'<span style="display:block;font-size:12px;color:var(--dim);margin-top:2px">'+gp+' in the top 3</span>'):tile("Market picks placed",gp+" / "+gn+(gw?'<span style="display:block;font-size:12px;color:var(--neon);margin-top:2px">\uD83C\uDFC6 '+gw+' won</span>':'')))
     +tile("Staked · back","$"+$m.st.toFixed(0)+" · $"+$m.back.toFixed(2))
     +tile("Profit (settled)",'<span style="color:'+(pl>=0?'var(--neon)':'var(--red)')+'">'+(pl>=0?"+":"−")+"$"+Math.abs(pl).toFixed(2)+'</span>')+'</div>'
     +'<p style="color:var(--dim);font-size:11px;margin-top:8px">Bets still running: $'+$m.open.toFixed(2)+'. Stakes and taps are saved on this phone only.</p>'
@@ -160,7 +160,7 @@ function win(r){var w=r.out&&r.out.pl&&r.out.pl[0];return w?short(w[2])+(w[3]?" 
 function board(){var x=tally();if(!x.M.some(function(k){return k.rows.length}))return'<div class="sec">Scoreboard</div><p style="color:var(--dim);font-size:13px">Results show here as races are run (your W/P/L taps or the auto results).</p>';
   return'<div class="sec">Scoreboard</div>'+x.M.map(function(k){
     return'<article class="card" style="padding:10px 13px"><div style="display:flex;justify-content:space-between;gap:8px"><span class="meet">'+E(k.m.track)+'</span>'
-    +'<span class="pr" style="font-size:12px;white-space:nowrap">TOP '+k.tw+'/'+k.tn+' \u00b7 GEM '+k.gp+'/'+k.gn+(k.multi?' \u00b7 Multi '+k.multi:'')+'</span></div>'
+    +'<span class="pr" style="font-size:12px;white-space:nowrap">ENGINE '+k.tw+'/'+k.tn+' \u00b7 MARKET '+k.gp+'/'+k.gn+(k.multi?' \u00b7 Multi '+k.multi:'')+'</span></div>'
     +(k.rows.length?'':'<div class="sub" style="margin-top:4px;font-size:12px;color:var(--dim)">No results yet</div>')
     +k.rows.map(function(o){var r=o.r;return'<div class="sub" style="margin-top:4px;font-size:12.5px;flex-wrap:wrap"><b style="color:var(--top)">R'+r.no+'</b>'
       +'<span>'+sym(o.a)+' '+E(short(r.horse))+'</span><span>'+sym(o.b,1)+' '+E(short(r.gem&&r.gem.horse))+'</span>'
@@ -170,9 +170,9 @@ function board(){var x=tally();if(!x.M.some(function(k){return k.rows.length}))r
   +'<textarea id="cpBox" readonly hidden style="width:100%;height:220px;margin-top:8px;background:var(--panel);color:var(--chalk);border:1px solid var(--line);border-radius:var(--r);font:12px/1.4 ui-monospace,monospace;padding:8px"></textarea>'}
 window.resultsText=function(){var x=tally(),T=x.T,set=T.tn,lo=set-T.tw,pc=function(a,b){return b?Math.round(a/b*100)+"%":"-"};
   var out=["TIGER RESULTS "+String(D.meta.generated||"").slice(0,10),
-    "Wins "+T.tw+" | Losses "+lo+" | Win "+pc(T.tw,set)+" | Loss "+pc(lo,set)+" | "+(gwin()?"GEM wins ":"GEM places ")+T.gp+"/"+T.gn+" | Quinellas "+T.q+" | Multis "+T.mw+"/"+T.mn+(T.mo?" ("+T.mo+" running)":""),""];
+    "Wins "+T.tw+" | Losses "+lo+" | Win "+pc(T.tw,set)+" | Loss "+pc(lo,set)+" | "+(gwin()?"Market wins ":"Market places ")+T.gp+"/"+T.gn+" | Quinellas "+T.q+" | Multis "+T.mw+"/"+T.mn+(T.mo?" ("+T.mo+" running)":""),""];
   x.M.forEach(function(k){if(!k.rows.length)return;            // meeting not started: leave it out of the text
-    out.push(k.m.track.toUpperCase()+" - Wins "+k.tw+"/"+k.tn+" | GEM "+k.gp+"/"+k.gn+" | Q "+k.q+(k.multi?" | Multi "+k.multi:""));
+    out.push(k.m.track.toUpperCase()+" - Wins "+k.tw+"/"+k.tn+" | Market "+k.gp+"/"+k.gn+" | Q "+k.q+(k.multi?" | Multi "+k.multi:""));
     k.rows.forEach(function(o){var r=o.r;out.push("R"+r.no+" "+short(r.horse)+" "+sym(o.a)+" / "+short(r.gem&&r.gem.horse)+" "+sym(o.b,1)+(win(r)?" - Won "+win(r):"")+(q(r)?" Q":""))});
     out.push("")});
   if(T.comb)out.push("Combined multi "+T.comb);
@@ -238,7 +238,7 @@ window.homeRender=home;
    It won't reload while you're typing a stake. Reload goes to a NEW address (?v=…), which
    forces iOS to fetch fresh files.
    RULE: bump APP_V here, "v" in version.json and the ?v= tags in index.html together. */
-var APP_V="20261217a",DTAG=null;
+var APP_V="20261224a",DTAG=null;
 function tag(){return fetch("data.json?t="+Date.now(),{method:"HEAD",cache:"no-store"}).then(function(r){
   return r.ok?(r.headers.get("ETag")||r.headers.get("Last-Modified")||""):null}).catch(function(){return null})}
 tag().then(function(t){DTAG=t});                                 // baseline = the data.json this page loaded
